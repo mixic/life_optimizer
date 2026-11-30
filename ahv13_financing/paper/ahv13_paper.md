@@ -27,7 +27,9 @@ referendums of 2015, 2022 and 2026 are used to estimate a vote model, which does
 not identify the ceilings as a point but does identify their sign, and at the rates
 the sustainability constraint requires no instrument is predicted to command a
 majority. The constructive result therefore does not survive the endogenisation, and
-the paper reports that.
+the paper reports that. Proposition 3 is the central result: under endogenous
+ceilings the admissible set is empty, and the only remaining condition is the
+retirement-age lever.
 
 The three constraints are then assembled into a single statement, Proposition 2: sustainability, non-burdening and electoral feasibility are jointly satisfiable if and only if either financing closes the gap at the current retirement age or the employment rate of the 60 to 67 band reaches the threshold that makes the retirement-age lever politically usable. The proposition identifies the quantity on which the impasse turns, and the paper reports the measured value of that quantity against the threshold.
 
@@ -748,7 +750,14 @@ and not of magnitude.
 
 ## 6. Existence of an admissible financing mix
 
-The result is now stated in the form required for the existence claim. Let $\mathcal{M}$ be the set of admissible mixes, $\theta$ their rate vector, $\bar\theta$ the vector of political ceilings, and $R(\theta)$ the resulting permanent revenue path.
+### 6.1 The financing constraint under declared ceilings
+
+Proposition 1 is the conditional statement: given the ceilings of A8, is there
+enough admissible yield to close the gap? It is stated first because the machinery is
+needed, and it is superseded in Section 6.4. The reader who wants the conclusion of
+the chapter rather than its construction can go to 6.4 directly.
+
+The result is stated in the form required for the existence claim. Let $\mathcal{M}$ be the set of admissible mixes, $\theta$ their rate vector, $\bar\theta$ the vector of political ceilings, and $R(\theta)$ the resulting permanent revenue path.
 
 **Assumption A1 (demography).** The old-age dependency ratio follows the BSV/BFS scenario A-00-2025 and peaks before 2075.
 
@@ -778,12 +787,23 @@ $$\underbrace{R^{*}}_{\text{required permanent revenue}} \;\le\; \underbrace{\ba
 
 *Proof sketch.* $G_0$ is continuous and strictly decreasing in each $\theta^k$ and in the scale $\lambda$ (by A3, A7 and the monotonicity of the fund recursion in revenue); the feasible set is therefore a closed upper set in $\lambda$. Non-emptiness is equivalent to the maximum admissible revenue dominating $R^{*}$, which is (13). The sufficiency direction is constructive: the bisection algorithm of Appendix C produces a $\lambda^{*}$ and the associated rate vector. $\square$
 
+### 6.2 The calibration and the margin it leaves
+
 **Corollary 1 (calibration).** *In the calibrated automation scenario the required permanent revenue is $R^{*} \approx 7.0$ bn (2025-equivalent). With $\bar\theta^{MO} = 2$ bn, $\bar\theta^K = 3$ per cent, $\bar\theta^W = 0.5$ per cent and $\bar\theta^I = 20$ per cent, the maximum admissible yield is $2.0 + 6.7 + 6.4 + 6.0 = 21.1$ bn, so $\mathcal{F} \ne \emptyset$ with a margin of three to one. The margin is politically rather than arithmetically determined: under a restrictive combination (no mineral oil reallocation (broad reading of Article 86), a capital levy capped at 1 per cent, a wealth tax at the 0.33 per cent reference rate and an inheritance tax capped at 5 per cent) the maximum admissible yield is $2.2 + 4.2 + 1.5 = 7.9$ bn, a margin of 13 per cent. If the capital levy is capped at 0.5 per cent instead, the maximum falls to $1.1 + 4.2 + 1.5 = 6.8$ bn $< 7.0$ bn and $\mathcal{F} = \emptyset$.*
+
+### 6.3 The mineral oil trap
 
 **Corollary 2 (the mineral oil trap).** *The reallocation has zero excess burden per franc raised, because it creates no new burden, it redirects an existing one, and it should therefore be exhausted first in every mix. But it is dominated on the sustainability dimension: its yield is capped at about CHF 2 bn and its base decays at $g_{MO} = 2$ per cent a year, so any mix that relies on it for more than a quarter of the requirement ceases to satisfy the reserve constraint before 2050. It is a bridge, and its span is bounded by the rate at which the fuel base contracts.*
 
 
-Corollary 1 is the paper's central quantitative claim, and it should be read with its conditionality intact. The non-emptiness of $\mathcal{F}$ is not a statement that a reform will happen; it is a statement that the constraint set is not empty *given* the political ceilings. The binding assumption is the capital-income levy at 3 per cent, an instrument that has never been voted on and that the Federal Council has not endorsed in this form.
+Corollary 1 is a conditional result and is presented as one. The non-emptiness of
+$\mathcal{F}$ is not a statement that a reform will happen; it is a statement that
+the constraint set is not empty *given* the ceilings of A8. The binding assumption
+is the capital-income levy at 3 per cent, an instrument that has never been voted on
+and that the Federal Council has not endorsed in this form. The next section tests
+that assumption, and the test fails.
+
+### 6.4 The political ceiling
 
 **Proposition 3 (the aporia under endogenous ceilings).** *Let $\bar\theta^{\text{pol}}$
 be the largest rate of an instrument at which the predicted yes share of
@@ -806,7 +826,7 @@ on the two-model family; it is not conditional on the ceilings of A8, which it
 replaces. Its substantive content is the direction: endogenising the ceilings
 removes the constructive result rather than confirming it.
 
-The sequence matters, and it is the point at which this paper is least comfortable.
+**This is the chapter's result.** The sequence matters, and it is the point at which this paper is least comfortable.
 Corollary 1 establishes that the admissible set is non-empty when the ceilings are
 taken as given. Proposition 3 shows that the ceilings which deliver that result lie
 above the level at which the measures command a majority, so that the set which
@@ -818,7 +838,7 @@ assumption A8 in a stronger sense than that section originally claimed: not mere
 that the ceilings are declared, but that endogenising them reverses the verdict.
 
 
-### 6.4 The robustness region and the distance from emptiness
+### 6.5 The robustness region and the distance from emptiness
 
 Proposition 1 is a statement about emptiness, and emptiness is a knife-edge
 property: a set can be non-empty and yet be one percentage point of political
@@ -1081,7 +1101,12 @@ The following are *not* results of the analysis, and any claim to the contrary w
 
 **(b) That the intergenerational distribution implied by the mixes is fair.** The model reports that every feasible mix costs current and near-future cohorts 0.5–1.5 per cent of lifetime resources relative to a status quo that defers the cost to cohorts born after 2075. Whether that deferral is unjust, or whether the discount rate used to compare cohorts is the right one, is a normative question. Generational accounting has no internal criterion for choosing between the cohorts; it only describes the transfer.
 
-**(c) That the political ceilings are exogenous.** The ceilings in A8 are the outcome of a political process that the model does not explain. The 2026 referendum is informative about the *level* of the ceiling on visible household taxes; it says nothing about the ceiling on a capital-income levy, which has never been tested.
+**(c) That the political ceilings are exogenous.** Appendix F replaces the assertion
+with a vote model, but the model is under-identified by three referendums and the
+ceiling is not identified as a point. What is identified is the direction, and it
+is negative: the ceiling lies below the rate the sustainability constraint
+requires. The claim that the ceilings are exogenous is therefore withdrawn, and
+what replaces it is not a better estimate but a bound. The 2026 referendum is informative about the *level* of the ceiling on visible household taxes; it says nothing about the ceiling on a capital-income levy, which has never been tested.
 
 **(d) That efficiency is the right ranking criterion.** The paper ranks instruments by marginal excess burden, which is a utilitarian criterion applied to the tax side. A Rawlsian would weight the burden on the worst-off household differently, and a generational-neutrality criterion would weight cohorts differently. Table 11 reports the three rankings, and they do not coincide.
 
@@ -1177,6 +1202,15 @@ inequality is slackened by the lever. The lever is available only if the third t
 of $M(x)$ holds. If it does not, $R = 65$ and the inequality must be met by
 financing, which is condition (i). $\square$
 
+Proposition 2 was stated under the declared ceilings of A8, and Proposition 3
+removes them. Under endogenous ceilings the maximum admissible yield $\Lambda$ falls
+below $R^{*}(65)$, so **condition (i) is never satisfied**: no financing mix closes
+the gap at the statutory retirement age. The trilemma therefore collapses to a
+single condition, namely (ii), the retirement-age lever and the employment rate of
+the 60 to 67 band. That is a sharper statement than the one the proposition was
+written to make, and it is the one the evidence supports: there is no financing
+solution, and there is only the retirement-age solution.
+
 The proposition is not a restatement of the obvious. It identifies the exact
 quantity that separates an impasse from a solution: the employment rate of the
 60 to 67 band. Two configurations are consistent with the 2026 vote and lead in
@@ -1233,11 +1267,26 @@ We state the limitations plainly, because the credibility of the numbers depends
 
 4. **The discount rate dominates the sustainability gap.** $G_0$ moves from roughly CHF 1,000 bn at a 1 per cent real discount rate to CHF 200 bn at 3 per cent, because the gap grows at a rate close to the discount rate. The *required annual revenue* is much more stable (CHF 7–9 bn at 2 per cent, CHF 6–8 bn at 3 per cent), which is why we report the flow rather than the stock as the headline.
 
-5. **The political ceilings are assumptions.** A8 is not estimated; it is asserted from the historical record. The existence result is conditional on it.
+5. **The political ceilings are estimated, and the estimate is negative.** Appendix F
+estimates them from the 2015, 2022 and 2026 referendums. The estimation does not
+identify them as a point, because three observations cannot pin a two-parameter vote
+model with an unrestricted status-quo term. It does identify the sign, and the sign
+is negative: at the rates the sustainability constraint requires, no instrument
+commands a majority under either specification. The constructive result of Section 6
+is therefore conditional on ceilings that no vote has tested.
 
-6. **The retirement age is deterministic.** Section 5.7 reports the gap as a function of $R$, and the stochastic extension of Section 7 holds $R$ at 65. The interaction between the two, a lever that is itself subject to a political condition estimated under uncertainty, is characterised formally in Section 9.2 but not simulated.
+6. **The within-cohort incidence is calibrated, not estimated.** The layer of
+Section 5.10 distributes a known aggregate burden across quintiles and household
+types using budget shares and concentration measures from published aggregates. It
+is not a microsimulation: it has no behavioural response, no eligibility rules and
+no second-round effects, and it cannot speak to transitions between income states.
+It is reported because a calibrated number with a stated bias direction is worth
+more than a qualitative claim, and it is labelled because the reader must know which
+of the two they are reading.
 
-7. **No within-cohort heterogeneity.** The model has one representative household per cohort, so it cannot address the distributional question *within* a generation, which is precisely where a mineral oil tax and a VAT are most damaging. We handle that qualitatively in Section 8.2 and flag it as the most important extension.
+7. **The retirement age is deterministic.** Section 5.7 reports the gap as a function of $R$, and the stochastic extension of Section 7 holds $R$ at 65. The interaction between the two, a lever that is itself subject to a political condition estimated under uncertainty, is characterised formally in Section 9.2 but not simulated.
+
+
 
 ---
 
@@ -1263,7 +1312,12 @@ electorate cannot.
 
 **And the constraint is not the objective.** The formal non-burdening constraint (no increase in wage contributions, no increase in VAT) is not the same thing as protecting the active workforce and families. A mineral oil surcharge satisfies the letter of the constraint while hitting the same households in their weekly budget. If the substantive objective is to protect families and workers, the admissible set shrinks to the capital-based instruments, and the political problem becomes harder rather than easier.
 
-The reform outline that the Federal Council intends to present in the first quarter of 2027 will be assessed by whether it acknowledges these trade-offs. The arithmetic developed here indicates that the space of solutions is non-empty but narrow, and that it passes through a base, capital income, that Swiss politics has so far declined to use.
+The reform outline that the Federal Council intends to present in the first quarter of 2027 will be assessed by whether it acknowledges these trade-offs. The space of solutions is non-empty under the declared ceilings of A8. Under the
+ceilings that a simple vote model implies, it is empty. The trilemma is the
+condition under which it could be escaped, and the trilemma has collapsed to a
+single term: the retirement-age lever, and the employment rate of the 60 to 67 band
+that makes the lever politically usable. That is the paper's central result, and it
+is a statement about a labour-market variable rather than about a tax.
 
 ---
 
