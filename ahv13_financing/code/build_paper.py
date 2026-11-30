@@ -1,5 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Life Optimizer
+# Copyright (C) 2026 MILAN NIKOLIC
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
 """
 build_paper.py -- generate the LaTeX source of the A13-AHV paper and compile it
 to PDF.
@@ -269,6 +285,9 @@ FIGURES = {
     "Figure 1": ("fig:fund", "fig1_fund_and_tau.png"),
     "Figure 2": ("fig:incidence", "fig2_incidence_revenue.png"),
     "Figure 3": ("fig:accounts", "fig3_accounts_automation.png"),
+    "Figure 4": ("fig:bc_tau", "fig4_bc_tau_paths.png"),
+    "Figure 5": ("fig:bc_cycle", "fig5_bc_cycle.png"),
+    "Figure 6": ("fig:bc_war", "fig6_bc_war_risk.png"),
 }
 
 
@@ -302,6 +321,9 @@ def table_env(rows: list[list[str]], caption: str) -> str:
     if ncol == 7:                      # Table 1: mix / instruments / numbers
         spec = r"@{}p{0.9cm}Xp{1.0cm}Xp{1.5cm}p{1.5cm}p{1.0cm}@{}"
         size = r"\small"
+    elif ncol >= 8:                    # Table 7: strategies under uncertainty
+        spec = "@{}p{1.95cm}" + "*{%d}{%sX}" % (ncol - 1, rag) + "@{}"
+        size = r"\footnotesize"
     elif ncol >= 6:                    # Table 6: the comparative matrix
         spec = ("@{}" + rag + "p{1.6cm}" + rag + "p{1.9cm}"
                 + rag + "p{2.05cm}" + rag + "p{1.15cm}" + "XX@{}")
