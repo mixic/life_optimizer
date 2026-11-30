@@ -708,21 +708,38 @@ def convert(md_path: str) -> tuple[str, str]:
         # ---- lists -----------------------------------------------------------
         mi = re.match(r"^[-*]\s+(.*)$", s)
         me = re.match(r"^(\d+)\.\s+(.*)$", s)
-        if mi or me:
+        # A list can only start at the beginning of a block.  Without this check a
+        # sentence that happens to wrap after a number ("... rejected by 55 to" /
+        # "45. A one-dimensional model ...") is read as a numbered item.
+        at_block_start = i == 0 or not lines[i - 1].strip()
+        if (mi or me) and (at_block_start or list_kind is not None):
             flush_para()
             kind = "item" if mi else "enum"
             if list_kind != kind:
                 close_list()
                 body.append(r"\begin{itemize}" if kind == "item" else r"\begin{enumerate}")
                 list_kind = kind
+                enum_next = 1
+            if me:
+                num = int(me.group(1))
+                if num != enum_next:
+                    raise SystemExit(
+                        "enumerated list out of sequence: expected item %d, found %d "
+                        "(line %d)" % (enum_next, num, i + 1))
+                enum_next = num + 1
             txt = mi.group(1) if mi else me.group(2)
-            # a list item may be wrapped over several source lines: consume the
-            # continuation lines until a blank line or a new structural token
+            # A list item may be wrapped over several source lines: consume the
+            # continuation lines until a blank line or a new structural token.
+            # A line that starts with a number and a full stop continues the item
+            # unless that number is the next item of this list, which is what
+            # distinguishes a new item from a sentence opening on a year.
             item = [txt]
             i += 1
             while i < n:
                 nxt = lines[i].strip()
-                if (not nxt or re.match(r"^([-*]|\d+\.)\s+", nxt)
+                mnum = re.match(r"^(\d+)\.\s+", nxt)
+                if (not nxt or re.match(r"^[-*]\s+", nxt)
+                        or (mnum and int(mnum.group(1)) == enum_next)
                         or nxt.startswith("|") or nxt.startswith("#")
                         or nxt.startswith("$$") or nxt == "---"):
                     break
