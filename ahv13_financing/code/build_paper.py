@@ -374,7 +374,7 @@ def convert(md_path: str) -> tuple[str, str]:
         nonlocal para
         if para:
             target = abstract if mode == "abstract" else body
-            target.append(" ".join(x.strip() for x in para))
+            target.append(inline(" ".join(x.strip() for x in para)))
             target.append("")
             para = []
 
@@ -591,7 +591,7 @@ def convert(md_path: str) -> tuple[str, str]:
 
         # ---- ordinary paragraph text ----------------------------------------
         close_list()
-        para.append(inline(s))
+        para.append(s)
         i += 1
 
     flush_para()
