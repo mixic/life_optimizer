@@ -107,17 +107,9 @@ $\eta$, so the base contracts again and the eventual adjustment exceeds the part
 
 $$\alpha_t \uparrow \;\Rightarrow\; W_t \downarrow \;\Rightarrow\; \tau_t \uparrow \;\Rightarrow\; (1-\tau_t)w_t \downarrow \;\Rightarrow\; L_t \downarrow \;\Rightarrow\; W_t \downarrow \quad (3)$$
 
-The chain in (3) is not a sequence of independent steps but the description of a fixed
-point. Substituting the labour-supply response $\partial \ln L_t/\partial \tau_t =
--\eta/(1-\tau_t)$ into (1) and solving for the equilibrium derivative gives
-
-$$\frac{\partial \tau_t}{\partial \alpha_t}\bigg|_{\text{equilibrium}} = \left[1-\eta\,\frac{\tau_t}{1-\tau_t}\right]^{-1}\frac{\partial \tau_t}{\partial \alpha_t}\bigg|_{\text{partial}},$$
-
-so that the behavioural channel **amplifies** the partial one by the factor
-$\left[1-\eta\tau_t/(1-\tau_t)\right]^{-1}$, which equals 1.04 at $\eta = 0.40$ and
-$\tau_t = 8.65$ per cent, and which rises with both. The amplification is modest at any
-single date and cumulative over a fifty-year projection; Section 5.6 reports its fiscal
-consequence, and Appendix A.1 derives it.
+The chain in (3) describes a fixed point rather than a sequence of independent
+steps, and the equilibrium response exceeds the partial one by the amplification
+factor derived in Appendix A.1, which equals 1.04 at the calibrated values.
 
 Two claims should be kept apart, because only one of them is a policy object. The first
 concerns production: automation lowers the labour share, so the wage sum grows more slowly
@@ -179,6 +171,12 @@ the break-even age, the present value of one year of age, the support-ratio
 projection that drives it, and a trilemma proposition (Section 9.2) that states the
 exact condition under which sustainability, non-burdening and electoral feasibility
 are jointly satisfiable.
+
+8. A third channel of automation (Section 3.3 and Section 6.5): participation,
+complementarity and administration, priced as a dividend of CHF 0.29 billion a year in
+2035. It is positive, it requires no tax, and it is a thirtieth of what the constraint
+requires, which is the point: the AI channels mitigate the erosion without reversing
+it.
 
 ---
 
@@ -276,7 +274,7 @@ $$\frac{W_t^{AI}}{W_t} = \big(1-\delta_t(1-\eta_U)\big)\big(1+\gamma\theta_C s_t
 where $s_t$ is the automation progress index of (10). The dividend relative to full
 substitution is $\tau_t W_t[(\cdot) - (1-\delta_t)]$ plus the administrative saving. It
 is positive by construction and it is small, because the two recoveries are fractions
-of a loss rather than gains in their own right. Section 6.6 prices it.
+of a loss rather than gains in their own right. Section 6.5 prices it.
 
 **This is the single most consequential assumption in the paper.** We therefore report every result under both the automation scenario and a counterfactual with a constant labour share.
 
@@ -538,7 +536,7 @@ The required revenue roughly triples. Mechanically this is the boomerang: a 16.7
 
 **Figure 3.** (a) Generational accounts under the status quo. (b) Revenue required in 2035 under the two automation scenarios.
 
-**The AI dividend.** Priced on the calibration of Section 6.6, the three channels
+**The AI dividend.** Priced on the calibration of Section 6.5, the three channels
 are worth CHF 0.29 billion per year in 2035 and CHF 4.4 billion by 2100, with a band
 of 0.15 to 0.43 in 2035 across the parameter ranges. That is 3.7 per cent of the
 2035 requirement of CHF 7.9 billion, and it is smaller than the ten per cent claimed
@@ -721,6 +719,7 @@ would raise the retired share further rather than lower it.
 The constraints priced here are not independent of the political one. Section 9.2
 assembles the three into Proposition 2, and the reader who wants the conclusion
 of the exercise rather than its accounting should turn to it after this section.
+
 ### 5.10 Within-cohort incidence: the burden inside a generation
 
 The analysis so far prices the constraint on generations and on two household types.
@@ -874,7 +873,7 @@ assumption A8 in a stronger sense than that section originally claimed: not mere
 that the ceilings are declared, but that endogenising them reverses the verdict.
 
 
-### 6.6 The AI dividend and the existence condition
+### 6.5 The AI dividend and the existence condition
 
 The existence condition of Section 6.1 is an inequality between the required revenue
 and the maximum admissible yield. The AI dividend enters that inequality as a third
@@ -916,7 +915,7 @@ moves it by four per cent. It is reported because a paper that models automation
 as a threat has told half the story, and because the half it omits is the half the
 political debate is actually about.
 
-### 6.5 The robustness region and the distance from emptiness
+### 6.6 The robustness region and the distance from emptiness
 
 Proposition 1 is a statement about emptiness, and emptiness is a knife-edge
 property: a set can be non-empty and yet be one percentage point of political
@@ -1429,7 +1428,7 @@ This paper has asked whether that gap can be closed without wage contributions a
 **The price of the constraint is front-loading.** Every feasible mix costs current and near-future cohorts 0.5–1.5 per cent of lifetime resources relative to a status quo that defers the adjustment. The constraint does not eliminate the burden; it transfers the burden from future cohorts to current owners of capital. That is a defensible choice, but it remains a choice, and the analysis has sought to make it visible rather than to present it as a technical result.
 
 **Automation is not only a threat.** It removes work that the workforce no longer
-wants to do, and it amplifies work that it does. The three channels of Section 6.6 are
+wants to do, and it amplifies work that it does. The three channels of Section 6.5 are
 worth CHF 0.29 billion a year in 2035 and CHF 4.4 billion by 2100, which is 3.7 per
 cent of what the constraint requires. The dividend is real, it requires no tax, and it
 is small. It does not replace the capital-income levy. It does lower the threshold on
@@ -1453,21 +1452,6 @@ condition under which it could be escaped, and the trilemma has collapsed to a
 single term: the retirement-age lever, and the employment rate of the 60 to 67 band
 that makes the lever politically usable. That is the paper's central result, and it
 is a statement about a labour-market variable rather than about a tax.
-
----
-
-## 12. Scope of this version
-
-This paper states the non-burdening constraint on household outcomes rather than on
-the instrument set, prices it, and assembles it with the sustainability and
-electoral constraints into the trilemma of Proposition 2. The workstreams that
-remain open, with the reason each is open and the direction in which closing it
-would move the results, are documented in `RESPONSE.md` in the replication package
-rather than in the paper. The three that matter for the conclusions are the
-microsimulation of household types, the endogenous political ceilings, and the
-calibration of the model's wealth stock to the national accounts; the first would
-sharpen the incidence result, the second would make the existence result conditional
-on a model rather than on a declaration, and the third is bounded in Section 5.9.
 
 ---
 

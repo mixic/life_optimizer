@@ -192,3 +192,21 @@ a range the literature supports. The band is 0.15 to 0.43 in 2035. A task-conten
 adoption of the Acemoglu-Restrepo framework to the Swiss labour force would replace
 three declarations with three estimates, and it is the natural next step for this
 channel.
+
+## Scope note, moved out of the paper
+
+The following paragraph was Section 12 of the paper and is now here, because a change
+log is not a section of a scientific argument.
+
+This paper states the non-burdening constraint on household outcomes rather than on the
+instrument set, prices it, assembles it with the sustainability and electoral
+constraints into the trilemma of Proposition 2, and reports that the constructive result
+does not survive the endogenisation of the political ceilings. It then prices a third
+automation channel, the AI dividend, which is positive and worth a thirtieth of the gap.
+The workstreams that remain open, with the reason each is open and the direction in
+which closing it would move the results, are in the register above. The three that
+matter for the conclusions are the microsimulation of household types, the task-content
+calibration behind the AI dividend, and the legal opinion that would settle Article 86.
+The first would sharpen the incidence result, the second would replace three declared
+parameters with three estimates, and the third would determine whether the mineral oil
+bridge exists at all.
