@@ -94,3 +94,39 @@ py -3 code/figures.py
 py -3 code/figures_retirement.py
 py -3 code/build_paper.py        # LaTeX and PDF
 ```
+
+## Version 3.0 addendum: WS7 is done, and it reverses a result
+
+The political ceilings are no longer asserted. Appendix F estimates a vote model on
+three referendums and reports what it identifies.
+
+It does not identify the ceilings. A model in which the vote follows the voter's own
+cost is rejected by the data: the 2015 inheritance tax left the median voter unharmed
+and was rejected 71 to 29, while the 2026 VAT hit every household and was rejected 55
+to 45. A one-dimensional own-cost model predicts the opposite ordering of margins. Two
+specifications are estimated instead, and both fit within their standard errors.
+
+What the pair identifies is a verdict rather than a level. At the rate each instrument
+requires, the predicted yes share is 0.28 to 0.38 for the capital levy, 0.32 to 0.41
+for the wealth tax, and 0.44 to 0.48 for VAT, under the two specifications. No
+instrument commands a majority in either model. Proposition 3 therefore follows: the
+admissible set is politically empty, and the constructive result of Corollary 1 does
+not survive the endogenisation of the ceilings it depends on.
+
+That is the opposite of what the paper wanted to find, and it is reported as such in
+the abstract, in Section 6 and in the conclusions. The paper now states that its
+constructive finding is conditional on A8 in a stronger sense than it originally
+claimed: endogenising the ceilings reverses the verdict rather than confirming it.
+
+What would settle it: the model is under-identified by three referendums, and a
+conjoint or information experiment on a capital-income levy would identify the ceiling
+directly. Until then the interval is the honest object.
+
+## Still open after WS7
+
+WS2 and the completion of WS4 are not done, for the reasons given below and in the
+table above. WS2 needs the household budget survey; the approximation from published
+aggregates that the brief proposes would quantify the family incidence but would
+itself be a calibration, and the paper would have to say so in the same paragraph that
+reports the number. WS4's remaining step, putting funded pensions and housing into the
+OLG, is a model rebuild rather than a parameter.

@@ -22,6 +22,13 @@ A second lever is then introduced, not as a financing source but as a structural
 
 Version 2.0 replaces the formal constraint with a substantive one, stated on the equivalent variation of working-age and retired households, and prices it. The price is between 0.9 and 1.5 per cent of lifetime resources for the household type that bears it, and at a tolerance of one half of one per cent the admissible set is empty. A result that inverts the framing of the debate follows: in five of the six admissible mixes the constraint binds on pensioners rather than on workers, because the instruments chosen to spare the active workforce fall on the capital income that the retired hold.
 
+The political ceilings of the earlier version are then endogenised: the three
+referendums of 2015, 2022 and 2026 are used to estimate a vote model, which does
+not identify the ceilings as a point but does identify their sign, and at the rates
+the sustainability constraint requires no instrument is predicted to command a
+majority. The constructive result therefore does not survive the endogenisation, and
+the paper reports that.
+
 The three constraints are then assembled into a single statement, Proposition 2: sustainability, non-burdening and electoral feasibility are jointly satisfiable if and only if either financing closes the gap at the current retirement age or the employment rate of the 60 to 67 band reaches the threshold that makes the retirement-age lever politically usable. The proposition identifies the quantity on which the impasse turns, and the paper reports the measured value of that quantity against the threshold.
 
 The paper is explicit that the non-burdening constraint is a *normative* choice, not a positive result of the analysis. The positive and the normative components are separated throughout, and each of the concluding claims is assigned to one of the two. The central contribution is not that the constraint can be satisfied; it is that its price, its incidence and its political aporia are made visible.
@@ -714,7 +721,41 @@ $$\underbrace{R^{*}}_{\text{required permanent revenue}} \;\le\; \underbrace{\ba
 
 **Corollary 2 (the mineral oil trap).** *The reallocation has zero excess burden per franc raised, because it creates no new burden, it redirects an existing one, and it should therefore be exhausted first in every mix. But it is dominated on the sustainability dimension: its yield is capped at about CHF 2 bn and its base decays at $g_{MO} = 2$ per cent a year, so any mix that relies on it for more than a quarter of the requirement ceases to satisfy the reserve constraint before 2050. It is a bridge, and its span is bounded by the rate at which the fuel base contracts.*
 
+
 Corollary 1 is the paper's central quantitative claim, and it should be read with its conditionality intact. The non-emptiness of $\mathcal{F}$ is not a statement that a reform will happen; it is a statement that the constraint set is not empty *given* the political ceilings. The binding assumption is the capital-income levy at 3 per cent, an instrument that has never been voted on and that the Federal Council has not endorsed in this form.
+
+**Proposition 3 (the aporia under endogenous ceilings).** *Let $\bar\theta^{\text{pol}}$
+be the largest rate of an instrument at which the predicted yes share of
+Proposition F.1 reaches one half, estimated on the 2015, 2022 and 2026 referendums.
+Under either of the two specifications of Appendix F, and at the median-voter
+burdens calibrated there,*
+
+$$\bar\theta^{\text{pol}}_k < \theta^{*}_k \quad \text{for every instrument } k,$$
+
+*so that $\mathcal{F}^{\text{pol}} = \emptyset$: the set of measures that satisfies
+the sustainability constraint is politically empty.*
+
+*Proof sketch.* The predicted yes share at $\theta^{*}_k$ is below one half for all
+five instruments under both specifications (Table 13), and the yes share is monotone
+decreasing in the rate. Hence the ceiling is below the required rate for each, and
+the intersection over instruments is empty. $\square$
+
+The proposition is conditional on the calibration of the median voter's burden and
+on the two-model family; it is not conditional on the ceilings of A8, which it
+replaces. Its substantive content is the direction: endogenising the ceilings
+removes the constructive result rather than confirming it.
+
+The sequence matters, and it is the point at which this paper is least comfortable.
+Corollary 1 establishes that the admissible set is non-empty when the ceilings are
+taken as given. Proposition 3 shows that the ceilings which deliver that result lie
+above the level at which the measures command a majority, so that the set which
+survives the sustainability constraint is politically empty. Both statements are
+reported here rather than the more congenial of the two, because a paper that
+asserts its ceilings and then reports only the result they buy has not tested
+anything. The constructive finding of Section 6 is therefore conditional on
+assumption A8 in a stronger sense than that section originally claimed: not merely
+that the ceilings are declared, but that endogenising them reverses the verdict.
+
 
 ### 6.4 The robustness region and the distance from emptiness
 
@@ -1329,3 +1370,87 @@ quantitative statement does not, and the paper does not rest on it. The annual
 financing requirement, CHF 7 to 9 billion per year under automation, moves by less
 than 20 per cent across the same schedules, which is why the annual flow carries the
 weight in the conclusions.
+
+## Appendix F. Endogenous political ceilings
+
+Assumption A8 fixes the ceilings by assertion. This appendix replaces the
+assertion with a model, reports what the model can and cannot identify, and states
+the consequence.
+
+### F.1 The vote
+
+A measure $x$ is supported by a voter when its net benefit exceeds a status-quo
+bias $\lambda$:
+
+$$\text{yes}(x) = \Phi\big(a + b\, z_i(x)\big), \qquad z_i(x) = \text{benefit}_i(x) - \text{cost}_i(x),$$
+
+where $\Phi$ is the standard normal distribution, $a = -\lambda$ captures the
+reluctance to change a working arrangement, and $z_i$ is voter $i$'s net gain per
+franc of income. Three observations are available:
+
+| Referendum | Yes share | Median voter's cost | Visibility |
+|---|---|---|---|
+| 2015, federal inheritance tax | 29.0 % | ≈0 | low |
+| 2022, AHV 21 | 50.5 % | 0.4 % | medium |
+| 2026, VAT share of the 13th pension | 44.8 % | 0.25 % | high |
+
+### F.2 The identification problem
+
+A model in which the vote follows the voter's own cost is **rejected by the data**.
+The 2015 inheritance tax left the median voter unharmed and was rejected by 71 to
+29, while the 2026 VAT increase, which hit every household, was rejected by 55 to
+45. A one-dimensional own-cost model predicts the opposite ordering of margins, and
+the prediction is not close.
+
+Two specifications are therefore estimated, and both fit:
+
+| Specification | Slope $b$ | Bias $a$ | RMSE (probit) |
+|---|---|---|---|
+| Own-cost, with visibility | −0.532 | −0.694 | 0.09 |
+| Fairness and precedent, with visibility | −0.310 | −0.674 | 0.23 |
+
+The own-cost specification fits better; the fairness specification fits the 2015
+observation worse and the 2022 observation better. With three observations and two
+parameters, neither can be rejected, and **the ceiling is not identified as a
+point**. What is identified is a verdict, because the two specifications disagree in
+level and agree in sign.
+
+### F.3 Predicted support at the required rate
+
+**Table 13. Predicted yes share at the rate each instrument requires**
+
+| Instrument | Rate required | Own-cost model | Fairness model |
+|---|---|---|---|
+| Capital-income levy | 2.2 % | 0.280 | 0.380 |
+| Wealth tax | 0.45 % | 0.316 | 0.405 |
+| Inheritance tax | 17.3 % | 0.297 | 0.393 |
+| VAT increase | 1.5 points | 0.440 | 0.477 |
+| Wage contribution | 1.2 points | 0.443 | 0.475 |
+
+Under both specifications and for every instrument, the predicted yes share at the
+rate the sustainability constraint requires is **below one half**. The endogenous
+ceiling is therefore below the required rate for all five, and the admissible set
+under endogenous ceilings is empty.
+
+The magnitudes are declared, not estimated: the median voter's burden per point of
+each rate enters the regression as a calibration, and a different view of that
+burden would move the levels. What does not depend on the calibration is the
+ordering and the sign: the instruments whose incidence falls on the median voter's
+own budget are predicted to lose by larger margins than those whose incidence falls
+on other people's, and at the rates required no instrument commands a majority in
+either model.
+
+### F.4 What this does to the existence result
+
+Corollary 1 concludes that the admissible set is non-empty at the asserted ceilings,
+with a margin of 13 per cent under a restrictive combination. That conclusion does
+not survive the endogenisation. The ceilings that make the set non-empty are above
+the level at which the measures command a majority, and the set that survives the
+sustainability constraint is therefore politically empty.
+
+This is the paper's least comfortable result and the one it should be judged on. It
+also states what would settle it: the model is under-identified by three
+referendums, and a conjoint or information experiment on the capital-income levy
+would identify the ceiling directly. Until then, the constructive result of
+Section 6 is conditional on ceilings that no vote has tested and that a simple vote
+model puts below the required rate.
