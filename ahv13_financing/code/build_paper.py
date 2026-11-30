@@ -607,8 +607,19 @@ def convert(md_path: str) -> tuple[str, str]:
                 body.append(r"\begin{itemize}" if kind == "item" else r"\begin{enumerate}")
                 list_kind = kind
             txt = mi.group(1) if mi else me.group(2)
-            body.append(r"\item " + inline(txt))
+            # a list item may be wrapped over several source lines: consume the
+            # continuation lines until a blank line or a new structural token
+            item = [txt]
             i += 1
+            while i < n:
+                nxt = lines[i].strip()
+                if (not nxt or re.match(r"^([-*]|\d+\.)\s+", nxt)
+                        or nxt.startswith("|") or nxt.startswith("#")
+                        or nxt.startswith("$$") or nxt == "---"):
+                    break
+                item.append(nxt)
+                i += 1
+            body.append(r"\item " + inline(" ".join(item)))
             continue
 
         # ---- ordinary paragraph text ----------------------------------------
