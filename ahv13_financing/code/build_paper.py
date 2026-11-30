@@ -292,6 +292,8 @@ FIGURES = {
     "Figure 8": ("fig:support", "fig8_support_ratio.png"),
     "Figure 9": ("fig:polmap", "fig9_political_map.png"),
     "Figure 10": ("fig:within", "fig10_within_cohort.png"),
+    "Figure 11": ("fig:legalmap", "fig11_legal_map.png"),
+    "Figure 12": ("fig:legalavail", "fig12_legal_availability.png"),
 }
 
 

@@ -1130,6 +1130,11 @@ The utilitarian and Rawlsian orderings agree; the generational-neutral ordering 
 
 Table 12 consolidates the five criteria for every mix.
 
+The legal column of Table 12 follows Appendix G, which scores each instrument on a
+0 to 5 scale: the capital-income levy 4, the mineral oil reallocation 2, the wealth
+and inheritance taxes 1. The scores are assessments by the authors and not a legal
+opinion; the criteria behind each are stated in G.3.
+
 **Table 12. Comparative matrix (automation scenario unless stated)**
 
 | Mix | Fiscal sustainability | Intergenerational incidence (mean / worst) | Efficiency (MEB) | Legal feasibility | Political feasibility |
@@ -1234,6 +1239,47 @@ variable that no financing instrument can move.
 ![Figure 9](../figures/fig9_political_map.png)
 
 **Figure 10.** The two constraints and their intersection. A mark of $\checkmark$ means the condition is met, $\sim$ that it is conditional, and $\times$ that it is not.
+
+### 9.3 Legal availability, and how much of the uncertainty it explains
+
+The legal position of each instrument is assessed in Appendix G. Two results from
+it belong here, because they bound the economic analysis from outside.
+
+![Figure 11](../figures/fig11_legal_map.png)
+
+**Figure 11.** The legal position of each instrument: whether an amendment of the
+Constitution is required, whether a double majority follows, and the feasibility
+score of Appendix G.
+
+**No instrument is legally impossible, and the constraint that blocks the federal
+contribution is not a legal one.** The federal contribution can be raised by
+ordinary statute, and the same is true of VAT and of the wage contribution. What
+rules those three out is the non-burdening constraint and, for the federal
+contribution, the requirement that the money be found elsewhere in the budget. The
+two instruments that require an amendment, a federal wealth tax and a federal
+inheritance tax, are the two lowest-scoring and the two that the record already
+rejected.
+
+**The instruments that carry the paper's result are contingent on a contested
+reading.** The mineral oil reallocation is available without a vote under the narrow
+reading of Article 86 and requires an amendment under the broad one; the
+capital-income levy is ordinary legislation if it sits inside the existing direct
+federal tax and an amendment if it is a separate tax. Under the readings declared in
+Appendix G, the probability that each is available at all is 0.70 and 0.73
+(Figure 12).
+
+![Figure 12](../figures/fig12_legal_availability.png)
+
+**Figure 12.** The probability that an instrument can be used at all, combining the
+contested readings with the referendum evidence of Appendix F.
+
+The consequence for the rest of the paper is a matter of which uncertainty dominates.
+Legal availability is uncertain by roughly a factor of three across instruments, from
+0.34 to 1.00. Economic uncertainty about the required revenue is a factor of about
+1.5 across the automation scenarios. Political feasibility, from Appendix F, ranges
+from 0.28 to 0.48 in predicted support and is decisive. The legal uncertainty is
+therefore second-order against the political one, and the paper's conclusion does not
+turn on resolving it.
 
 **Economically efficient but politically blocked.**
 
@@ -1569,3 +1615,68 @@ referendums, and a conjoint or information experiment on the capital-income levy
 would identify the ceiling directly. Until then, the constructive result of
 Section 6 is conditional on ceilings that no vote has tested and that a simple vote
 model puts below the required rate.
+
+## Appendix G. Legal position of the instruments: an assessment
+
+This appendix is an **assessment by economists, not a legal opinion**. It records
+what each instrument would have to rest on, whether that requires an amendment of the
+Federal Constitution, and what follows for the referendum requirement. It does not
+substitute for the review of a constitutional lawyer, and the score attached to each
+instrument is a summary of the criteria stated here rather than a legal conclusion.
+
+### G.1 The constitutional structure
+
+Three provisions matter.
+
+**Article 86** authorises the Confederation to levy a consumption tax on motor fuels
+and binds the use of its revenue to road-transport tasks. The binding is a
+constitutional earmarking, and it is implemented in ordinary legislation, principally
+the Bundesgesetz über die Verwendung der zweckgebundenen Mineralölsteuer (SR
+725.116.2). Two readings of the interaction are possible. Under the **narrow**
+reading, the earmarking constrains the share of the revenue that the statute assigns
+to road tasks, and the share that the statute does not assign is at the disposal of
+the legislature; redirecting that share to the AHV would then be an amendment of the
+statute, subject to the ordinary referendum. Under the **broad** reading, Article 86
+earmarks the revenue as such, and any redirection requires an amendment of the
+Constitution, with a double majority.
+
+The assessment uses the narrow reading as the statutory case and treats the broad one
+as requiring a vote. That is a declared position, not a finding. It should also be
+recorded that the public debate attributes roughly 40 per cent of the proceeds to the
+general federal budget, while the constitutional text is reported to reserve a
+smaller, defined share; the reconciliation of the two figures requires the statute and
+the practice, and is the first thing a legal opinion would have to settle.
+
+**Article 128** gives the Confederation the direct federal tax on income and on
+profit. Capital income is income within that tax, so a surcharge on capital income
+that sits inside the existing tax is a change of rate and structure in ordinary
+legislation. A separate tax on capital income, and a fortiori a federal tax on wealth
+or on inheritances, is not covered: the Confederation has no federal wealth tax, the
+2015 initiative to create a federal inheritance tax was rejected by 71 per cent, and
+either would require an amendment.
+
+**Article 130** carries VAT, and Article 112 carries the AHV. Neither raises an
+obstacle of the kind above.
+
+### G.2 The referendum requirement
+
+An amendment of the Constitution requires a double majority of the people and the
+cantons. An amendment of a statute is subject to the optional referendum, which
+requires a majority of the people only. The distinction is the reason the mineral oil
+and capital-income instruments are scored above the wealth and inheritance taxes
+despite being legally less certain: their failure mode is a statute that is challenged,
+not a constitution that must be changed.
+
+### G.3 The score
+
+The 0 to 5 score of Table 12 combines four criteria, each assessed here and none of
+them weighted: whether the instrument fits an existing federal competence; whether an
+amendment is required; whether a double majority follows; and whether the
+Constitution already contains a practice that constrains the instrument. A score of 5
+means no obstacle beyond an ordinary statute, 4 means an ordinary statute with a
+contested competence, 2 means available only under an interpretation that is itself
+contested, and 1 means an amendment that the record has already rejected.
+
+The scores are in Table 12 and Figure 11. They are the weakest numbers in the paper,
+and they are reported because a binary "legal / illegal" would be false and a
+qualitative paragraph would be unfalsifiable.
