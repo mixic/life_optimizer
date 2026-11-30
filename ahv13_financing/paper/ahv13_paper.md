@@ -292,6 +292,16 @@ Each instrument is described by a base, a statutory rate and a yield. The refere
 | Financial transaction tax | securities turnover | reference rate | 2.00 (max ≈ 2.8) |
 | Federal contribution | general budget | CHF 3 bn | 3.00 |
 
+**The AI-attributable variant of the capital levy (M4a).** The levy can be narrowed
+from household capital income to the part of corporate profit that can be attributed to
+automated production. Write $\Pi_t$ for corporate profit and $\pi^{AI}$ for the
+attributable share; the instrument raises $\theta^{AI}\pi^{AI}\Pi_t$ and the required
+rate is $\theta^{AI} = R/(\pi^{AI}\Pi_0)$. Unlike M4, which falls on the capital income
+of households and therefore on the retired, M4a is levied on firms and shifted. The
+incidence split of Section 5.9 assumes the empirical division: one third to labour, one
+third to consumers, the residual to shareholders, of whom the pension funds own a fifth.
+Section 6.5 evaluates it.
+
 Three modelling decisions deserve comment.
 
 *Revenue consistency.* The model's aggregate household wealth (CHF 1,822 bn in 2025) is below the national-accounts figure of about CHF 4,900 bn, because the model has neither funded occupational pensions nor housing and because pure life-cycle models under-predict wealth. Rather than force the model's wealth to the observed level, which would require an implausible discount factor, we choose the *effective* tax rates inside the OLG so that households bear exactly the revenue the statutory rates raise on the observed bases. This guarantees fiscal consistency; it means that the distortion of capital and wealth taxes is measured on a smaller base than the statutory one, so the resulting excess burdens are **lower bounds**.
@@ -674,6 +684,23 @@ price is between 0.9 and 1.5 per cent of lifetime resources for the household ty
 that bears it. Whether that price is acceptable is not a question the model can
 answer; the model establishes only what it is.
 
+**The AI-attributable variant moves the constraint rather than evading it.** If the
+levy is narrowed to the AI-attributable share of profit, the pensioner burden falls by a
+factor of five, because the retired hold a fifth of the equity that receives profit
+rather than the two fifths of the capital-income base they hold under M4. But the
+burden does not vanish; it is shifted. Under the incidence split of Section 3.4,
+pensioners bear 8 per cent of the yield, shareholders 32, workers 30 and consumers 30.
+The constraint's maximum, which is what $\varepsilon^{*}$ measures, falls from 1.7 to
+0.3 per cent of lifetime resources, and the binding household type switches from the
+pensioner to the worker (Figure 14). That is a genuine improvement and it is not free:
+the instrument at the calibrated 20 per cent rate raises only 60 per cent of what M4
+raises, and closing the rest requires a rate of 33 per cent on a base of CHF 15 billion.
+
+![Figure 14](../figures/fig14_ai_rent_incidence.png)
+
+**Figure 14.** The same revenue under two incidence patterns: a levy on household
+capital income (M4) and a levy on AI-attributable profit (M4a).
+
 **Diversification buys admissibility, not efficiency.** The mixed instrument is the
 only one whose binding rate sits at 37 per cent of its ceiling, against 73 to 90 for
 the single-instrument mixes. It achieves that by spreading the burden across three
@@ -915,7 +942,37 @@ moves it by four per cent. It is reported because a paper that models automation
 as a threat has told half the story, and because the half it omits is the half the
 political debate is actually about.
 
-### 6.6 The robustness region and the distance from emptiness
+### 6.6 The AI pension: Proposition 5
+
+**Proposition 5 (the AI-attributable profit tax).** *Let $\pi^{AI}$ be the share of
+profit attributable to automated production, $\theta^{AI}$ the rate on it, and let a
+profit tax be shifted with shares $\lambda_L$ to labour, $\lambda_C$ to consumers and
+$1-\lambda_L-\lambda_C$ to shareholders, of whom pension funds hold $\phi$.*
+
+*(i) The instrument meets the revenue requirement exactly when
+$\theta^{AI}\pi^{AI}\Pi_0 \ge R^{*}$, which at $\pi^{AI} = 0.15$ and $\Pi_0 = $ CHF 100
+billion requires a rate of 33 per cent, against 2.2 per cent for the levy on capital
+income.*
+
+*(ii) Its $\varepsilon^{*}$ is lower than M4's whenever the burden it shifts onto
+labour and consumers is small enough, relative to their resources, that the maximum over
+household types falls. At the calibrated shares it does: $\varepsilon^{*}$ is 0.3 per
+cent against 1.7, and the binding household type switches from the pensioner to the
+worker.*
+
+*(iii) It is majority-capable only if the predicted support for a tax on the machines
+is higher than for a tax on capital, which the model of Appendix F cannot establish,
+because support there is driven by measured burden and the burden is now spread.*
+
+The proposition is the honest form of a claim that is usually made without the third
+part. The AI-attributable variant does escape the pensioner constraint, and it does so
+by spreading the burden over three groups whose combined resources are larger than the
+retired's, which is why the maximum falls. But it reaches the workers, whom M4 does not
+reach at all, and it requires a rate of 33 per cent to raise what a rate of 2.2 per cent
+raises on the wider base. It is a genuine improvement in incidence and a serious
+problem in administration, and the paper reports both rather than choosing.
+
+### 6.7 The robustness region and the distance from emptiness
 
 Proposition 1 is a statement about emptiness, and emptiness is a knife-edge
 property: a set can be non-empty and yet be one percentage point of political
