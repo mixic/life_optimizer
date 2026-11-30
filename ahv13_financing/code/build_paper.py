@@ -321,9 +321,16 @@ def table_env(rows: list[list[str]], caption: str) -> str:
     rows = [r + [""] * (ncol - len(r)) for r in rows]
 
     rag = r">{\raggedright\arraybackslash}"
-    if ncol == 7:                      # Table 1: mix / instruments / numbers
+    # width of the first column from its longest entry, so that a label like
+    # "M2 MO + wealth" is not broken over three lines
+    w1 = min(3.0, max(0.9, 0.17 * max(len(r[0]) for r in rows)))
+    long_first = max(len(r[0]) for r in rows) > 5
+    if ncol == 7 and not long_first:    # Table 1: mix / instruments / numbers
         spec = r"@{}p{0.9cm}Xp{1.0cm}Xp{1.5cm}p{1.5cm}p{1.0cm}@{}"
         size = r"\small"
+    elif ncol == 7:                     # Table 6: labels in the first column
+        spec = "@{}p{%.2fcm}" % w1 + "*{6}{%sX}" % rag + "@{}"
+        size = r"\footnotesize"
     elif ncol >= 8:                    # Table 7: strategies under uncertainty
         spec = "@{}p{1.95cm}" + "*{%d}{%sX}" % (ncol - 1, rag) + "@{}"
         size = r"\footnotesize"
