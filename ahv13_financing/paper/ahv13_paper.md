@@ -1436,6 +1436,30 @@ the one condition the trilemma collapsed to, because work that is less like an
 assembly line is work that the cohorts the retirement-age lever touches are more
 willing to do.
 
+**A variant this paper does not model is the AI-attributable profit tax.** Levying the
+surcharge on the part of profit that can be attributed to automated production, rather
+than on capital income generally, is in principle the most attractive member of the
+family. It reaches only the fraction of the capital base that automation creates, so it
+binds the substantive constraint less strongly than M4; its incidence on pension funds,
+which hold a large share of Swiss corporate equity, is not zero, but it is smaller than
+under a general levy; and it would satisfy the existence condition if the
+AI-attributable share of profit were large enough to carry the required revenue at a
+rate below the ceiling. That last clause is a condition, not a finding. The paper does
+not test it, and the instrument is not in the model.
+
+Two obstacles are decisive with the data available, and they are the reason it is
+reported as a conjecture. The attribution is not precisely possible: no Swiss
+statistic separates the part of profit attributable to automated production from the
+part attributable to everything else, and any split will be contested by the firms that
+pay it. And the political attractiveness is an argument about visibility rather than
+about support. A burden that cannot be attributed is also a burden that cannot be
+campaigned against, which is exactly the kind of effect that the vote model of
+Appendix F can neither rule in nor rule out: it predicts support from measured burden,
+and an unmeasurable burden is outside its domain. The AI-attributable profit tax is
+therefore a promising but insufficient building block. It is listed here as a
+conjecture, and it is the one place in this paper where a plausible instrument is
+described without being priced.
+
 **The trilemma is the paper's central result.** Proposition 2 states the condition
 under which the three constraints hold together, and it is a condition on one
 observable: the employment rate of the 60 to 67 band, measured at approximately
