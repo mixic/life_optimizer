@@ -130,3 +130,36 @@ aggregates that the brief proposes would quantify the family incidence but would
 itself be a calibration, and the paper would have to say so in the same paragraph that
 reports the number. WS4's remaining step, putting funded pensions and housing into the
 OLG, is a model rebuild rather than a parameter.
+
+## Version 3.1 addendum: WS2 done, WS4 bounded
+
+**WS2, within-cohort incidence.** Section 5.10 adds an incidence matrix calibrated
+from published aggregates, with the calibration labelled as such. Two results.
+
+The ranked mixes are progressive inside the cohort: the bottom quintile loses 0.24 to
+0.36 per cent of income against 1.84 to 2.16 for the top, poverty falls by 0.06 to
+0.10 points and the Gini by 0.004 to 0.005. The federal contribution is the exception
+and behaves as a lump-sum should, flat at about 1.1 to 1.2 per cent at every quintile.
+Families bear roughly a third more than singles in the same quintile, 0.60 against
+0.44 in the second and 2.50 against 1.84 in the fifth, which is the quantitative form
+of the claim that a consumption base would hit families hardest.
+
+The first run of this table produced the opposite ranking. The cause was that it
+charged the mineral oil reallocation to households, when the reallocation is a
+transfer between two parts of the state and creates no new burden (Section 3.4). The
+error is recorded in the note to Table 8 rather than quietly corrected, because it is
+the exact failure mode that a micro layer invites: a revenue that appears in the
+fiscal accounts is not thereby a cost borne by anyone.
+
+**WS4, bounded rather than completed.** The remaining gap, funded pension claims and
+housing, is not closed by rebuilding the model. It is bounded. Pension claims are not
+part of the base of a wealth tax but are part of a capital-income base, and housing is
+held disproportionately by the retired. Adding them at published age shares raises the
+retired share of the taxed base from 0.46 to 0.52 for a wealth tax and 0.57 for a
+capital-income levy, which scales the pensioner burden by 1.13 and 1.23 respectively.
+The direction remains against the paper's claim, which is the test. The third column
+of Table 7 reports it.
+
+**What remains open.** WS5, WS9, WS10, WS12, WS14, WS15 and WS16. Of these, WS10 (the
+certainty equivalent) is the one that could change a ranking rather than a magnitude,
+and WS12 is the one the authors cannot substitute for.

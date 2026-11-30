@@ -683,6 +683,67 @@ would raise the retired share further rather than lower it.
 The constraints priced here are not independent of the political one. Section 9.2
 assembles the three into Proposition 2, and the reader who wants the conclusion
 of the exercise rather than its accounting should turn to it after this section.
+### 5.10 Within-cohort incidence: the burden inside a generation
+
+The analysis so far prices the constraint on generations and on two household types.
+It says nothing about the distribution *inside* a cohort, and that is where the
+political claim lives: not burdening families is a statement about the bottom of the
+distribution, not about the average worker. The household budget survey is not in the
+replication package, so what follows is an incidence matrix calibrated from published
+aggregates rather than estimated from micro-data. It is reported because a calibrated
+number with a stated bias direction is worth more than a qualitative claim, and it is
+labelled because a reader must know which of the two they are reading.
+
+**Table 8. Within-cohort incidence by income quintile**
+
+| Mix | Q1 | Q2 | Q3 | Q4 | Q5 | Poverty, % | Poverty change | Gini change |
+|---|---|---|---|---|---|---|---|---|
+| M2 MO + wealth | −0.24 | −0.42 | −0.74 | −1.32 | −2.16 | 8.60 | −0.096 | −0.0049 |
+| M4 MO + capital | −0.33 | −0.44 | −0.63 | −1.03 | −1.84 | 8.64 | −0.060 | −0.0038 |
+| M6 MO + federal | −1.08 | −1.11 | −1.14 | −1.19 | −1.24 | 8.69 | −0.011 | −0.0004 |
+| M7 MO + mixed | −0.30 | −0.44 | −0.69 | −1.17 | −2.01 | 8.62 | −0.076 | −0.0043 |
+| M8 capital only | −0.36 | −0.51 | −0.73 | −1.21 | −2.16 | 8.63 | −0.073 | −0.0045 |
+
+*Note*: equivalent variation as a per cent of disposable income. The baseline
+poverty rate is 8.7 per cent and the baseline Gini is 0.330. M3 is not ranked, for
+the reason given in the note to Table 6. The mineral oil reallocation enters with
+zero household incidence: it is a transfer between two parts of the state, so it
+changes who receives the revenue and not who pays the tax. An earlier run of this
+table charged the reallocation to households and produced the opposite ranking, which
+is the kind of error the transfer treatment of Section 3.4 exists to prevent.
+
+Three results, and the first is the one the political argument needs.
+
+**The admissible mixes are progressive within the cohort.** For the capital-based
+mixes the bottom quintile loses between 0.24 and 0.36 per cent of income against 1.84
+to 2.16 for the top. The federal contribution is the exception and behaves as a
+lump-sum instrument should: between 1.08 and 1.24 per cent at every quintile, flat.
+
+**Families bear about a third more than singles in the same quintile.** For the
+capital levy the family in the second quintile loses 0.60 per cent against 0.44 for
+the single, and in the fifth 2.50 against 1.84 (Figure 6b). The difference is the
+higher consumption share and the lower income per adult. This is the quantitative
+form of the claim that a consumption-based instrument would hit families harder: the
+mixes considered here are capital-based, so families are not the worst hit, but the
+mechanism is measured and it is large enough to matter if the instrument mix changes.
+
+**Poverty falls and inequality falls in every capital-based mix**, by 0.06 to 0.10
+percentage points of the poverty rate and 0.004 to 0.005 Gini points. The federal
+contribution leaves both essentially unchanged.
+
+![Figure 10](../figures/fig10_within_cohort.png)
+
+**Figure 6.** (a) Within-cohort incidence by income quintile for the ranked mixes. (b) The capital-levy mix for households with and without children.
+
+The bias of the exercise, stated as the brief requires. The budget shares that drive
+the fuel and consumption incidence are calibrated at the bottom of the distribution,
+where the survey evidence is strongest, so a mix that relied on a consumption base
+would be *understated* in its regressivity. The concentration of capital income is the
+weakest of the three calibrations, and a weaker concentration would *overstate* the
+progressivity of the capital mixes. The direction of both biases is against the
+conclusion drawn here, which is why the conclusion is drawn at the level of ordering
+and not of magnitude.
+
 ---
 
 ## 6. Existence of an admissible financing mix
@@ -736,7 +797,7 @@ $$\bar\theta^{\text{pol}}_k < \theta^{*}_k \quad \text{for every instrument } k,
 the sustainability constraint is politically empty.*
 
 *Proof sketch.* The predicted yes share at $\theta^{*}_k$ is below one half for all
-five instruments under both specifications (Table 13), and the yes share is monotone
+five instruments under both specifications (Table 14), and the yes share is monotone
 decreasing in the rate. Hence the ceiling is below the required rate for each, and
 the intersection over instruments is empty. $\square$
 
@@ -874,7 +935,7 @@ much as of the shock process.
 
 The oil price is where the conflict process becomes visible. Its median in 2050 is
 78 dollars, its ninety-fifth percentile 115, and the distribution carries a right
-tail beyond 170 in the war years (Figure 7b). Because the duty is specific rather
+tail beyond 170 in the war years (Figure 8b). Because the duty is specific rather
 than ad valorem, a price spike raises the yield of the mineral oil tax in nominal
 terms while depressing the volume through the demand elasticity of $-0.8$; the two
 effects partly offset, which is why the mineral oil instrument is volatile but not
@@ -882,14 +943,14 @@ procyclical.
 
 ![Figure 4](../figures/fig4_bc_tau_paths.png)
 
-**Figure 6.** The contribution rate required under each financing strategy, median path over 4,000 draws. The status quo begins to adjust in 2037; the capital-income levy holds the statutory rate until 2053.
+**Figure 7.** The contribution rate required under each financing strategy, median path over 4,000 draws. The status quo begins to adjust in 2037; the capital-income levy holds the statutory rate until 2053.
 
 ### 7.3 The strategies under uncertainty
 
-Table 8 reports the outcome of the seven strategies. Three results are robust to the
+Table 9 reports the outcome of the seven strategies. Three results are robust to the
 introduction of uncertainty and one is not.
 
-**Table 8. Strategies under a stochastic business cycle (4,000 paths)**
+**Table 9. Strategies under a stochastic business cycle (4,000 paths)**
 
 | Strategy | $\tau$ 2075 | Fund 2075, CHF bn | P(adjustment) | Adjustments in a contraction | Top quintile, 2075 | Bottom quintile, 2075 | Poverty 2075 |
 |---|---|---|---|---|---|---|---|
@@ -910,7 +971,7 @@ propensities reaches aggregate demand.
 
 *Second*, the ranking of instruments is unchanged, and the capital-income levy
 remains the only instrument that both delays the adjustment and improves its
-incidence (Figure 6). It holds the statutory rate until 2053 where the status quo gives way in
+incidence (Figure 7). It holds the statutory rate until 2053 where the status quo gives way in
 2037, and it is the only strategy under which the bottom quintile loses less than
 the top. VAT is regressive in the same direction the certainty analysis predicted,
 and is the only strategy that raises the poverty rate.
@@ -927,7 +988,7 @@ level of output through the demand channel.
 
 ![Figure 5](../figures/fig5_bc_cycle.png)
 
-**Figure 7.** (a) Distribution of Swiss real GDP growth over 4,000 paths, 2026–2075. (b) Distribution of the oil price in 2050, with the conflict-driven right tail.
+**Figure 8.** (a) Distribution of Swiss real GDP growth over 4,000 paths, 2026–2075. (b) Distribution of the oil price in 2050, with the conflict-driven right tail.
 
 ### 7.4 The incidence of risk
 
@@ -946,14 +1007,14 @@ pro-cyclicality of the adjustment is therefore a property of the *level* at whic
 the floor binds, and not of the timing of the shock.
 
 Conflict is the dimension on which the world matters most, and on which it matters
-least for the fund (Table 9). A high-conflict world (a war year in 2.7 per cent of
+least for the fund (Table 10). A high-conflict world (a war year in 2.7 per cent of
 years, against 0.18 in the low case) cuts mean growth from 1.51 to 1.27 per cent
 and the fifth percentile from 0.45 to 0.09, while moving the median 2050 fund by
 CHF 2 billion. The asymmetry is the point: the fund is exposed to demography, the
 economy to the world, and a financing architecture that stabilises the first does
 not insure against the second.
 
-**Table 9. The business cycle under three conflict regimes**
+**Table 10. The business cycle under three conflict regimes**
 
 | Regime | P(≥1 war year) | War years | Mean growth | Growth, 5th pct | Fund 2050, CHF bn | Brent 2050 |
 |---|---|---|---|---|---|---|
@@ -963,7 +1024,7 @@ not insure against the second.
 
 ![Figure 6](../figures/fig6_bc_war_risk.png)
 
-**Figure 8.** Conflict risk and its transmission: the probability of at least one war year, mean growth, and the AHV fund in 2050, under the three regimes of Table 9.
+**Figure 9.** Conflict risk and its transmission: the probability of at least one war year, mean growth, and the AHV fund in 2050, under the three regimes of Table 10.
 
 ### 7.5 What the extension establishes
 
@@ -1022,11 +1083,11 @@ The following are *not* results of the analysis, and any claim to the contrary w
 
 **(c) That the political ceilings are exogenous.** The ceilings in A8 are the outcome of a political process that the model does not explain. The 2026 referendum is informative about the *level* of the ceiling on visible household taxes; it says nothing about the ceiling on a capital-income levy, which has never been tested.
 
-**(d) That efficiency is the right ranking criterion.** The paper ranks instruments by marginal excess burden, which is a utilitarian criterion applied to the tax side. A Rawlsian would weight the burden on the worst-off household differently, and a generational-neutrality criterion would weight cohorts differently. Table 10 reports the three rankings, and they do not coincide.
+**(d) That efficiency is the right ranking criterion.** The paper ranks instruments by marginal excess burden, which is a utilitarian criterion applied to the tax side. A Rawlsian would weight the burden on the worst-off household differently, and a generational-neutrality criterion would weight cohorts differently. Table 11 reports the three rankings, and they do not coincide.
 
 ### 8.3 Welfare rankings under alternative social welfare functions
 
-**Table 10. Welfare ranking under alternative social welfare functions**
+**Table 11. Welfare ranking under alternative social welfare functions**
 
 | Mix | Utilitarian (mean EV) | Rawlsian (worst cohort) | Generational-neutral (range) |
 |---|---|---|---|
@@ -1042,9 +1103,9 @@ The utilitarian and Rawlsian orderings agree; the generational-neutral ordering 
 
 ## 9. The policy-feasibility map: efficient, feasible, and their intersection
 
-Table 11 consolidates the five criteria for every mix.
+Table 12 consolidates the five criteria for every mix.
 
-**Table 11. Comparative matrix (automation scenario unless stated)**
+**Table 12. Comparative matrix (automation scenario unless stated)**
 
 | Mix | Fiscal sustainability | Intergenerational incidence (mean / worst) | Efficiency (MEB) | Legal feasibility | Political feasibility |
 |---|---|---|---|---|---|
@@ -1063,7 +1124,7 @@ Combining the efficiency ranking (Section 5.4) with the political record (Sectio
 
 ### 9.1 The referendum condition
 
-The political column of Table 11 is a scorecard. It can be given formal content, and
+The political column of Table 12 is a scorecard. It can be given formal content, and
 the formalisation is what turns the map into a test rather than an opinion. A
 measure $x$ is majority-capable when
 
@@ -1138,7 +1199,7 @@ variable that no financing instrument can move.
 
 ![Figure 9](../figures/fig9_political_map.png)
 
-**Figure 9.** The two constraints and their intersection. A mark of $\checkmark$ means the condition is met, $\sim$ that it is conditional, and $\times$ that it is not.
+**Figure 10.** The two constraints and their intersection. A mark of $\checkmark$ means the condition is met, $\sim$ that it is conditional, and $\times$ that it is not.
 
 **Economically efficient but politically blocked.**
 
@@ -1352,7 +1413,7 @@ the present value as a diagnostic. The table discounts the same deficit path und
 four schedules; the primary deficit does not depend on the discount rate, which is
 what makes the comparison clean.
 
-**Table 12. The present-value gap under alternative discount schedules**
+**Table 13. The present-value gap under alternative discount schedules**
 
 | Schedule | $G_0$, CHF bn | Ratio to the 2 per cent case |
 |---|---|---|
@@ -1417,7 +1478,7 @@ level and agree in sign.
 
 ### F.3 Predicted support at the required rate
 
-**Table 13. Predicted yes share at the rate each instrument requires**
+**Table 14. Predicted yes share at the rate each instrument requires**
 
 | Instrument | Rate required | Own-cost model | Fairness model |
 |---|---|---|---|

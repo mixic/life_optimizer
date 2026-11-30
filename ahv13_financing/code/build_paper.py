@@ -291,6 +291,7 @@ FIGURES = {
     "Figure 7": ("fig:retage", "fig7_retirement_age.png"),
     "Figure 8": ("fig:support", "fig8_support_ratio.png"),
     "Figure 9": ("fig:polmap", "fig9_political_map.png"),
+    "Figure 10": ("fig:within", "fig10_within_cohort.png"),
 }
 
 
