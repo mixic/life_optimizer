@@ -354,10 +354,12 @@ def table_env(rows: list[list[str]], caption: str) -> str:
         spec = r"@{}p{0.9cm}Xp{1.0cm}Xp{1.5cm}p{1.5cm}p{1.0cm}@{}"
         size = r"\small"
     elif ncol == 7:                     # Table 6: labels in the first column
-        spec = "@{}p{%.2fcm}" % w1 + "*{6}{%sX}" % rag + "@{}"
+        # ragged-right as well: a justified 3 cm column squeezes the spaces out
+        # of a short label and prints "M3MO+inheritance"
+        spec = "@{}" + rag + "p{%.2fcm}" % w1 + "*{6}{%sX}" % rag + "@{}"
         size = r"\footnotesize"
-    elif ncol >= 8:                    # Table 7: strategies under uncertainty
-        spec = "@{}p{1.95cm}" + "*{%d}{%sX}" % (ncol - 1, rag) + "@{}"
+    elif ncol >= 8:                    # Table 9: strategies under uncertainty
+        spec = "@{}" + rag + "p{1.95cm}" + "*{%d}{%sX}" % (ncol - 1, rag) + "@{}"
         size = r"\footnotesize"
     elif ncol >= 6:                    # Table 6: the comparative matrix
         spec = ("@{}" + rag + "p{1.6cm}" + rag + "p{1.9cm}"
@@ -395,8 +397,13 @@ def figure_env(key: str, caption: str) -> str:
 
 
 def heading(level: int, text: str) -> list[str]:
+    # LaTeX numbers sections and subsections itself, so a label typed into the
+    # Markdown must be removed or the PDF prints it twice ("F.1 F.1 The vote").
     text = re.sub(r"^\d+(\.\d+)*\.?\s+", "", text.strip())
     text = re.sub(r"^Appendix\s+[A-Z]\.?\s*", "", text.strip())
+    text = re.sub(r"^[A-Z]\.\d+(\.\d+)*\.?\s+", "", text.strip())
+    if re.match(r"^(\d+(\.\d+)*|[A-Z]\.\d+)[.)]?\s", text):
+        raise SystemExit("heading still carries a section label: %r" % text)
     t = inline(text)
     if level == 2:
         return ["\\section{%s}" % t]

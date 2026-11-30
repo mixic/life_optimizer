@@ -273,13 +273,10 @@ legal map of Appendix G refers to Figures 13 and 14, all checked in the built PD
 than in the source. The review could not see them because its copy was truncated;
 nothing was missing.
 
-**What was deliberately not done.** Section 1.3 keeps equations (1) to (3). Moving them
-to Appendix A would renumber (4) to (16) and the A series and every citation to them, for
-a formatting gain; the derivation the review objected to, the amplification factor, is
-already in Appendix A.1, and Section 1.3 cites it rather than re-deriving it, a move made
-in the previous round. The introduction runs to under four pages of a 47-page paper. If
-the target journal imposes a shorter limit, the right cut is Section 1.1, not the
-mechanism.
+**What was deliberately not done here, and then was done.** Section 1.3 kept equations (1)
+to (3) in this round, on the argument that moving them would renumber the whole equation
+system. The author overruled that in the next round. Version 5.3 records the move and what
+it cost.
 
 Two draft artefacts came out of the paper in the same pass, because they belong in this
 log and not in a submission: the two self-references to "Version 2.0" and the phrase
@@ -296,7 +293,7 @@ that was not merely obscure but wrong.
 
 **The constraint is added, not substituted.** The abstract said that the formal
 non-burdening constraint is *replaced* by a substantive one. It is not: Section 3.5 keeps
-constraint (12) in force and imposes the equivalent-variation constraint *alongside* it,
+constraint (9) in force and imposes the equivalent-variation constraint *alongside* it,
 and the admissible set of Section 6.7 is defined by both, $G_0 \le 0$ and
 $\Delta EV \ge -\bar\varepsilon$ together. The sentence now reads: "A substantive
 constraint is then imposed alongside the formal one, stated on the equivalent variation of
@@ -305,7 +302,7 @@ tone, and the fix is in the direction the author asked for.
 
 **A second "Version 2.0" was still in Section 3.5.** It survived the earlier pass because
 the line break fell between the word and the number, so a line-based search could not see
-it. Section 3.5 now opens "The constraint in (12) is formal: it forbids two instruments
+it. Section 3.5 now opens "The constraint in (9) is formal: it forbids two instruments
 and says nothing about who ends up paying", and the substantive constraint is "imposed
 alongside it".
 
@@ -332,6 +329,57 @@ baseline or of an argument rather than a version of the paper, and those are cor
 English.
 
 
+## Version 5.3 addendum: the derivation leaves the introduction, and the appendices are verified
+
+This round answers four points. Two of them were verification requests that a truncated
+upload had turned into open questions, and both close in the affirmative.
+
+**Appendix F and Appendix G are in the document, and here is where.** Appendix F, the
+endogenous political ceilings, opens on page 44 and runs to page 46; its vote model is
+estimated on the three referendums in Table 14, which prints on page 45 with the predicted
+yes share for all five instruments under both specifications. Appendix G, the legal
+assessment, opens on page 46 and closes before the references; its score of Table 12 is
+stated in G.3. The legal map of Appendix G refers to Figures 13 and 14, which print on
+page 37 in Section 9.3. Nothing is missing, and Proposition 2 is derived rather than
+asserted: the proof sketch cites Table 14 and the monotonicity of the yes share in the
+rate.
+
+**The conclusions are complete.** The sentence the upload cut, "the rate that raises the
+whole of it on this base is 33 per cent against 2.2 per cent on the wider one", continues
+in the document with "and the household type on which the constraint binds is the worker
+for any labour-incidence share above the calibrated 0.30". Section 11 runs from page 40 to
+the references and ends, as intended, on the labour-market variable rather than on a tax.
+
+**The derivation moved out of Section 1.3, and the cost was paid rather than avoided.**
+Equations (1) to (3) and the paragraphs that carry them are now Appendix A.1, where the
+amplification factor already lived; Section 1.3 states the mechanism in words, says that
+the arithmetic is in Appendix A.1, and reports the result the paper actually uses: the
+required permanent revenue approximately triples when the labour share falls from 0.60 to
+0.50, from CHF 2.5 to 3.0 billion a year to CHF 7 to 9 billion. The cost was the
+renumbering I had refused to pay in the previous round: the body equations (4) to (16) are
+now (1) to (13), the appendix series is (A1) to (A9), and every citation moved with them,
+including the two that point from the body into the appendix (the identity in (A1) in
+Sections 3.6 and 5.8, the boomerang chain (A3) in Sections 1.3, 3.2, 5.8) and the two that
+point from Appendix C to (A8) and (A9). The build's equation check makes a mistake in the
+tags impossible to miss and a mistake in a citation easy to check by hand, which is what
+was done: every "(n)" in the paper was read against the equation it now denotes.
+
+**The two densest sections were split.** Section 5.9 now separates the M3 exclusion from
+its justification, the result at a one-half tolerance from its interpretation, the
+pensioner calibration from the bias direction, and the bias direction from its
+consequences. Section 6.4 separates the aporia from the argument about what it costs the
+paper to report it. Nothing was cut; the paragraphs were cut.
+
+**Two defects surfaced while doing it.** The appendix subsection headings printed their
+labels twice, "F.1 F.1 The vote", "G.1 G.1 The constitutional structure", because the
+converter stripped the number from a numeric heading ("1.1 The referendum") but not from
+an alphabetic one, and LaTeX numbers subsections itself. The heading function now strips
+both forms and refuses to pass a heading that still carries a label. And the first column
+of the seven- and eight-column tables was justified, which squeezed the spaces out of a
+short label and printed "M3MO+inheritance" in Table 6; both now use ragged-right.
+
+Forty-eight pages, equations (1) to (13) and (A1) to (A9), figures 1 to 14, tables 1 to
+14, propositions 1 to 5, no undefined references, no warnings.
 ## Scope note, moved out of the paper
 
 The following paragraph was Section 12 of the paper and is now here, because a change

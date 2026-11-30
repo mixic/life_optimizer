@@ -83,65 +83,46 @@ The candidate instruments are those that have actually been discussed in Switzer
 
 Sections 3 to 5 quantify a mechanism that the standard arithmetic of pay-as-you-go
 finance treats as exogenous, and that accounts for much of the difference between the
-results reported below and a purely demographic projection. This section states the
-mechanism in the form in which it is used, derives its comparative statics, and identifies
-the condition under which a financing instrument can neutralise it. The policy debate has
-labelled the mechanism the *boomerang*; we retain the label as a shorthand for the formal
-object defined here, not as a description of it.
+results reported below and a purely demographic projection: the contribution base is the
+wage sum, and automation that lowers the labour share erodes the base on which the scheme
+is financed. The political debate calls the mechanism the *boomerang*. The paper keeps the
+label as a shorthand for the mechanism, not as a description of it, and the mechanism is
+not new; what is rarely priced is its fiscal size, which is the object of Section 5.
 
-The budget identity of the scheme in any period is
-
-$$\tau_t W_t = R_t P_t - F_t, \qquad (1)$$
-
-where $W_t$ is the contribution base (the wage sum), $R_t$ the replacement rate, $P_t$ the
-number of pensioners and $F_t$ all revenue other than wage contributions. If automation
-lowers the labour share so that $W_t = (1-\alpha_t)Y_t$ with $\alpha_t$ rising, then the
-contribution rate that balances (1) at an unchanged replacement rate and an unchanged
-pensioner count satisfies
-
-$$\frac{\partial \tau_t}{\partial \alpha_t} = -\frac{R_t P_t - F_t}{W_t^{2}}\,\frac{\partial W_t}{\partial \alpha_t}, \qquad \text{which is positive whenever } \frac{\partial W_t}{\partial \alpha_t} < 0. \qquad (2)$$
-
-Three properties of (2) matter for what follows. The response is proportional to the ratio
-of the benefit bill to the square of the base, so the same absolute erosion of the base
-produces a larger increase in the rate the smaller the base is. Its sign is unambiguous
-only because the scheme is financed predominantly by contributions: the numerator
-$R_tP_t - F_t$ is the residue that the base has to carry, and (2) is the derivative of that
-residue with respect to its own denominator. And the expression is *partial*, in the sense
-that it holds household behaviour fixed at the initial tax rate.
-
-That last restriction is what makes the mechanism substantive rather than arithmetic. A
-higher contribution rate lowers the net wage, and hours supplied respond with elasticity
-$\eta$, so the base contracts again and the eventual adjustment exceeds the partial one:
-
-$$\alpha_t \uparrow \;\Rightarrow\; W_t \downarrow \;\Rightarrow\; \tau_t \uparrow \;\Rightarrow\; (1-\tau_t)w_t \downarrow \;\Rightarrow\; L_t \downarrow \;\Rightarrow\; W_t \downarrow \qquad (3)$$
-
-The chain in (3) describes a fixed point rather than a sequence of independent
-steps, and the equilibrium response exceeds the partial one by the amplification
-factor derived in Appendix A.1, which equals 1.04 at the calibrated values.
+The arithmetic is set out in Appendix A.1, and its structure is simple enough to state in
+words. A lower labour share lowers the wage sum. At an unchanged replacement rate and an
+unchanged pensioner count, the contribution rate that balances the scheme must then rise.
+The higher rate lowers the net wage, and hours supplied respond, so the base contracts
+again: the adjustment is a fixed point rather than a one-off, and at the calibrated values
+it overshoots the mechanical effect by about 4 per cent. What matters for the argument of
+this paper is the size rather than the form. The required permanent revenue approximately
+triples when the labour share falls from 0.60 to 0.50, from CHF 2.5 to 3.0 billion a year
+to CHF 7 to 9 billion (Section 5.6).
 
 Two claims should be kept apart, because only one of them is a policy object. The first
 concerns production: automation lowers the labour share, so the wage sum grows more slowly
 than output. The second concerns the financing rule: because the contribution rate is fixed
 and benefits are wage-indexed, that slower growth of the base is converted into a sequence
-of rate increases, each of which feeds back through (3). A financing instrument can address
+of rate increases, each of which feeds back through (A3). A financing instrument can address
 the second claim and cannot address the first. Whether it can address the second depends on
 the base on which it is levied, and that is the distinction on which the rest of the paper
 turns.
 
-We therefore separate two families of base. A *factor base* is a share of value added (wage income, capital income) and inherits the movement of the labour share when the labour
-share is what is being eroded. A *rent base* is a payment for a resource flow (the mineral
-oil tax is the case at hand) whose volume is fixed institutionally and physically, and
-whose yield is consequently insensitive to the labour-supply response in (3). A rent base
-breaks the loop in the narrow sense: it is not a wage base, and it does not contract when
-hours fall. It does not, however, grow with the automation gain, so it finances the
-consequence of (3) without neutralising its cause. That asymmetry, between breaking the
-loop and growing with it, organises the evaluation in Section 5 and yields the existence
-condition of Section 6.
+We therefore separate two families of base. A *factor base* is a share of value added (wage
+income, capital income) and inherits the movement of the labour share when the labour share
+is what is being eroded. A *rent base* is a payment for a resource flow (the mineral oil
+tax is the case at hand) whose volume is fixed institutionally and physically, and whose
+yield is consequently insensitive to the labour-supply response in (A3). A rent base breaks
+the loop in the narrow sense: it is not a wage base, and it does not contract when hours
+fall. It does not, however, grow with the automation gain, so it finances the consequence
+of (A3) without neutralising its cause. That asymmetry, between breaking the loop and
+growing with it, organises the evaluation in Section 5 and yields the existence condition
+of Section 6.
 
 Whether a rent base is a *fair* base is a separate question, and one that the arithmetic
-above cannot settle. The incidence of a fuel levy is regressive across households and falls
-on consumption rather than on wages; Section 8 argues that this makes it a poor instrument
-for an objective framed as protecting the active workforce and families, however well it
+cannot settle. The incidence of a fuel levy is regressive across households and falls on
+consumption rather than on wages; Section 8 argues that this makes it a poor instrument for
+an objective framed as protecting the active workforce and families, however well it
 performs here as a revenue source.
 
 ### 1.4 Contributions of the paper
@@ -228,7 +209,7 @@ The model has two blocks that are solved sequentially and linked through a reven
 
 The link is deliberately one-directional and iterated to a fixed point. Block B produces the wage sum $W_t$ and the capital and bequest bases $K_t, B_t$; Block A converts them into a fund path through
 
-$$A_{t+1} = (1+r_f)A_t + \tau_t W_t + \sum_k \theta^k_t B^k_t + F_t + M_t + O_t - E_t, \qquad (4)$$
+$$A_{t+1} = (1+r_f)A_t + \tau_t W_t + \sum_k \theta^k_t B^k_t + F_t + M_t + O_t - E_t, \qquad (1)$$
 
 with $r_f = 2$ per cent real, and tests the two constraints of Section 3.5. The iteration is on the instrument scale $\lambda$ and on the contribution rate. We describe the algorithm in Appendix C.
 
@@ -238,17 +219,17 @@ The separation is a modelling choice with a cost and a benefit. The cost is that
 
 Households live for $J=16$ five-year periods from age 20 to age 95. They supply labour elastically until the statutory retirement age (age group 9, i.e. 60–64) and are retired thereafter. Preferences are of the Greenwood–Hercowitz–Huffman (GHH) form
 
-$$u(c,\ell) = \frac{\left(c - \chi \frac{\ell^{1+1/\eta}}{1+1/\eta}\right)^{1-\sigma}}{1-\sigma}, \qquad \sigma = 2, \quad \eta = 0.40, \qquad (5)$$
+$$u(c,\ell) = \frac{\left(c - \chi \frac{\ell^{1+1/\eta}}{1+1/\eta}\right)^{1-\sigma}}{1-\sigma}, \qquad \sigma = 2, \quad \eta = 0.40, \qquad (2)$$
 
 with a warm-glow bequest motive $\phi_b\, a_{T+1}^{1-\sigma}/(1-\sigma)$, $\phi_b = 0.50$. GHH preferences are chosen because they eliminate the wealth effect on labour supply, which in a model with a growing wage would otherwise drive hours to zero or to the ceiling; the resulting labour supply depends on the *net tax rate*, not on the wage level, which is the property the paper needs:
 
-$$\ell_t = \left(\frac{1-\tau_t}{\chi}\right)^{\eta}. \qquad (6)$$
+$$\ell_t = \left(\frac{1-\tau_t}{\chi}\right)^{\eta}. \qquad (3)$$
 
-With $\eta = 0.40$ and $\chi$ normalised so that $\ell = 0.75$ at $\tau = 8.65$ per cent, a one-point increase in the contribution rate reduces hours by 0.44 per cent, the intensive-margin response that feeds the boomerang (3).
+With $\eta = 0.40$ and $\chi$ normalised so that $\ell = 0.75$ at $\tau = 8.65$ per cent, a one-point increase in the contribution rate reduces hours by 0.44 per cent, the intensive-margin response that feeds the boomerang (A3).
 
 The budget constraint in a period is
 
-$$a_{t+1} = R_{t}\,\frac{1+\big(1-\theta^K_t\big)\big((1+r)^5-1\big) - 5\theta^W_t}{\psi_{j-1}}\, a_t + y_t + p_t - c_t - \lambda^{LS}_t, \qquad (7)$$
+$$a_{t+1} = R_{t}\,\frac{1+\big(1-\theta^K_t\big)\big((1+r)^5-1\big) - 5\theta^W_t}{\psi_{j-1}}\, a_t + y_t + p_t - c_t - \lambda^{LS}_t, \qquad (4)$$
 
 where $\psi_{j-1}$ is the five-year survival probability and the division implements a perfect annuity; $\theta^K$ is a levy on capital income, $\theta^W$ a wealth tax (applied to the *effective* base, see 3.4) and $\lambda^{LS}$ the lump-sum equivalent used to price a federal-contribution expansion. Borrowing is constrained at $a \ge 0$.
 
@@ -258,15 +239,15 @@ Because GHH preferences make the problem piecewise affine in assets, the policy 
 
 Production is Cobb–Douglas with a time-varying capital share,
 
-$$Y_t = A_t K_t^{\alpha_t} L_t^{1-\alpha_t}, \qquad \alpha_t: 0.40 \rightarrow 0.50 \text{ between 2025 and 2100}, \qquad (8)$$
+$$Y_t = A_t K_t^{\alpha_t} L_t^{1-\alpha_t}, \qquad \alpha_t: 0.40 \rightarrow 0.50 \text{ between 2025 and 2100}, \qquad (5)$$
 
 and the economy is a small open economy facing a world real interest rate of 3 per cent, so the capital-labour ratio and hence the wage are determined by the world return and productivity:
 
-$$\frac{K_t}{L_t} = \left(\frac{\alpha_t A_t}{r+\delta}\right)^{\frac{1}{1-\alpha_t}}, \qquad w_t = (1-\alpha_t)A_t^{\frac{1}{1-\alpha_t}}\left(\frac{\alpha_t}{r+\delta}\right)^{\frac{\alpha_t}{1-\alpha_t}}. \qquad (9)$$
+$$\frac{K_t}{L_t} = \left(\frac{\alpha_t A_t}{r+\delta}\right)^{\frac{1}{1-\alpha_t}}, \qquad w_t = (1-\alpha_t)A_t^{\frac{1}{1-\alpha_t}}\left(\frac{\alpha_t}{r+\delta}\right)^{\frac{\alpha_t}{1-\alpha_t}}. \qquad (6)$$
 
 The automation scenario is implemented as a *relative* erosion of the wage-sum base against the official projection:
 
-$$W_t^{\text{auto}} = \frac{1-\alpha_t}{1-\alpha_0}\, W_t^{\text{official}}, \qquad (10)$$
+$$W_t^{\text{auto}} = \frac{1-\alpha_t}{1-\alpha_0}\, W_t^{\text{official}}, \qquad (7)$$
 
 so that by 2100 the wage sum is 16.7 per cent below the official path. This is the formal counterpart of the premise that while automation raises output and can raise wages, it lowers the *share* of output that is contractually wage, and the AHV's contribution base is the share, not the level.
 
@@ -285,7 +266,7 @@ $\theta_C$ for the share of work that is complementary,
 
 $$\frac{W_t^{AI}}{W_t} = \big(1-\delta_t(1-\eta_U)\big)\big(1+\gamma\theta_C s_t\big),$$
 
-where $s_t$ is the automation progress index of (10). The dividend relative to full
+where $s_t$ is the automation progress index of (7). The dividend relative to full
 substitution is $\tau_t W_t[(\cdot) - (1-\delta_t)]$ plus the administrative saving. It
 is positive by construction and it is small, because the two recoveries are fractions
 of a loss rather than gains in their own right. Section 6.5 prices it.
@@ -330,7 +311,7 @@ Three modelling decisions deserve comment.
 
 (i) *Intertemporal solvency* (generational accounting): the present value of future primary deficits must not exceed the fund,
 
-$$G_0 \;=\; \sum_{t\ge 2026} \frac{E_t - R_t}{(1+r_f)^{t-2025}} \;+\; \frac{\bar s}{r_f}(1+r_f)^{-(T-2025)} \;-\; A_{2025} \;\le\; 0, \qquad (11)$$
+$$G_0 \;=\; \sum_{t\ge 2026} \frac{E_t - R_t}{(1+r_f)^{t-2025}} \;+\; \frac{\bar s}{r_f}(1+r_f)^{-(T-2025)} \;-\; A_{2025} \;\le\; 0, \qquad (8)$$
 
 with a terminal perpetuity $\bar s$ based on the last five years of the projection.
 
@@ -338,11 +319,11 @@ with a terminal perpetuity $\bar s$ based on the last five years of the projecti
 
 **The non-burdening constraint** is
 
-$$\frac{\partial \tau_t}{\partial t} \le 0 \quad \forall t, \qquad \theta^{VAT}_t = 0 \quad \forall t. \qquad (12)$$
+$$\frac{\partial \tau_t}{\partial t} \le 0 \quad \forall t, \qquad \theta^{VAT}_t = 0 \quad \forall t. \qquad (9)$$
 
 In the implementation, the contribution rate is frozen at its statutory value and the VAT rate is held at its 2024 level. All adjustment is carried by the instrument vector $\theta_t^k$, with a cap $\bar\theta^k$ on each rate reflecting its political ceiling (Section 9).
 
-The constraint in (12) is **formal**: it forbids two instruments and says nothing
+The constraint in (9) is **formal**: it forbids two instruments and says nothing
 about who ends up paying, and Section 8.2 concedes that it is not equivalent to the
 objective it is meant to implement. A **substantive** constraint is therefore imposed
 alongside it, stated on household outcomes rather than on the instrument set:
@@ -369,7 +350,7 @@ risen from about thirteen years in 1948 to about twenty-two today, while the
 statutory age has not moved, so that each cohort now draws a pension for
 approximately nine more years than the cohort that created the system. This section
 introduces the age as a parameter $R$ alongside the instruments, and states what it
-does to the two sides of the identity in (1).
+does to the two sides of the identity in (A1).
 
 The lever acts twice. A longer working life raises the wage sum, because the cohort
 between 65 and $R$ continues to contribute; and it shortens the pension period,
@@ -635,7 +616,7 @@ already born.
 
 Two consequences follow for the instrument analysis. First, the support ratio enters
 the sustainability condition multiplicatively: for a given replacement rate, the
-contribution rate that balances (1) is proportional to $1/S_t$, so a fall from 3.0
+contribution rate that balances (A1) is proportional to $1/S_t$, so a fall from 3.0
 to 2.55 raises the required rate by 18 per cent at constant benefits, which is the
 whole of the observed increase in the expenditure ratio. Second, the instruments of
 Section 5 are indexed to the wage sum, and the wage sum grows with the number of
@@ -667,7 +648,9 @@ of its political ceiling.
 M3 is not ranked. The inheritance tax enters the household block only through the
 bequest condition of the deceased; the model has no intergenerational transfer of
 the estate to an heir, so there is no counterparty on whom the incidence could fall
-and the equivalent variation is identically zero. Reporting that zero as evidence
+and the equivalent variation is identically zero.
+
+Reporting that zero as evidence
 that the instrument is free would be a category error, and reporting it as a ranking
 would bias the comparison against every instrument that is modelled. The instrument
 remains in the fiscal comparison, where it is well defined, and it is excluded only
@@ -686,16 +669,16 @@ instrument that protects the worker most is therefore the instrument that burden
 the pensioner most, which is the substantive version of the trade-off that Section
 8.2 describes in words.
 
-**At a tolerance of one half of one per cent, no mix is admissible.** The cheapest
-of the ranked mixes is the diversified instrument at 0.88 per cent of lifetime
-resources; the capital levy alone is at 1.18 and the federal contribution at 1.50. A
-tolerance of
-0.5 per cent, taken as the illustrative value, is met by
-the empty set. This is the paper's central answer to its own question: the
-constraint, stated substantively rather than formally, **has a price**, and the
-price is between 0.9 and 1.5 per cent of lifetime resources for the household type
-that bears it. Whether that price is acceptable is not a question the model can
-answer; the model establishes only what it is.
+**At a tolerance of one half of one per cent, no mix is admissible.** The cheapest of
+the ranked mixes is the diversified instrument at 0.88 per cent of lifetime resources;
+the capital levy alone is at 1.18 and the federal contribution at 1.50. A tolerance of
+0.5 per cent, taken as the illustrative value, is met by the empty set.
+
+This is the paper's central answer to its own question: the constraint, stated
+substantively rather than formally, **has a price**, and the price is between 0.9 and
+1.5 per cent of lifetime resources for the household type that bears it. Whether that
+price is acceptable is not a question the model can answer; the model establishes only
+what it is.
 
 **Diversification buys admissibility, not efficiency.** The mixed instrument is the
 only one whose binding rate sits at 37 per cent of its ceiling, against 73 to 90 for
@@ -713,6 +696,7 @@ approximately right: households aged 65 and over hold 46 per cent of the model's
 wealth in 2025 and 59 per cent in 2050, against a measured share of approximately 55
 per cent (range 50 to 65). The model therefore *understates* the retired share in the
 near term, and with it the burden the residence-based instruments place on them.
+
 Scaling the pensioner incidence by the ratio of the measured to the modelled share
 gives the band in Table 7: the capital levy's burden on pensioners lies between 1.15
 and 1.88 per cent of their lifetime resources, the diversified mix between 0.86 and
@@ -731,7 +715,9 @@ and 1.88 per cent of their lifetime resources, the diversified mix between 0.86 
 The direction of the bias runs *against* the paper's claim, not in its favour, and
 that is the relevant test. A calibration error that made the retired look richer than
 they are would have manufactured the pensioner result; one that makes them look
-poorer can only understate it. The qualitative statement therefore survives the
+poorer can only understate it.
+
+The qualitative statement therefore survives the
 calibration, and the quantitative one is bounded above by the measured column. The
 model's remaining gap, the missing funded pension claims and housing, does not
 overturn this: pension entitlements are not part of the base of a wealth tax, and
@@ -839,11 +825,11 @@ $$\mathcal{F} = \{\theta \in \mathcal{M} : G_0(\theta) \le 0,\; A_t(\theta) \ge 
 
 *is non-empty if and only if*
 
-$$\underbrace{R^{*}}_{\text{required permanent revenue}} \;\le\; \underbrace{\bar\theta^{K} B^{K}_0 + \bar\theta^{W}B^{W}_0 + \bar\theta^{I}B^{I}_0 + \bar\theta^{MO}B^{MO}_0}_{\text{maximum admissible yield at the political ceilings}}, \qquad (13)$$
+$$\underbrace{R^{*}}_{\text{required permanent revenue}} \;\le\; \underbrace{\bar\theta^{K} B^{K}_0 + \bar\theta^{W}B^{W}_0 + \bar\theta^{I}B^{I}_0 + \bar\theta^{MO}B^{MO}_0}_{\text{maximum admissible yield at the political ceilings}}, \qquad (10)$$
 
 *where $R^{*}$ is the permanent revenue that solves $G_0(R^{*}) = 0$.*
 
-*Proof sketch.* $G_0$ is continuous and strictly decreasing in each $\theta^k$ and in the scale $\lambda$ (by A3, A7 and the monotonicity of the fund recursion in revenue); the feasible set is therefore a closed upper set in $\lambda$. Non-emptiness is equivalent to the maximum admissible revenue dominating $R^{*}$, which is (13). The sufficiency direction is constructive: the bisection algorithm of Appendix C produces a $\lambda^{*}$ and the associated rate vector. $\square$
+*Proof sketch.* $G_0$ is continuous and strictly decreasing in each $\theta^k$ and in the scale $\lambda$ (by A3, A7 and the monotonicity of the fund recursion in revenue); the feasible set is therefore a closed upper set in $\lambda$. Non-emptiness is equivalent to the maximum admissible revenue dominating $R^{*}$, which is (10). The sufficiency direction is constructive: the bisection algorithm of Appendix C produces a $\lambda^{*}$ and the associated rate vector. $\square$
 
 ### 6.2 The calibration and the margin it leaves
 
@@ -888,7 +874,9 @@ removes the constructive result rather than confirming it.
 Corollary 1 establishes that the admissible set is non-empty when the ceilings are
 taken as given. Proposition 2 shows that the ceilings which deliver that result lie
 above the level at which the measures command a majority, so that the set which
-survives the sustainability constraint is politically empty. Both statements are
+survives the sustainability constraint is politically empty.
+
+Both statements are
 reported here rather than the more congenial of the two, because a paper that
 asserts its ceilings and then reports only the result they buy has not tested
 anything. The constructive finding of Section 6 is therefore conditional on
@@ -1063,7 +1051,7 @@ that distributes the burden.
 The world growth gap $z_t$ and the log deviation of the oil price from trend $o_t$
 follow
 
-$$z_t = \rho_z z_{t-1} + \sigma_z u_{1t} + g_w \mathbf{1}^{war}_t + g_d \mathbf{1}^{dis}_t, \qquad o_t = \rho_o o_{t-1} + \sigma_o u_{2t} + j_\tau \mathbf{1}^{ten}_t + j_w \mathbf{1}^{war}_t, \qquad (14)$$
+$$z_t = \rho_z z_{t-1} + \sigma_z u_{1t} + g_w \mathbf{1}^{war}_t + g_d \mathbf{1}^{dis}_t, \qquad o_t = \rho_o o_{t-1} + \sigma_o u_{2t} + j_\tau \mathbf{1}^{ten}_t + j_w \mathbf{1}^{war}_t, \qquad (11)$$
 
 with $(\rho_z,\sigma_z) = (0.55, 1.7$ per cent$)$, $(\rho_o,\sigma_o) = (0.75, 16$ per cent$)$
 and $(u_{1t},u_{2t})$ drawn from a bivariate Student-$t$ with five degrees of freedom
@@ -1072,7 +1060,7 @@ to arrive together and both distributions carry fat tails. The indicators
 $\mathbf{1}^{ten}_t$ and $\mathbf{1}^{war}_t$ are generated by a three-state Markov
 chain over calm, tension and war, with transition matrix
 
-$$\begin{pmatrix} 0.955 & 0.043 & 0.002 \\ 0.400 & 0.550 & 0.050 \\ 0.600 & 0.300 & 0.100 \end{pmatrix}, \qquad (15)$$
+$$\begin{pmatrix} 0.955 & 0.043 & 0.002 \\ 0.400 & 0.550 & 0.050 \\ 0.600 & 0.300 & 0.100 \end{pmatrix}, \qquad (12)$$
 
 which yields a war year in 0.7 per cent of years and at least one war year in 26 per
 cent of paths. A war year carries a 30 per cent probability of a financial disaster.
@@ -1091,7 +1079,7 @@ aggregate burden and is not a microsimulation (Section 10).
 A financing strategy enters the cycle through a **net** demand impulse rather than a
 gross one:
 
-$$\text{demand}_t = \frac{-(1-s_w)\,\Delta L_t + (1-s_p)\,\Delta S_t}{Y_t}, \qquad (16)$$
+$$\text{demand}_t = \frac{-(1-s_w)\,\Delta L_t + (1-s_p)\,\Delta S_t}{Y_t}, \qquad (13)$$
 
 where $L_t$ is the levy the strategy imposes and $S_t$ the expenditure it finances,
 with $s_w = 0.11$ and $s_p = 0.04$ the saving rates of workers and pensioners.
@@ -1269,7 +1257,7 @@ The following statements are implications of the model and the calibration, and 
 
 The following are *not* results of the analysis, and any claim to the contrary would be a category error:
 
-**(a) That the non-burdening constraint is the right objective.** The constraint says that the adjustment must not fall on wage contributions or VAT. It says nothing about the many other ways in which the adjustment can fall on the same households. A mineral oil surcharge does not appear in the wage contribution rate, but it is a regressive consumption tax: fuel expenditure is a larger share of the budget of low-income and rural households, and of families with children who depend on a car. A wealth tax does not appear in the wage bill, but it is borne by the same households in their capacity as asset owners. The *formal* constraint (12) is therefore **not** equivalent to the *substantive* objective of not burdening the active workforce or families; it is at best a proxy for it, and the proxies diverge in exactly the cases that matter, mineral oil, and to a lesser degree inheritance.
+**(a) That the non-burdening constraint is the right objective.** The constraint says that the adjustment must not fall on wage contributions or VAT. It says nothing about the many other ways in which the adjustment can fall on the same households. A mineral oil surcharge does not appear in the wage contribution rate, but it is a regressive consumption tax: fuel expenditure is a larger share of the budget of low-income and rural households, and of families with children who depend on a car. A wealth tax does not appear in the wage bill, but it is borne by the same households in their capacity as asset owners. The *formal* constraint (9) is therefore **not** equivalent to the *substantive* objective of not burdening the active workforce or families; it is at best a proxy for it, and the proxies diverge in exactly the cases that matter, mineral oil, and to a lesser degree inheritance.
 
 **(b) That the intergenerational distribution implied by the mixes is fair.** The model reports that every feasible mix costs current and near-future cohorts 0.5–1.5 per cent of lifetime resources relative to a status quo that defers the cost to cohorts born after 2075. Whether that deferral is unjust, or whether the discount rate used to compare cohorts is the right one, is a normative question. Generational accounting has no internal criterion for choosing between the cohorts; it only describes the transfer.
 
@@ -1623,33 +1611,61 @@ Bundesgesetz über die Alters- und Hinterlassenenversicherung (AHVG), SR 831.10.
 
 ## Appendix A. Equations
 
-**A.1 Pay-as-you-go identity and the boomerang.** Equations (1)–(3) in the text. The labour-supply response in (6) gives
+**A.1 Pay-as-you-go identity and the boomerang.** The budget identity of the scheme in any
+period is
 
-$$\frac{\partial \ln W_t}{\partial \tau_t} = -\eta\,\frac{1}{1-\tau_t}, \qquad (A1)$$
+$$\tau_t W_t = R_t P_t - F_t, \qquad (A1)$$
+
+where $W_t$ is the contribution base (the wage sum), $R_t$ the replacement rate, $P_t$ the
+number of pensioners and $F_t$ all revenue other than wage contributions. If automation
+lowers the labour share so that $W_t = (1-\alpha_t)Y_t$ with $\alpha_t$ rising, then the
+contribution rate that balances (A1) at an unchanged replacement rate and an unchanged
+pensioner count satisfies
+
+$$\frac{\partial \tau_t}{\partial \alpha_t} = -\frac{R_t P_t - F_t}{W_t^{2}}\,\frac{\partial W_t}{\partial \alpha_t}, \qquad \text{which is positive whenever } \frac{\partial W_t}{\partial \alpha_t} < 0. \qquad (A2)$$
+
+Three properties of (A2) matter. The response is proportional to the ratio of the benefit
+bill to the square of the base, so the same absolute erosion of the base produces a larger
+increase in the rate the smaller the base is. Its sign is unambiguous only because the
+scheme is financed predominantly by contributions: the numerator $R_tP_t - F_t$ is the
+residue that the base has to carry, and (A2) is the derivative of that residue with respect
+to its own denominator. And the expression is *partial*, in that it holds household
+behaviour fixed at the initial tax rate.
+
+That last restriction is what makes the mechanism substantive rather than arithmetic. A
+higher contribution rate lowers the net wage, and hours supplied respond with elasticity
+$\eta$, so the base contracts again and the eventual adjustment exceeds the partial one:
+
+$$\alpha_t \uparrow \;\Rightarrow\; W_t \downarrow \;\Rightarrow\; \tau_t \uparrow \;\Rightarrow\; (1-\tau_t)w_t \downarrow \;\Rightarrow\; L_t \downarrow \;\Rightarrow\; W_t \downarrow. \qquad (A3)$$
+
+The chain in (A3) describes a fixed point rather than a sequence of independent steps. The
+labour-supply response (3) gives
+
+$$\frac{\partial \ln W_t}{\partial \tau_t} = -\eta\,\frac{1}{1-\tau_t}, \qquad (A4)$$
 
 so the total effect of automation on the contribution rate, holding benefits fixed, is
 
-$$\frac{\partial \tau_t}{\partial \alpha_t}\bigg|_{\text{general equilibrium}} = \frac{\partial \tau_t}{\partial \alpha_t}\bigg|_{\text{mechanical}}\left(1 - \eta\,\frac{\tau_t}{1-\tau_t}\right)^{-1}. \qquad (A2)$$
+$$\frac{\partial \tau_t}{\partial \alpha_t}\bigg|_{\text{general equilibrium}} = \frac{\partial \tau_t}{\partial \alpha_t}\bigg|_{\text{mechanical}}\left(1 - \eta\,\frac{\tau_t}{1-\tau_t}\right)^{-1}. \qquad (A5)$$
 
 With $\eta = 0.4$ and $\tau = 0.09$ the factor is $\left[1-0.036\right]^{-1} \approx 1.04$: the feedback adds about 4 per cent to the partial effect at each date, and the factor rises with the contribution rate, so the amplification is larger where the base is smaller.
 
 **A.2 Affine policy recursion.** Let $X_j(a) = A_j a + B_j$ and $a' = C_j a + D_j$. With $\varphi_j = [\beta\psi_j R_{j+1}]^{-1/\sigma}$:
 
-$$C_j = \frac{R_j}{1+\varphi_j A_{j+1}}, \qquad D_j = \frac{p_j + \hat w_j - \varphi_j B_{j+1}}{1+\varphi_j A_{j+1}}, \qquad (A3)$$
+$$C_j = \frac{R_j}{1+\varphi_j A_{j+1}}, \qquad D_j = \frac{p_j + \hat w_j - \varphi_j B_{j+1}}{1+\varphi_j A_{j+1}}, \qquad (A6)$$
 
-$$A_j = \varphi_j A_{j+1} C_j, \qquad B_j = \varphi_j\left(A_{j+1}D_j + B_{j+1}\right), \qquad (A4)$$
+$$A_j = \varphi_j A_{j+1} C_j, \qquad B_j = \varphi_j\left(A_{j+1}D_j + B_{j+1}\right), \qquad (A7)$$
 
 terminal conditions $A_J = R_J/(1+\kappa)$, $B_J = (p_J+\hat w_J)/(1+\kappa)$, $\kappa = (\phi_b(1-\theta^I))^{1/\sigma}$. The borrowing constraint is applied in the forward simulation as $a' = \max(C_j a + D_j, 0)$.
 
 **A.3 Equivalent variation.** Because utility is homogeneous of degree $1-\sigma$ in full consumption,
 
-$$1+\lambda_c = \left(\frac{U^{SQ}_c}{U^{mix}_c}\right)^{\frac{1}{\sigma-1}}, \qquad (A5)$$
+$$1+\lambda_c = \left(\frac{U^{SQ}_c}{U^{mix}_c}\right)^{\frac{1}{\sigma-1}}, \qquad (A8)$$
 
 which is exact and requires no numerical integration.
 
 **A.4 Generational accounts.** For cohort $c$,
 
-$$GA_c = \sum_{j}\left(\frac{1}{1+r_f}\right)^{5(t_c+j)}\Big[\tau_t y_{cj} + \theta^K_t r a_{cj} + \theta^W_t a_{cj} - p_t\Big] \cdot \mathbf{1}_{t_c+j \le T}. \qquad (A6)$$
+$$GA_c = \sum_{j}\left(\frac{1}{1+r_f}\right)^{5(t_c+j)}\Big[\tau_t y_{cj} + \theta^K_t r a_{cj} + \theta^W_t a_{cj} - p_t\Big] \cdot \mathbf{1}_{t_c+j \le T}. \qquad (A9)$$
 
 ---
 
@@ -1682,7 +1698,7 @@ $$GA_c = \sum_{j}\left(\frac{1}{1+r_f}\right)^{5(t_c+j)}\Big[\tau_t y_{cj} + \th
 3. **Closed-loop status quo.** Iterate on the 36-period contribution-rate vector: solve the OLG, aggregate the wage sum, compute the rate that balances the current account, damp by 0.5, repeat to $10^{-7}$.
 4. **Gap.** Freeze $\tau$ at $\tau_0$, solve the OLG, compute the fund path, the reserve ratio and $G_0$.
 5. **Mix solution.** For each mix, bisect on the scale $\lambda$ on $[0, 4]$ (400 points for capped mixes) until both constraints hold; then re-solve the OLG with the implied effective rates, recompute the bases and the revenue, and repeat the bisection twice to convergence.
-6. **Welfare.** Compute the equivalent variation per cohort by (A5), the generational accounts by (A6), and the three social welfare measures.
+6. **Welfare.** Compute the equivalent variation per cohort by (A8), the generational accounts by (A9), and the three social welfare measures.
 
 All code is in `code/`; `code/model.py` contains the OLG, `code/run_all.py` the fiscal block and the experiments, and `code/figures.py` the figures. Runtime is about ninety seconds on a single core.
 
