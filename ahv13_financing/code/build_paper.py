@@ -378,6 +378,10 @@ def table_env(rows: list[list[str]], caption: str) -> str:
     lines = [r"\begin{table}[htbp]", r"\centering"]
     if caption:
         lines.append(r"\caption{%s}" % inline(caption))
+    if len(rows) > 20:
+        # a long body has to fit a page: smaller type and no stretched rows
+        size = r"\scriptsize"
+        lines.append(r"\renewcommand{\arraystretch}{1.0}")
     lines += [size, r"\begin{tabularx}{\textwidth}{%s}" % spec, r"\toprule",
               *body, r"\bottomrule", r"\end{tabularx}", r"\end{table}"]
     return "\n".join(lines)

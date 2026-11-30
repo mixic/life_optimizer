@@ -648,9 +648,13 @@ The qualitative statement therefore survives the calibration, and the quantitati
 
 The constraints priced here are not independent of the political one. Section 9.2 assembles the three into Proposition 5, and the reader who wants the conclusion of the exercise rather than its accounting should turn to it after this section.
 
-\subsection{Within-cohort incidence: the burden inside a generation}
+\subsection{Within-cohort incidence: a synthetic-population microsimulation}
 
-The analysis so far prices the constraint on generations and on two household types. It says nothing about the distribution \emph{inside} a cohort, and that is where the political claim lives: not burdening families is a statement about the bottom of the distribution, not about the average worker. The household budget survey is not in the replication package, so what follows is an incidence matrix calibrated from published aggregates rather than estimated from micro-data. It is reported because a calibrated number with a stated bias direction is worth more than a qualitative claim, and it is labelled because a reader must know which of the two they are reading.
+The analysis so far prices the constraint on generations and on two household types. It says nothing about the distribution \emph{inside} a cohort, and that is where the political claim lives: not burdening families is a statement about the bottom of the distribution, not about the average worker. The household budget survey is not in the replication package and its unit records are not publicly downloadable, so the population used here is synthetic: thirty household cells, five equivalised-income quintiles crossed with six household types, with a budget structure declared inside the range the published aggregates support. It is called a microsimulation because the statistics are computed on the population rather than adjusted by a multiplier, and synthetic because the unit records are not there. Appendix H lists the cells and the declarations; the module that builds them is in the replication package.
+
+\textbf{The population.} Quintiles are defined on equivalised disposable income, with the OECD-modified scale, so two households in the same quintile have the same income per equivalent adult by construction. That is the right comparison for a welfare statement: a couple with children is not poorer than a single because it has more mouths to feed, only because its income per equivalent adult is lower. Each cell carries a weight, a disposable income, and four budget shares, each responding to equivalised income and to household size with a declared elasticity: fuel at 4.8 per cent of income on average, consumption at 78, capital income at 8, and wealth at 4.0 times income. The elasticities are drawn in the Monte Carlo that produces the bands rather than fixed at a point.
+
+\textbf{The instruments} are evaluated at the revenue the overlapping-generations block requires. The cell-level burden is the statutory incidence of the mix, a wealth tax on wealth, a levy on capital income, a lump sum for the federal contribution, rescaled so that the person-weighted mean reproduces the equivalent variation of Table 6. The distribution \emph{within} the cohort is therefore a property of the budget structure, and the aggregate remains the one the rest of the paper uses.
 \setcounter{table}{7}
 \begin{table}[htbp]
 \centering
@@ -658,35 +662,35 @@ The analysis so far prices the constraint on generations and on two household ty
 \footnotesize
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.95cm}*{8}{>{\raggedright\arraybackslash}X}@{}}
 \toprule
-Mix & Q1 & Q2 & Q3 & Q4 & Q5 & Poverty, \% & Poverty change & Gini change \\
+Mix & Q1 & Q2 & Q3 & Q4 & Q5 & Poverty after, \% & Change, pp & Gini change \\
 \midrule
-M2 MO + wealth & -0.24 & -0.42 & -0.74 & -1.32 & -2.16 & 8.60 & -0.096 & -0.0049 \\
-M4 MO + capital & -0.33 & -0.44 & -0.63 & -1.03 & -1.84 & 8.64 & -0.060 & -0.0038 \\
-M6 MO + federal & -1.08 & -1.11 & -1.14 & -1.19 & -1.24 & 8.69 & -0.011 & -0.0004 \\
-M7 MO + mixed & -0.30 & -0.44 & -0.69 & -1.17 & -2.01 & 8.62 & -0.076 & -0.0043 \\
-M8 capital only & -0.36 & -0.51 & -0.73 & -1.21 & -2.16 & 8.63 & -0.073 & -0.0045 \\
+M2 MO + wealth & -0.34 & -0.59 & -0.83 & -1.18 & -2.18 & 8.57 & -0.13 & -0.0025 \\
+M4 MO + capital & -0.20 & -0.40 & -0.62 & -0.98 & -2.17 & 8.57 & -0.13 & -0.0034 \\
+M6 MO + federal & -1.39 & -1.39 & -1.39 & -1.39 & -1.39 & 8.70 & 0.00 & 0.0000 \\
+M7 MO + mixed & -0.21 & -0.37 & -0.53 & -0.75 & -1.41 & 8.62 & -0.08 & -0.0014 \\
+M8 capital only & -0.23 & -0.47 & -0.73 & -1.15 & -2.54 & 8.54 & -0.16 & -0.0041 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\emph{Note}: equivalent variation as a per cent of disposable income. The baseline poverty rate is 8.7 per cent and the baseline Gini is 0.330. M3 is not ranked, for the reason given in the note to Table 6. The mineral oil reallocation enters with zero household incidence: it is a transfer between two parts of the state, so it changes who receives the revenue and not who pays the tax. Charging the reallocation to households, rather than treating it as the transfer it is, would reverse this ranking, which is why Section 3.4 insists on the transfer treatment.
+\emph{Note}: burden as a per cent of household income, computed on the thirty cells of Appendix H. Poverty is the relative measure, so the line moves with the median; the baseline is 8.7 per cent and the baseline Gini 0.284, and the line that reproduces the published rate sits at 0.41 of mean income. On a fixed line every mix raises poverty, by 0.06 to 0.41 percentage points, because every mix takes income from every household; what the table reports is whether the poor fall further behind the middle. M3 is not ranked, for the reason given in the note to Table 6. The mineral oil reallocation enters with zero household incidence: it is a transfer between two parts of the state, so it changes who receives the revenue and not who pays the tax. Charging the reallocation to households, rather than treating it as the transfer it is, would reverse this ranking, which is why Section 3.4 insists on the transfer treatment.
 
 Three results, and the first is the one the political argument needs.
 
-\textbf{The admissible mixes are progressive within the cohort.} For the capital-based mixes the bottom quintile loses between 0.24 and 0.36 per cent of income against 1.84 to 2.16 for the top. The federal contribution is the exception and behaves as a lump-sum instrument should: between 1.08 and 1.24 per cent at every quintile, flat.
+\textbf{The admissible mixes are progressive within the cohort.} For the capital-based mixes the bottom quintile loses between 0.20 and 0.34 per cent of income against 2.17 to 2.54 for the top. The federal contribution is the exception and behaves as a lump sum should: 1.39 per cent at every quintile, flat.
 
-\textbf{Families bear about a third more than singles in the same quintile.} For the capital levy the family in the second quintile loses 0.60 per cent against 0.44 for the single, and in the fifth 2.50 against 1.84 (Figure~\ref{fig:within}b). The difference is the higher consumption share and the lower income per adult. This is the quantitative form of the claim that a consumption-based instrument would hit families harder: the mixes considered here are capital-based, so families are not the worst hit, but the mechanism is measured and it is large enough to matter if the instrument mix changes.
+\textbf{Families bear more, and the amount is a band.} A couple with children bears 1.28 times what a single bears at the same equivalised income under the capital levy, with a band of 1.12 to 1.46 across the declared household-scale elasticities; the ratio is 1.36 for the wealth mix and 1.21 for VAT (Figure~\ref{fig:within}c). The direction is the one the political argument expects and it is no longer a declared multiplier: a two-adult household holds more wealth, more capital income and consumes more per franc of equivalised income, and the size of that effect is now the band rather than a number. The earlier version of this table carried a factor of one third, which sits inside the band at its upper end. It is also the least identified number in the section, and the only one that would vanish if the household-scale economy were absent, which is why it is reported with its band and not as a point.
 
-\textbf{Poverty falls and inequality falls in every capital-based mix}, by 0.06 to 0.10 percentage points of the poverty rate and 0.004 to 0.005 Gini points. The federal contribution leaves both essentially unchanged.
+\textbf{Poverty falls and inequality falls in every capital-based mix}, by 0.08 to 0.16 percentage points of the relative poverty rate and 0.0014 to 0.0041 Gini points, because the burden is progressive and the line moves with the median. The federal contribution leaves both unchanged, since it is proportional by construction. The consumption instruments reverse the sign, which is what the excluded family of bases would have done: VAT at the same revenue raises relative poverty by 0.02 points and a fuel surcharge by 0.06.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{../figures/fig6_within_cohort.png}
-\caption{(a) Within-cohort incidence by income quintile for the ranked mixes. (b) The capital-levy mix for households with and without children.}
+\caption{(a) Burden by income quintile for the ranked mixes. (b) Singles against couples with children under the capital levy. (c) The family differential by instrument, with the 10 to 90 per cent band over the declared scale elasticities.}
 \label{fig:within}
 \end{figure}
 
-The bias of the exercise is stated rather than left to the reader. The budget shares that drive the fuel and consumption incidence are calibrated at the bottom of the distribution, where the survey evidence is strongest, so a mix that relied on a consumption base would be \emph{understated} in its regressivity. The concentration of capital income is the weakest of the three calibrations, and a weaker concentration would \emph{overstate} the progressivity of the capital mixes. The direction of both biases is against the conclusion drawn here, which is why the conclusion is drawn at the level of ordering and not of magnitude.
+The bias of the exercise is stated rather than left to the reader. The budget shares that drive the fuel and consumption incidence are calibrated at the bottom of the distribution, where the survey evidence is strongest, so a mix that relied on a consumption base would be \emph{understated} in its regressivity. The concentration of capital income and wealth is the weakest of the calibrations, and a weaker concentration would \emph{overstate} the progressivity of the capital mixes. The household-scale elasticities are the weakest of all, and they are what generates the family differential: a weaker scale economy would put the ratio at 1.12 and a stronger one at 1.46, and the claim survives the whole band. The direction of the first two biases is against the conclusion drawn here, which is why it is drawn at the level of ordering and of the band rather than of the point.
 
 \section{Existence of an admissible financing mix}
 
@@ -1131,12 +1135,12 @@ The legal position of each instrument is assessed in Appendix G. Two results fro
 
 \textbf{No instrument is legally impossible, and the constraint that blocks the federal contribution is not a legal one.} The federal contribution can be raised by ordinary statute, and the same is true of VAT and of the wage contribution. What rules those three out is the non-burdening constraint and, for the federal contribution, the requirement that the money be found elsewhere in the budget. The two instruments that require an amendment, a federal wealth tax and a federal inheritance tax, are the two lowest-scoring and the two that the record already rejected.
 
-\textbf{The instruments that carry the paper's result are contingent on a contested reading.} The mineral oil reallocation is available without a vote under the narrow reading of Article 86 and requires an amendment under the broad one; the capital-income levy is ordinary legislation if it sits inside the existing direct federal tax and an amendment if it is a separate tax. Under the readings declared in Appendix G, the probability that each is available at all is 0.70 and 0.73 (Figure~\ref{fig:legalavail}).
+\textbf{The instruments that carry the paper's result are contingent on a contested reading.} The mineral oil reallocation is available without a vote under the narrow reading of Article 86 and requires an amendment under the broad one; the capital-income levy is ordinary legislation if it sits inside the existing direct federal tax and an amendment if it is a separate tax. Under the readings declared in Appendix G, the probability that a legal path to the instrument exists is 0.70 for the reallocation and 0.73 for the levy (Figure~\ref{fig:legalavail}). The political route is a separate object, and Appendix F is where it is estimated.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{../figures/fig14_legal_availability.png}
-\caption{The probability that an instrument can be used at all, combining the contested readings with the referendum evidence of Appendix F.}
+\caption{The probability that a legal path to an instrument exists, from the contested readings of Appendix G. Political success is a separate object and is estimated in Appendix F.}
 \label{fig:legalavail}
 \end{figure}
 
@@ -1174,7 +1178,7 @@ We state the limitations plainly, because the credibility of the numbers depends
 \item \textbf{Avoidance and relocation are absent.} The wealth-tax MEB of 0.04 per cent is a pure saving-distortion number. In a small open economy with a mobile tax base, relocation is the binding margin and the empirical semi-elasticities imply excess burdens an order of magnitude larger. The ranking survives; the magnitudes do not.
 \item \textbf{The discount rate dominates the sustainability gap.} $G_0$ moves from roughly CHF 1,000 bn at a 1 per cent real discount rate to CHF 200 bn at 3 per cent, because the gap grows at a rate close to the discount rate. The \emph{required annual revenue} is much more stable (CHF 7--9 bn at 2 per cent, CHF 6--8 bn at 3 per cent), which is why we report the flow rather than the stock as the headline.
 \item \textbf{The political ceilings are estimated, and the estimate is negative.} Appendix F estimates them from the 2015, 2022 and 2026 referendums. The estimation does not identify them as a point, because three observations cannot pin a two-parameter vote model with an unrestricted status-quo term. It does identify the sign, and the sign is negative: at the rates the sustainability constraint requires, no instrument commands a majority under either specification. The constructive result of Section 6 is therefore conditional on ceilings that no vote has tested.
-\item \textbf{The within-cohort incidence is calibrated, not estimated.} The layer of Section 5.10 distributes a known aggregate burden across quintiles and household types using budget shares and concentration measures from published aggregates. It is not a microsimulation: it has no behavioural response, no eligibility rules and no second-round effects, and it cannot speak to transitions between income states. It is reported because a calibrated number with a stated bias direction is worth more than a qualitative claim, and it is labelled because the reader must know which of the two they are reading.
+\item \textbf{The within-cohort incidence is a synthetic population, not the household budget survey.} Section 5.10 distributes a known aggregate burden across thirty cells built from published marginals. It is a microsimulation in the sense that the poverty rate, the Gini and the burden of each household type are computed on the population rather than adjusted by a multiplier, and it is synthetic in the sense that the unit records are not there: the cell weights, the budget shares and the five elasticities are declared inside the published ranges and drawn in the Monte Carlo. It has no behavioural response, no eligibility rules and no second-round effects, and it cannot speak to transitions between income states. The status of every number in the section is therefore "declared, inside a published range, with the band reported", and the scientific-use file of the survey would replace five declarations with five estimates and change nothing else in the model.
 \item \textbf{The retirement age is deterministic.} Section 5.7 reports the gap as a function of $R$, and the stochastic extension of Section 7 holds $R$ at 65. The interaction between the two, a lever that is itself subject to a political condition estimated under uncertainty, is characterised formally in Section 9.2 but not simulated.
 \end{enumerate}
 
@@ -1443,31 +1447,144 @@ Corollary 1 concludes that the admissible set is non-empty at the asserted ceili
 
 This is the paper's least comfortable result and the one it should be judged on. It also states what would settle it: the model is under-identified by three referendums, and a conjoint or information experiment on the capital-income levy would identify the ceiling directly. Until then, the constructive result of Section 6 is conditional on ceilings that no vote has tested and that a simple vote model puts below the required rate.
 
-\section{Legal position of the instruments: an assessment}
+\section{Legal position of the instruments: a doctrinal assessment}
 
-This appendix is an \textbf{assessment by economists, not a legal opinion}. It records what each instrument would have to rest on, whether that requires an amendment of the Federal Constitution, and what follows for the referendum requirement. It does not substitute for the review of a constitutional lawyer, and the score attached to each instrument is a summary of the criteria stated here rather than a legal conclusion.
+This appendix is an \textbf{assessment by economists written in the doctrinal form, not a legal opinion}. It separates the three questions a lawyer would ask, states for each instrument the readings that the practice leaves open, and ties the answer to the referendum requirement and to the probabilities used in Section 9.3. It does not substitute for a Rechtsgutachten. The constitutional provisions are paraphrased and must be checked against the text in SR 101; the practice of the Federal Council and the audit of the Eidgenössische Finanzkontrolle are used where they are documented, and no case law is invoked that has not been read. What the appendix can do is make each step of the legal argument explicit enough that a lawyer can confirm or reject it, and that the paper's numbers can be conditional on the step rather than on the conclusion.
 
-\subsection{The constitutional structure}
+\subsection{The questions, and why they come apart}
 
-Three provisions matter.
+Three questions, asked separately of every instrument.
 
-\textbf{Article 86} authorises the Confederation to levy a consumption tax on motor fuels and binds the use of its revenue to road-transport tasks. The binding is a constitutional earmarking, and it is implemented in ordinary legislation, principally the Bundesgesetz über die Verwendung der zweckgebundenen Mineralölsteuer (SR 725.116.2). Two readings of the interaction are possible. Under the \textbf{narrow} reading, the earmarking constrains the share of the revenue that the statute assigns to road tasks, and the share that the statute does not assign is at the disposal of the legislature; redirecting that share to the AHV would then be an amendment of the statute, subject to the ordinary referendum. Under the \textbf{broad} reading, Article 86 earmarks the revenue as such, and any redirection requires an amendment of the Constitution, with a double majority.
+\begin{enumerate}
+\item \emph{Competence.} Does the Confederation have the power to levy the instrument at all, or does the power belong to the cantons? Article 3 reserves to the cantons everything the Constitution does not assign to the Confederation, and the assignment is enumerated: Articles 128 to 131 for the taxes, Article 86 for the motor-fuel levy and its destination.
+\item \emph{Level of the norm.} If the power exists, can the instrument be introduced by an ordinary federal statute, or does it require an amendment of the Constitution? The answer decides the referendum requirement, and with it the political price: a statute is open to the optional referendum and needs a majority of the people, an amendment is subject to the mandatory referendum and needs a majority of the people and of the cantons.
+\item \emph{The existing destination.} For the mineral oil tax, is the share of the revenue that currently reaches the general federal budget at the disposal of the legislature, or is it constitutionally dedicated to road tasks?
+\end{enumerate}
 
-The assessment uses the narrow reading as the statutory case and treats the broad one as requiring a vote. That is a declared position, not a finding. It should also be recorded that the public debate attributes roughly 40 per cent of the proceeds to the general federal budget, while the constitutional text is reported to reserve a smaller, defined share; the reconciliation of the two figures requires the statute and the practice, and is the first thing a legal opinion would have to settle.
+The three questions are independent, and their independence is why the instrument menu does not sort along a single legal axis. A federal wealth tax is within the Confederation's power to tax in the broad sense but outside the enumeration, so it requires an amendment; a federal contribution needs no new legal basis at all and is blocked by the budget rather than by the law; the mineral oil reallocation needs no new tax and is blocked, if it is blocked, by the destination of a revenue that already exists.
 
-\textbf{Article 128} gives the Confederation the direct federal tax on income and on profit. Capital income is income within that tax, so a surcharge on capital income that sits inside the existing tax is a change of rate and structure in ordinary legislation. A separate tax on capital income, and a fortiori a federal tax on wealth or on inheritances, is not covered: the Confederation has no federal wealth tax, the 2015 initiative to create a federal inheritance tax was rejected by 71 per cent, and either would require an amendment.
+\subsection{Article 86 and the destination of the mineral oil revenue}
 
-\textbf{Article 130} carries VAT, and Article 112 carries the AHV. Neither raises an obstacle of the kind above.
+The power to levy a consumption tax on motor fuels is not in dispute: the Confederation has done so for decades, the levy is a special consumption tax of the kind Article 131 contemplates, and no one in the current debate questions the levy itself. What is in dispute is Article 86, which ties the \emph{use} of the revenue to tasks connected with motorised road traffic. The earmarking is a \emph{Verwendungsbindung}, a binding on the destination of the revenue and not a restriction on the object of the tax. That distinction is what makes the legal question a question about the statute and the practice rather than about the competence.
+
+\textbf{The statute.} The binding is implemented in ordinary legislation, principally the Bundesgesetz über die Verwendung der zweckgebundenen Mineralölsteuer (SR 725.116.2) and the special financing arrangements for road and air traffic that surround it. Within that legislation a substantial share of the proceeds, commonly cited in the debate as about 40 per cent, does not reach the road funds and flows to the general federal budget.
+
+\textbf{The two readings.} Under the \textbf{narrow} reading, Article 86 binds the share that the statute dedicates to road tasks, and the remainder is ordinary federal revenue at the disposal of the legislature; redirecting it to the AHV would then be an amendment of the statute, subject to the optional referendum. Under the \textbf{broad} reading, Article 86 dedicates the revenue as such, so that any redirection requires an amendment of the Constitution and a double majority, and the current routing of part of the yield to the general budget is itself in need of a constitutional basis. The paper does not choose between the two readings. It treats the instrument as bimodal, reports the consequence, and states which reading it uses for the statutory case.
+
+\textbf{What would settle it.} Three things, none of which is settled in the public record available to economists: the statutory basis on which the 40 per cent is routed to the general budget rather than to a road fund; the reach of the phrase "tasks connected with motorised road traffic", which the practice has read generously, for instance towards environmental and landscape measures; and the audit of the Eidgenössische Finanzkontrolle of 2016, which documents the use of the revenue but does not resolve the constitutional question. A legal opinion would begin with the statute and the practice, and its answer would decide whether the instrument priced in Section 5.2 is a bridge or a project.
+
+\subsection{Article 128 and the capital-income levy}
+
+Article 128 gives the Confederation the direct tax on the income of natural persons and on the profit of legal persons, and it does so by enumeration: the object is income and profit, the rates are set by statute, and the cantons retain their own direct taxes.
+
+\textbf{Inside the existing tax.} Capital income is income within the meaning of the direct federal tax, and the levy the paper evaluates is a surcharge on a base that the tax already reaches. Drafted that way the instrument changes a rate and a structure inside the existing statute; it requires no amendment and is subject to the optional referendum. What is contested is not the object but whether a surcharge earmarked to the AHV has become a different tax with a different destination.
+
+\textbf{Outside it.} A separate federal tax on capital income, and a fortiori a federal tax on wealth or on inheritances, is not covered by the enumeration. The Confederation has never had a federal wealth tax; the cantons levy one, and Article 3 reserves to them what the Constitution does not assign. The 2015 initiative for a federal inheritance tax is the record of what an amendment costs: it was rejected by 71 per cent of the voters. Either instrument therefore requires an amendment of Article 128 or a new article, with the mandatory referendum.
+
+\textbf{The cantonal dimension.} A federal tax on wealth or on inheritances would displace cantonal revenue rather than add to it, and Article 129 harmonises the cantonal taxes without giving the Confederation the power to introduce one. The consequences for the financial equalisation between the Confederation and the cantons are a second-order legal question with first-order political consequences, and a legal opinion would have to treat them together.
+
+\subsection{Articles 112, 126 and 130: destination, budget rule and the VAT}
+
+\textbf{Article 112} assigns the Confederation the task of ensuring adequate old-age provision and is the basis of the federal contribution. It is not a taxing competence: the power to earmark a federal levy to the AHV follows from the power to levy it, not from Article 112. The article therefore matters for the destination of an instrument, not for its admissibility.
+
+\textbf{Article 126} requires the Confederation to keep its finances in balance and contains the debt brake. A permanent earmarked levy is revenue and does not by itself breach the rule; a permanent increase in the federal contribution is expenditure and does, unless it is matched. The paper treats the federal contribution as an opportunity cost rather than as a legal impossibility, and the budget rule is why.
+
+\textbf{Article 130} carries the value-added tax. A rate change is an ordinary statute subject to the optional referendum, and the rejection of 29 November 2026 is a political obstacle rather than a legal one: the provision was admissible, was put to the vote, and lost. The paper's non-burdening constraint excludes VAT by assumption and not by law, and the distinction matters for how the exclusion is read.
 
 \subsection{The referendum requirement}
 
-An amendment of the Constitution requires a double majority of the people and the cantons. An amendment of a statute is subject to the optional referendum, which requires a majority of the people only. The distinction is the reason the mineral oil and capital-income instruments are scored above the wealth and inheritance taxes despite being legally less certain: their failure mode is a statute that is challenged, not a constitution that must be changed.
+An amendment of the Constitution is subject to the mandatory referendum: it is adopted only with a majority of the people and a majority of the cantons. An ordinary federal statute is subject to the optional referendum: 50,000 signatures or eight cantons within the statutory deadline put it to a vote, where a majority of the people suffices. The two regimes differ in the coalition that has to be assembled, not only in the threshold, and that is why the level of the norm is the politically decisive question in the menu.
 
-\subsection{The score}
+Applied to the instruments, the regimes sort as follows. The federal contribution needs no new norm at all. The mineral oil reallocation needs a statute under the narrow reading of Article 86 and an amendment under the broad one. The capital-income levy needs a statute if it is drafted inside the direct federal tax and an amendment if it is a separate tax. The federal wealth and inheritance taxes need an amendment. The distinction is the reason the mineral oil and capital-income instruments score above the wealth and inheritance taxes despite being legally less certain: their failure mode is a statute that is challenged, not a constitution that must be changed.
 
-The 0 to 5 score of Table 12 combines four criteria, each assessed here and none of them weighted: whether the instrument fits an existing federal competence; whether an amendment is required; whether a double majority follows; and whether the Constitution already contains a practice that constrains the instrument. A score of 5 means no obstacle beyond an ordinary statute, 4 means an ordinary statute with a contested competence, 2 means available only under an interpretation that is itself contested, and 1 means an amendment that the record has already rejected.
+\subsection{The 40 per cent question, and why the paper is conservative about it}
 
-The scores are in Table 12 and Figure~\ref{fig:legalmap}. They are the weakest numbers in the paper, and they are reported because a binary "legal / illegal" would be false and a qualitative paragraph would be unfalsifiable.
+The public debate attributes roughly 40 per cent of the mineral oil proceeds to the general federal budget, while the constitutional text is reported to reserve a smaller, defined share to the reserve and to the road tasks. The two statements can both be true if the 40 per cent is the part that the statute leaves unassigned rather than the part the Constitution dedicates, and the reconciliation requires the statute and the practice.
+
+The direction of the uncertainty for the paper's result is unambiguous. If the share available for reallocation is smaller than the CHF 2.0 billion used in Section 5.2, the mineral oil instrument is weaker, its erosion is faster relative to its base, and the capital-based instruments carry more of the requirement. Every one of those changes strengthens the paper's conclusion, which is that the mineral oil reallocation is a bridge and not a foundation. The paper is therefore conservative about the instrument it treats most favourably, and the bias runs against its own result.
+
+\subsection{The score, and where the probabilities come from}
+
+The 0 to 5 score of Table 12 combines four criteria, each assessed in this appendix and none of them weighted: whether the instrument fits an existing federal competence; whether an amendment is required; whether a double majority follows; and whether the Constitution already contains a practice that constrains the instrument. A score of 5 means no obstacle beyond an ordinary statute, 4 means an ordinary statute with a contested competence, 2 means available only under an interpretation that is itself contested, and 1 means an amendment that the record has already rejected.
+
+The probabilities of Section 9.3 are a different object and should not be confused with the score. They are the probability that a \textbf{legal path} to the instrument exists, not the probability that the instrument is politically successful, which is the object of Appendix F. The decomposition is a product of two subjective probabilities, applied with two readings where the law is genuinely open and with one where it is not.
+
+\begin{itemize}
+\item \emph{Mineral oil reallocation}, 0.70. The two readings are given equal weight, 0.5 each. Under the narrow reading a statute is likely to complete its path, 0.85, because a reallocation creates no new burden and has no natural litigant; under the broad reading an amendment is a coin flip with a small margin against, 0.55.
+\item \emph{Capital-income levy}, 0.73. One reading, the surcharge inside the direct federal tax, at 0.85, times the chance that a contested competence survives the path, 0.86.
+\item \emph{Federal wealth tax}, 0.36. One reading, the amendment route, with the record of federal attempts against it.
+\item \emph{Federal inheritance tax}, 0.34. The same route, and the rejection of 2015 is a stronger prior than the absence of a vote.
+\item \emph{Federal contribution}, 1.00. No new norm, and no legal question at all.
+\end{itemize}
+
+The numbers are subjective and the paper says so. What matters for the result is not their level but their ordering, which is a property of the doctrine rather than of the values: the instrument that needs no norm is certain, the one that sits inside an existing tax is likely, the one whose destination is contested is a coin flip, and the two that need an amendment are less likely than not.
+
+\subsection{What a formal opinion would still have to settle}
+
+Five questions, in the order in which a legal opinion would take them.
+
+\begin{enumerate}
+\item The statutory basis of the current routing of about 40 per cent of the mineral oil revenue to the general budget, and whether that routing is consistent with Article 86 under either reading.
+\item The reach of the road-traffic purpose in Article 86, including the environmental measures that the practice has attached to it, and therefore what remains available for a redirection.
+\item The admissibility of a surcharge on capital income earmarked to the AHV inside the direct federal tax: whether it is a change of rate and structure, or a new tax under a new destination.
+\item The interaction of a permanent earmarked levy with Article 126 and with the financial equalisation between the Confederation and the cantons.
+\item The referendum-proofing of whichever draft is chosen, which is a legal question about the text and a political one about the coalition, and the two have to be answered together.
+\end{enumerate}
+
+None of these affects the quantitative results of Sections 5 to 7. They enter Section 9.3 as a parameter, and the section reports that the legal uncertainty is second-order against the political one. That is the honest division of labour: the economics of the paper does not need the legal question resolved, and the legal question is not one that the economics can resolve.
+
+\section{The synthetic population}
+
+The thirty cells behind Section 5.10, their weights, their declared budget structure, and the burden of the two mixes whose incidence differs most in the family dimension. Weights are shares of persons, so a couple counts twice a single; the quintile is defined on equivalised disposable income, and the cells within a quintile share it by construction.
+\setcounter{table}{14}
+\begin{table}[htbp]
+\centering
+\caption{The thirty cells, weights and incidence}
+\renewcommand{\arraystretch}{1.0}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.72cm}*{6}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Type & Q & Persons, \% & Fuel, \% & Capital, \% & EV M4, \% & EV M2, \% \\
+\midrule
+single (working) & 1 & 2.7 & 5.2 & 1.5 & -0.17 & -0.23 \\
+single (working) & 2 & 2.7 & 4.4 & 3.0 & -0.33 & -0.40 \\
+single (working) & 3 & 2.7 & 4.0 & 4.8 & -0.52 & -0.56 \\
+single (working) & 4 & 2.7 & 3.6 & 7.5 & -0.82 & -0.80 \\
+single (working) & 5 & 2.7 & 3.0 & 16.6 & -1.82 & -1.48 \\
+couple, no kids & 1 & 3.6 & 5.9 & 1.9 & -0.21 & -0.32 \\
+couple, no kids & 2 & 3.6 & 5.0 & 3.9 & -0.42 & -0.54 \\
+couple, no kids & 3 & 3.6 & 4.5 & 6.1 & -0.67 & -0.77 \\
+couple, no kids & 4 & 3.6 & 4.1 & 9.6 & -1.05 & -1.10 \\
+couple, no kids & 5 & 3.6 & 3.4 & 21.2 & -2.32 & -2.02 \\
+couple, kids & 1 & 5.8 & 6.4 & 1.9 & -0.21 & -0.32 \\
+couple, kids & 2 & 5.8 & 5.5 & 3.9 & -0.42 & -0.54 \\
+couple, kids & 3 & 5.8 & 4.9 & 6.1 & -0.67 & -0.77 \\
+couple, kids & 4 & 5.8 & 4.4 & 9.6 & -1.05 & -1.10 \\
+couple, kids & 5 & 5.8 & 3.7 & 21.2 & -2.32 & -2.02 \\
+single parent & 1 & 1.0 & 5.9 & 1.5 & -0.17 & -0.23 \\
+single parent & 2 & 1.0 & 5.0 & 3.0 & -0.33 & -0.40 \\
+single parent & 3 & 1.0 & 4.5 & 4.8 & -0.52 & -0.56 \\
+single parent & 4 & 1.0 & 4.1 & 7.5 & -0.82 & -0.80 \\
+single parent & 5 & 1.0 & 3.4 & 16.6 & -1.82 & -1.48 \\
+single (retired) & 1 & 2.2 & 6.0 & 1.5 & -0.17 & -0.35 \\
+single (retired) & 2 & 2.2 & 5.1 & 3.0 & -0.33 & -0.60 \\
+single (retired) & 3 & 2.2 & 4.6 & 4.8 & -0.52 & -0.85 \\
+single (retired) & 4 & 2.2 & 4.2 & 7.5 & -0.82 & -1.21 \\
+single (retired) & 5 & 2.2 & 3.5 & 16.6 & -1.82 & -2.22 \\
+couple (retired) & 1 & 4.6 & 6.8 & 1.9 & -0.21 & -0.47 \\
+couple (retired) & 2 & 4.6 & 5.8 & 3.9 & -0.42 & -0.82 \\
+couple (retired) & 3 & 4.6 & 5.2 & 6.1 & -0.67 & -1.16 \\
+couple (retired) & 4 & 4.6 & 4.7 & 9.6 & -1.05 & -1.65 \\
+couple (retired) & 5 & 4.6 & 3.9 & 21.2 & -2.32 & -3.04 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Note}: fuel is motor fuel and heating oil; capital is capital income; both are shares of household income. EV is the burden of the mix as a per cent of household income, rescaled so that the person-weighted mean reproduces the aggregate equivalent variation of Table 6. M3 is not ranked, and the mineral oil reallocation has zero household incidence, so neither appears.
+
+Five declarations produce these cells, and each is set inside the range the published aggregates support: the equivalence scale ($1 + 0.5(\text{adults}-1) + 0.3(\text{children})$), the four mean budget shares (fuel 4.8 per cent of income, consumption 78, capital income 8, wealth 4.0 times income), the elasticity of each share with respect to equivalised income (-0.35 for fuel, -0.12 for consumption, 1.55 for capital income, 2.20 for wealth), the elasticity with respect to the number of adults (0.30, 0.28, 0.35, 0.45), and the retired multipliers (1.15 on fuel, 1.50 on wealth). The Gini of the synthetic distribution is 0.284 against a published range of 0.29 to 0.33, and the poverty line is placed where the published rate of 8.7 per cent falls. The Monte Carlo of Section 5.10 draws all of the elasticities and the four mean shares, and reports the 10 to 90 band of every statistic that depends on them.
+
+What the household budget survey would change is the status of these numbers, not the structure of the model. The unit records would replace the five declarations with estimates, reveal the joint distribution of income, household type and budget shares rather than the independent one assumed here, and allow the burden to be computed for households rather than for cells. They would not change the two results that the section uses, the progressivity of the ranked mixes and the direction of the family differential, because both are properties of the base and of household scale rather than of the precision of the marginals. That is why the paper reports the section and labels it, rather than leaving the within-cohort question to a sentence.
 
 
 

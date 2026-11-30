@@ -15,7 +15,14 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 # -*- coding: utf-8 -*-
-"""Figure 6: within-cohort incidence by income quintile and household type."""
+"""
+Figure 6: within-cohort incidence.  (a) by quintile for the ranked mixes,
+(b) singles against couples with children for the capital levy, (c) the
+family differential by instrument, with the band over the declared
+household-scale elasticities.
+
+Reads out/micro_hbs.json, produced by micro_hbs.py.
+"""
 
 import json
 import os
@@ -30,40 +37,62 @@ ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "out")
 FIG = os.path.join(ROOT, "figures")
 
-M = json.load(open(os.path.join(OUT, "micro.json"), encoding="utf-8"))
+M = json.load(open(os.path.join(OUT, "micro_hbs.json"), encoding="utf-8"))
 plt.rcParams.update({"font.size": 9, "axes.grid": True, "grid.alpha": 0.28,
                      "figure.dpi": 160, "axes.spines.top": False,
                      "axes.spines.right": False})
 
-LAB = {"M2_MO_wealth": "MO + wealth", "M4_MO_capital": "MO + capital",
-       "M6_MO_federal": "MO + federal", "M7_MO_mixed": "MO + mixed",
-       "M8_capital_only": "capital only"}
-names = [k for k in LAB if k in M]
+MIXES = ["M2", "M4", "M6", "M7", "M8"]
+LAB = {"M2": "MO + wealth", "M4": "MO + capital", "M6": "MO + federal",
+       "M7": "MO + mixed", "M8": "capital only"}
 
-fig, ax = plt.subplots(1, 2, figsize=(9.4, 3.6))
-w = 0.16
+fig = plt.figure(figsize=(9.6, 3.4))
+gs = fig.add_gridspec(1, 3, width_ratios=[1.25, 1.0, 1.0], wspace=0.34)
+
+# (a) by quintile ----------------------------------------------------------
+ax0 = fig.add_subplot(gs[0, 0])
 x = np.arange(5)
-for i, k in enumerate(names):
-    ev = 100 * np.array(M[k]["ev"])
-    ax[0].bar(x + (i - 2) * w, ev, w, label=LAB[k])
-ax[0].axhline(0, color="k", lw=0.8)
-ax[0].set_xticks(x)
-ax[0].set_xticklabels(["Q1\npoorest", "Q2", "Q3", "Q4", "Q5\nrichest"], fontsize=7)
-ax[0].set_ylabel("equivalent variation, % of income")
-ax[0].set_title("(a) Within-cohort incidence by quintile")
-ax[0].legend(fontsize=6.5, ncol=2)
+w = 0.16
+for i, k in enumerate(MIXES):
+    ax0.bar(x + (i - 2) * w, M["mixes"][k]["quintile"], w, label=LAB[k])
+ax0.axhline(0, color="k", lw=0.8)
+ax0.set_xticks(x)
+ax0.set_xticklabels(["Q1", "Q2", "Q3", "Q4", "Q5"], fontsize=8)
+ax0.set_ylabel("burden, % of household income")
+ax0.set_title("(a) By quintile", fontsize=9)
+ax0.legend(fontsize=6.2, ncol=2, loc="lower left")
 
-k = "M4_MO_capital"
-ev = 100 * np.array(M[k]["ev"])
-evf = 100 * np.array(M[k]["ev_family"])
-ax[1].plot(x, ev, "o-", label="single, no children")
-ax[1].plot(x, evf, "s--", label="with children")
-ax[1].axhline(0, color="k", lw=0.8)
-ax[1].set_xticks(x)
-ax[1].set_xticklabels(["Q1", "Q2", "Q3", "Q4", "Q5"], fontsize=8)
-ax[1].set_ylabel("equivalent variation, % of income")
-ax[1].set_title("(b) Household type: the capital levy mix")
-ax[1].legend(fontsize=7)
-fig.tight_layout()
-fig.savefig(os.path.join(FIG, "fig6_within_cohort.png"))
+# (b) singles against couples with children, capital levy ------------------
+ax1 = fig.add_subplot(gs[0, 1])
+single = [c["ev"]["M4"] for c in M["cells"] if c["type"] == "single_wa"]
+couple = [c["ev"]["M4"] for c in M["cells"] if c["type"] == "couple_kids"]
+ax1.plot(x, single, "o-", label="single")
+ax1.plot(x, couple, "s--", label="couple with children")
+ax1.axhline(0, color="k", lw=0.8)
+ax1.set_xticks(x)
+ax1.set_xticklabels(["Q1", "Q2", "Q3", "Q4", "Q5"], fontsize=8)
+ax1.set_ylabel("burden, % of household income")
+ax1.set_title("(b) Capital levy, by household type", fontsize=9)
+ax1.legend(fontsize=7)
+
+# (c) the family differential, with its band -------------------------------
+ax2 = fig.add_subplot(gs[0, 2])
+mix_names = ["M4", "M2", "M7", "VAT", "OIL"]
+short = {"M4": "capital", "M2": "wealth", "M7": "mixed",
+         "VAT": "VAT", "OIL": "fuel"}
+pos = np.arange(len(mix_names))
+med = [M["bands"]["%s|family" % m]["p50"] for m in mix_names]
+lo = [M["bands"]["%s|family" % m]["p10"] for m in mix_names]
+hi = [M["bands"]["%s|family" % m]["p90"] for m in mix_names]
+ax2.errorbar(pos, med,
+             yerr=[np.array(med) - np.array(lo), np.array(hi) - np.array(med)],
+             fmt="o", color="#c44e52", capsize=3, lw=1.2, ms=5)
+ax2.axhline(1.0, color="k", lw=0.8, ls=":")
+ax2.set_xticks(pos)
+ax2.set_xticklabels([short[m] for m in mix_names], rotation=20, fontsize=7.5)
+ax2.set_ylim(0.95, 1.65)
+ax2.set_ylabel("couple with children / single")
+ax2.set_title("(c) Family differential, 10-90 band", fontsize=9)
+
+fig.savefig(os.path.join(FIG, "fig6_within_cohort.png"), bbox_inches="tight")
 print("figure 6 written")

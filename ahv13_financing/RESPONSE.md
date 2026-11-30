@@ -90,8 +90,10 @@ py -3 code/finalize.py           # excess burdens, consolidated tables
 py -3 code/retirement.py         # the age lever
 py -3 code/v2_analysis.py        # substantive constraint, margins, discounting
 py -3 code/v3_analysis.py        # wealth share, incidence band, MEB band
+py -3 code/micro_hbs.py          # the synthetic population behind Section 5.10
 py -3 code/figures.py
 py -3 code/figures_retirement.py
+py -3 code/figures_micro.py
 py -3 code/build_paper.py        # LaTeX and PDF
 ```
 
@@ -380,6 +382,98 @@ short label and printed "M3MO+inheritance" in Table 6; both now use ragged-right
 
 Forty-eight pages, equations (1) to (13) and (A1) to (A9), figures 1 to 14, tables 1 to
 14, propositions 1 to 5, no undefined references, no warnings.
+## Version 5.4 addendum: the microsimulation, and the legal memorandum
+
+Two of the open workstreams, WS2 and WS12, are closed to the extent they can be closed
+without a data licence and without a lawyer. Neither is what the workstream register asked
+for in the strict sense, and both say so in the paper.
+
+### The micro layer is a population now, not a multiplier
+
+Section 5.10 ran on an incidence matrix that distributed a known aggregate burden across
+five quintiles with a declared multiplier for household type, and said so in every
+paragraph. It is now thirty household cells, five equivalised-income quintiles crossed
+with six household types, each with a weight, a disposable income and four budget shares
+(fuel, consumption, capital income, wealth), each share responding to equivalised income
+and to household size with an elasticity that is drawn rather than fixed. The burden of a
+mix is computed on the cells, and the poverty rate, the Gini and the burden by household
+type are computed on the resulting distribution. The module is `code/micro_hbs.py`; the
+cells and the declarations are Appendix H and Table 15.
+
+What it is not is the household budget survey. The unit records are not in the replication
+package and are not publicly downloadable, so the population's marginals are declared
+inside the published ranges: fuel at 4.8 per cent of income, consumption at 78, capital
+income at 8, wealth at 4.0 times income, four income elasticities and four household-size
+elasticities, two retired multipliers, a lognormal with sigma 0.55 that gives a Gini of
+0.284, and a poverty line placed where the published rate of 8.7 per cent falls. Every
+statistic that depends on a declaration is reported with its 10 to 90 band over 1,000
+draws.
+
+The results confirm the old table rather than overturning it, which is the useful
+outcome. The quintile profile of the capital mixes is -0.20 to -2.54 per cent of income
+against the old -0.24 to -2.16; the Gini falls by 0.0014 to 0.0041 against the old 0.0004
+to 0.0049; the federal contribution is flat at 1.39 per cent. The family differential is
+now a product of the household-scale elasticities instead of a declared factor, and it
+comes out at 1.28 for the capital levy with a band of 1.12 to 1.46, and 1.21 for VAT. The
+old factor of one third sits at the top of that band, and the paper now says so.
+
+One number changes meaning rather than value. The old table reported poverty changes of
+-0.01 to -0.10 points without saying which line it was measuring against. The new one
+reports the relative measure, in which the line moves with the median, and states the
+fixed-line variant in the note: on a fixed line every mix raises poverty, by 0.06 to 0.41
+points, because every mix takes income from every household. Both statements are true and
+they answer different questions; the table now says which question it is answering.
+
+Figure 6 gains a third panel, the family differential by instrument with its band, and
+Appendix H replaces the paragraph of caveats with thirty rows and the five declarations
+behind them.
+
+### The legal appendix is a memorandum now
+
+Appendix G was two pages and three paragraphs. It is now eight sections in the form a
+legal opinion takes: the three questions (competence, level of the norm, existing
+destination) and why they come apart; Article 86 in full, with the statute, the two
+readings of the earmarking, and what would settle the question; Article 128, with the
+surcharge inside the direct federal tax separated from a separate federal tax on capital,
+wealth or inheritance, and with the cantonal dimension; Articles 112, 126 and 130; the two
+referendum regimes and how the instruments sort under them; the 40 per cent question and
+why the paper's treatment of it is conservative; the score and the probabilities; and the
+five questions a formal opinion would still have to take.
+
+The probabilities of Section 9.3 are now derived rather than set. They are the probability
+that a **legal path** to an instrument exists, not the probability that it is politically
+successful, which is Appendix F's object, and the appendix says so and then decomposes
+each one: the mineral oil reallocation at 0.70 from two readings of Article 86 given equal
+weight, the capital levy at 0.73 from the surcharge reading and a contested competence, the
+two amendment instruments at 0.36 and 0.34, the federal contribution at 1.00. Section 9.3
+was rewritten to match: the legal uncertainty is second-order against the political one,
+and the paper no longer blurs the two.
+
+What it is not is a Rechtsgutachten. The provisions are paraphrased and flagged as needing
+a check against SR 101, the practice is cited only where it is documented, no case law is
+invoked that has not been read, and the two places where the doctrine is genuinely open are
+stated as open rather than resolved. A lawyer would have to confirm every step; what the
+appendix does is make each step explicit enough to be confirmed.
+
+### The incident
+
+A block of the authors' own working notes and of a shell command was written into the
+paper by a here-string that ended one line too late. LaTeX accepted most of it and failed
+only on a check mark, which is why the build caught it; the block is cut, Appendix G is
+spliced from clean source, and the whole file was searched afterwards for stray markup,
+of which none remains. It is recorded here because it is the kind of defect that a build
+does not always catch, and because the paper had already been through one round of checking
+numbering and nothing else.
+
+### What the two deliverables are not
+
+The microsimulation is static and synthetic: no behavioural response, no eligibility
+rules, no second-round effects, no transitions. It distributes a burden that the
+overlapping-generations block computes; it does not compute that burden. The memorandum is
+doctrinal and not authoritative: it states the structure of the legal question, not the
+answer to it. Both are labelled in the paper, in Section 5.10, in Appendix G and in
+Section 10, and the labels say which sentence is a result and which is a reading.
+
 ## Scope note, moved out of the paper
 
 The following paragraph was Section 12 of the paper and is now here, because a change
