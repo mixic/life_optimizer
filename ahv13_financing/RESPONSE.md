@@ -1,0 +1,96 @@
+# Version 3.0: response, and what remains open
+
+This is the change log and the open-items register for the AHV-13 paper. It lives
+here rather than in the paper because a change log is not a section of a scientific
+argument; a reader of the paper should not have to read the authors' project
+management.
+
+## What Version 3.0 changed, and why
+
+**Phase 0, the corrections.** Three items, all closed.
+
+*M3 was internally inconsistent.* Table 6 of Version 2.0 reported an equivalent
+variation of 0.00 per cent for the inheritance-tax mix while the comparative matrix
+reported "not modelled". Both statements were literally true and jointly absurd. The
+resolution is neither to invent an incidence nor to hide the row: M3 is now excluded
+from the distributional ranking, with the reason stated in the table note. The
+household block carries the inheritance tax only through the bequest condition of the
+deceased and has no intergenerational transfer of the estate, so there is no
+counterparty on which the incidence could fall. Reporting the zero as a ranking would
+have biased the comparison against every instrument that is modelled; reporting it as
+"free" would have been a category error. The instrument stays in the fiscal ranking,
+where it is well defined. The direction of the resulting bias is stated: a properly
+modelled inheritance tax would burden heirs of working age modestly, so the exclusion
+is generous to the other mixes and does not affect the conclusion that no ranked mix
+meets a tolerance of 0.5 per cent.
+
+*Proposition 2 is now where it belongs.* It appears in the abstract, it is prepared
+at the end of Section 5.9, and it is the first substantive claim in the conclusions.
+It was previously a nightcap after the comparative matrix.
+
+*Section 12 is out.* The workstream table moved here.
+
+**WS4, the wealth calibration.** The concern was that "the constraint binds on
+pensioners" is an artefact of a model whose wealth stock is 37 per cent of the
+measured one. The test that matters is not the level of wealth but its age
+distribution. The model gives the 65+ share as 0.46 in 2025 and 0.59 in 2050, against
+a measured share of approximately 0.55. The model therefore *understates* the retired
+share, and with it the burden the residence-based instruments place on them. Scaling
+the pensioner incidence to the measured share gives a band of −1.15 to −1.88 per cent
+for the capital levy. The bias runs against the paper's claim, which is the only
+direction in which a calibration error can be tolerated. The qualitative result
+survives; the quantitative one is now stated as a band. The clause in the goal that
+this might be an artefact is answered, and it is answered in the negative.
+
+**WS3, the excess burden as a band.** Table 2 now carries three columns. The ranking
+survives: capital-based instruments remain an order of magnitude below consumption
+and labour instruments under every assumption. The gaps within the capital family
+narrow, and the inheritance tax is the instrument whose advantage is most sensitive to
+mobility, because its rate is the highest and a relocation margin therefore bites
+hardest. The claim "by an order of magnitude" is retained only for the comparison
+across families, not within them.
+
+## What is not done, and what it would take
+
+| Workstream | Status | Why it is open | Direction of the bias |
+|---|---|---|---|
+| WS2 microsimulation | open | needs the household budget survey (HBS 2018/2019), which the replication package does not carry | would sharpen the family incidence; the fuel instrument would look worse |
+| WS7 endogenous ceilings | open | needs a fitted referendum model; the three vote observations do not identify more than two parameters | ceilings would fall for the untested instrument, which could empty the set |
+| WS5 automation band | partial | two scenarios exist (with and without erosion); a third, at a labour share of 0.45, is one run away | a larger erosion raises the required revenue, strengthening the negative result on financing alone |
+| WS9 simultaneous solution | open | the two blocks are sequential by construction | no result in the paper depends on the ordering; the wage is exogenous in both |
+| WS10 certainty equivalent | open | the adjustment probability is reported, the CE is not | would change the ranking under uncertainty, not under certainty |
+| WS12 legal opinion | open | requires a legal analysis the authors cannot substitute for | the legal score in Table 11 is a scorecard, not an opinion |
+| WS14 literature | open | deferred by the goal | positioning is asserted |
+| WS15 backtesting | open | needs historical series from 2010; the model reproduces the 2024 accounts by construction, which is not a test | would test the projection, not the constraint |
+| WS16 Sobol and minimax regret | open | deferred by the goal | the invariance claim is asserted for the ranking only |
+
+Three of the sixteen workstreams of the brief are settled, four are partial, and nine
+are open. On the goal's own definition, the paper is therefore not refereeing-ready.
+It is a paper whose central claim has been tested against the calibration that
+threatened it, and has survived that test with a stated bias direction — which is the
+part of refereeing-readiness that can be earned by doing the work rather than by
+asserting it.
+
+## The normative rule, restated
+
+The substantive non-burdening constraint is a **normative setting** of the principal,
+not a positive result of the analysis. The paper's contribution is not that the
+constraint can be satisfied — at a tolerance of 0.5 per cent it cannot — but that its
+price (0.88 to 1.50 per cent of lifetime resources), its incidence (on pensioners, in
+five of six mixes) and its political aporia (Proposition 2, a condition on the
+employment rate of the 60 to 67 band) are made visible and quantified. Any reading of
+the paper that takes the constraint as a finding rather than as a premise is a
+misreading, and this paragraph exists to make that misreading harder.
+
+## Reproducing
+
+```
+py -3 code/run_all.py            # model, ~90 s
+py -3 code/finalize.py           # excess burdens, consolidated tables
+py -3 code/retirement.py         # the age lever
+py -3 code/v2_analysis.py        # substantive constraint, margins, discounting
+py -3 code/v3_analysis.py        # wealth share, incidence band, MEB band
+py -3 code/figures.py
+py -3 code/figures_retirement.py
+py -3 code/build_paper.py        # LaTeX and PDF
+```

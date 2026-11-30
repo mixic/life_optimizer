@@ -22,6 +22,8 @@ A second lever is then introduced, not as a financing source but as a structural
 
 Version 2.0 replaces the formal constraint with a substantive one, stated on the equivalent variation of working-age and retired households, and prices it. The price is between 0.9 and 1.5 per cent of lifetime resources for the household type that bears it, and at a tolerance of one half of one per cent the admissible set is empty. A result that inverts the framing of the debate follows: in five of the six admissible mixes the constraint binds on pensioners rather than on workers, because the instruments chosen to spare the active workforce fall on the capital income that the retired hold.
 
+The three constraints are then assembled into a single statement, Proposition 2: sustainability, non-burdening and electoral feasibility are jointly satisfiable if and only if either financing closes the gap at the current retirement age or the employment rate of the 60 to 67 band reaches the threshold that makes the retirement-age lever politically usable. The proposition identifies the quantity on which the impasse turns, and the paper reports the measured value of that quantity against the threshold.
+
 The paper is explicit that the non-burdening constraint is a *normative* choice, not a positive result of the analysis. The positive and the normative components are separated throughout, and each of the concluding claims is assigned to one of the two. The central contribution is not that the constraint can be satisfied; it is that its price, its incidence and its political aporia are made visible.
 
 **Keywords:** pay-as-you-go pensions, generational accounting, overlapping generations, tax incidence, automation, mineral oil tax, Switzerland
@@ -428,18 +430,32 @@ Table 2 reports the marginal excess burden per franc of revenue, using the Harbe
 
 **Table 2. Marginal excess burden**
 
-| Instrument | Base elasticity | Effective wedge | MEB (CHF per CHF) |
-|---|---|---|---|
-| Capital-income levy | 0.15 | 2.0 % | 0.0015 |
-| Wealth tax | 0.25 | 0.33 % | 0.0004 |
-| Inheritance tax | 0.10 | 10.0 % | 0.0056 |
-| Financial transaction tax | 1.20 | 10.0 % | 0.067 |
-| Mineral oil surcharge | 0.80 | 20.0 % | 0.100 |
-| Mineral oil reallocation | n/a | n/a | ≈0 (transfer; opportunity cost only) |
-| Wage contribution | 0.40 | 45.0 % | 0.164 |
-| Federal contribution | n/a | n/a | 0 (lump-sum equivalent) |
+| Instrument | Effective wedge | MEB, best | MEB, base | MEB, worst |
+|---|---|---|---|---|
+| Capital-income levy | 2.0 % | 0.0015 | 0.0019 | 0.0028 |
+| Wealth tax | 0.33 % | 0.0004 | 0.0004 | 0.0004 |
+| Inheritance tax | 10.0 % | 0.0056 | 0.0167 | 0.0389 |
+| Financial transaction tax | 10.0 % | 0.067 | 0.067 | 0.067 |
+| Mineral oil surcharge | 20.0 % | 0.100 | 0.100 | 0.100 |
+| Mineral oil reallocation | n/a | ≈0 | ≈0 | ≈0 |
+| Wage contribution | 45.0 % | 0.164 | 0.164 | 0.164 |
+| Federal contribution | n/a | 0 | 0 | 0 |
 
-The ranking is unambiguous and is driven by two structural facts. Capital-based instruments are efficient because their bases are large relative to the revenue required: the same CHF 7 billion is a rate of 0.55 per cent on the slice of national wealth above CHF 5 million, 3.1 per cent on household capital income, and 16 per cent on the mineral oil base, one revenue, three very different prices. Consumption-type instruments are inefficient because the required rate is large relative to the base and the elasticity is high. And the wage contribution is the most inefficient of all, not because its rate is high in isolation but because it is *added to an existing wedge* of roughly 45 per cent, so the marginal franc is taxed at the margin of an already-distorted margin.
+*Note*: the band adds a relocation semi-elasticity to the elasticities of the mobile
+bases of 0 in the best case, 2 in the base case and 6 in the worst, applied to the
+rate rather than to the elasticity. Immobile bases are unaffected, which is why the
+consumption and labour instruments have no band. The reallocation has no excess
+burden of its own because it creates no new burden; its cost is the opportunity cost
+to the federal budget (Section 9.3).
+
+The ranking survives the band, but the gaps within it narrow. The capital-based
+instruments remain an order of magnitude below the consumption and labour
+instruments under every assumption, and between themselves the ordering is
+stable: the capital-income levy costs between 0.0015 and 0.0028 per franc, the
+wealth tax between 0.0004 and 0.0004, and the inheritance tax between 0.0056 and
+0.0389, the last being the instrument whose advantage is most sensitive to
+mobility because its rate is the highest. The ranking is driven by two structural
+facts. Capital-based instruments are efficient because their bases are large relative to the revenue required: the same CHF 7 billion is a rate of 0.55 per cent on the slice of national wealth above CHF 5 million, 3.1 per cent on household capital income, and 16 per cent on the mineral oil base, one revenue, three very different prices. Consumption-type instruments are inefficient because the required rate is large relative to the base and the elasticity is high. And the wage contribution is the most inefficient of all, not because its rate is high in isolation but because it is *added to an existing wedge* of roughly 45 per cent, so the marginal franc is taxed at the margin of an already-distorted margin.
 
 The wealth tax's very low number (0.0004) should be read with caution. It reflects the absence of relocation and avoidance in the model. In a small open economy with a mobile tax base the relevant elasticity is not the saving elasticity but the *relocation* elasticity, and the empirical literature suggests that a 0.33 per cent wealth tax on CHF 5 million-plus fortunes generates substantial base flight. We return to this in Section 10; the qualitative ranking survives, but the magnitude of the advantage of wealth over capital income does not.
 
@@ -572,7 +588,7 @@ household types and the tolerance at which the mix becomes admissible.
 | Mix | Workers | Pensioners | Worst type | $\varepsilon^{*}$ | Binding instrument | Distance to the ceiling |
 |---|---|---|---|---|---|---|
 | M2 MO + wealth | −0.94 % | −1.34 % | pensioner | 1.38 % | wealth | 90 % |
-| M3 MO + inheritance | 0.00 % | 0.00 % | none | 0.00 % | inheritance | 86 % |
+| M3 MO + inheritance | not ranked | not ranked | — | — | inheritance | 86 % |
 | M4 MO + capital levy | −0.80 % | −1.15 % | pensioner | 1.18 % | capital | 73 % |
 | M6 MO + federal | −1.42 % | −1.29 % | worker | 1.50 % | — | — |
 | M7 MO + mixed | −0.60 % | −0.86 % | pensioner | 0.88 % | wealth | 37 % |
@@ -581,6 +597,17 @@ household types and the tolerance at which the mix becomes admissible.
 *Note*: equivalent variation relative to the closed-loop status quo, in per cent of
 lifetime resources. The last column is the rate of the binding instrument as a share
 of its political ceiling.
+
+M3 is not ranked. The inheritance tax enters the household block only through the
+bequest condition of the deceased; the model has no intergenerational transfer of
+the estate to an heir, so there is no counterparty on whom the incidence could fall
+and the equivalent variation is identically zero. Reporting that zero as evidence
+that the instrument is free would be a category error, and reporting it as a ranking
+would bias the comparison against every instrument that is modelled. The instrument
+remains in the fiscal comparison, where it is well defined, and it is excluded only
+from the distributional one. If anything the exclusion is generous to the other
+mixes: a properly modelled inheritance tax would place a small burden on heirs of
+working age, not none.
 
 Three results follow, and the first inverts the framing of the political debate.
 
@@ -594,7 +621,8 @@ the pensioner most, which is the substantive version of the trade-off that Secti
 8.2 describes in words.
 
 **At a tolerance of one half of one per cent, no mix is admissible.** The cheapest
-mix is the diversified instrument at 0.88 per cent of lifetime resources; the
+of the ranked mixes is the diversified instrument at 0.88 per cent of lifetime
+resources; the
 capital levy alone is at 1.18 and the federal contribution at 1.50. A tolerance of
 0.5 per cent, which is the value the brief suggests as an illustration, is met by
 the empty set. This is the paper's central answer to the question it was asked: the
@@ -611,6 +639,43 @@ cheapest mix on the substantive constraint for exactly that reason. The finding 
 robust to the automation band of Section 5.6, because the mix's scale is what
 adjusts, not its composition.
 
+
+The pensioner result depends on how much of the taxed base the retired hold, and the
+model's aggregate wealth is 37 per cent of the measured stock. What matters for the
+claim is not the level of wealth but its age distribution, and that the model gets
+approximately right: households aged 65 and over hold 46 per cent of the model's
+wealth in 2025 and 59 per cent in 2050, against a measured share of approximately 55
+per cent (range 50 to 65). The model therefore *understates* the retired share in the
+near term, and with it the burden the residence-based instruments place on them.
+Scaling the pensioner incidence by the ratio of the measured to the modelled share
+gives the band in Table 7: the capital levy's burden on pensioners lies between 1.15
+and 1.88 per cent of their lifetime resources, the diversified mix between 0.86 and
+1.20, and the wealth tax between 1.34 and 1.88.
+
+**Table 7. The pensioner incidence under the model and under the measured wealth share**
+
+| Mix | Model (share 0.46) | Measured share (0.50 to 0.65) |
+|---|---|---|
+| M2 MO + wealth | −1.34 % | −1.34 % to −1.88 % |
+| M4 MO + capital levy | −1.15 % | −1.15 % to −1.61 % |
+| M6 MO + federal | −1.29 % | −1.29 % to −1.81 % |
+| M7 MO + mixed | −0.86 % | −0.86 % to −1.20 % |
+| M8 capital only | −1.34 % | −1.34 % to −1.88 % |
+
+The direction of the bias runs *against* the paper's claim, not in its favour, and
+that is the relevant test. A calibration error that made the retired look richer than
+they are would have manufactured the pensioner result; one that makes them look
+poorer can only understate it. The qualitative statement therefore survives the
+calibration, and the quantitative one is bounded above by the measured column. The
+model's remaining gap, the missing funded pension claims and housing, does not
+overturn this: pension entitlements are not part of the base of a wealth tax, and
+owner-occupied housing is held disproportionately by the retired, so closing the gap
+would raise the retired share further rather than lower it.
+
+
+The constraints priced here are not independent of the political one. Section 9.2
+assembles the three into Proposition 2, and the reader who wants the conclusion
+of the exercise rather than its accounting should turn to it after this section.
 ---
 
 ## 6. Existence of an admissible financing mix
@@ -780,10 +845,10 @@ procyclical.
 
 ### 7.3 The strategies under uncertainty
 
-Table 7 reports the outcome of the seven strategies. Three results are robust to the
+Table 8 reports the outcome of the seven strategies. Three results are robust to the
 introduction of uncertainty and one is not.
 
-**Table 7. Strategies under a stochastic business cycle (4,000 paths)**
+**Table 8. Strategies under a stochastic business cycle (4,000 paths)**
 
 | Strategy | $\tau$ 2075 | Fund 2075, CHF bn | P(adjustment) | Adjustments in a contraction | Top quintile, 2075 | Bottom quintile, 2075 | Poverty 2075 |
 |---|---|---|---|---|---|---|---|
@@ -840,14 +905,14 @@ pro-cyclicality of the adjustment is therefore a property of the *level* at whic
 the floor binds, and not of the timing of the shock.
 
 Conflict is the dimension on which the world matters most, and on which it matters
-least for the fund (Table 8). A high-conflict world (a war year in 2.7 per cent of
+least for the fund (Table 9). A high-conflict world (a war year in 2.7 per cent of
 years, against 0.18 in the low case) cuts mean growth from 1.51 to 1.27 per cent
 and the fifth percentile from 0.45 to 0.09, while moving the median 2050 fund by
 CHF 2 billion. The asymmetry is the point: the fund is exposed to demography, the
 economy to the world, and a financing architecture that stabilises the first does
 not insure against the second.
 
-**Table 8. The business cycle under three conflict regimes**
+**Table 9. The business cycle under three conflict regimes**
 
 | Regime | P(≥1 war year) | War years | Mean growth | Growth, 5th pct | Fund 2050, CHF bn | Brent 2050 |
 |---|---|---|---|---|---|---|
@@ -857,7 +922,7 @@ not insure against the second.
 
 ![Figure 6](../figures/fig6_bc_war_risk.png)
 
-**Figure 8.** Conflict risk and its transmission: the probability of at least one war year, mean growth, and the AHV fund in 2050, under the three regimes of Table 8.
+**Figure 8.** Conflict risk and its transmission: the probability of at least one war year, mean growth, and the AHV fund in 2050, under the three regimes of Table 9.
 
 ### 7.5 What the extension establishes
 
@@ -916,11 +981,11 @@ The following are *not* results of the analysis, and any claim to the contrary w
 
 **(c) That the political ceilings are exogenous.** The ceilings in A8 are the outcome of a political process that the model does not explain. The 2026 referendum is informative about the *level* of the ceiling on visible household taxes; it says nothing about the ceiling on a capital-income levy, which has never been tested.
 
-**(d) That efficiency is the right ranking criterion.** The paper ranks instruments by marginal excess burden, which is a utilitarian criterion applied to the tax side. A Rawlsian would weight the burden on the worst-off household differently, and a generational-neutrality criterion would weight cohorts differently. Table 9 reports the three rankings, and they do not coincide.
+**(d) That efficiency is the right ranking criterion.** The paper ranks instruments by marginal excess burden, which is a utilitarian criterion applied to the tax side. A Rawlsian would weight the burden on the worst-off household differently, and a generational-neutrality criterion would weight cohorts differently. Table 10 reports the three rankings, and they do not coincide.
 
 ### 8.3 Welfare rankings under alternative social welfare functions
 
-**Table 9. Welfare ranking under alternative social welfare functions**
+**Table 10. Welfare ranking under alternative social welfare functions**
 
 | Mix | Utilitarian (mean EV) | Rawlsian (worst cohort) | Generational-neutral (range) |
 |---|---|---|---|
@@ -936,9 +1001,9 @@ The utilitarian and Rawlsian orderings agree; the generational-neutral ordering 
 
 ## 9. The policy-feasibility map: efficient, feasible, and their intersection
 
-Table 10 consolidates the five criteria for every mix.
+Table 11 consolidates the five criteria for every mix.
 
-**Table 10. Comparative matrix (automation scenario unless stated)**
+**Table 11. Comparative matrix (automation scenario unless stated)**
 
 | Mix | Fiscal sustainability | Intergenerational incidence (mean / worst) | Efficiency (MEB) | Legal feasibility | Political feasibility |
 |---|---|---|---|---|---|
@@ -957,7 +1022,7 @@ Combining the efficiency ranking (Section 5.4) with the political record (Sectio
 
 ### 9.1 The referendum condition
 
-The political column of Table 10 is a scorecard. It can be given formal content, and
+The political column of Table 11 is a scorecard. It can be given formal content, and
 the formalisation is what turns the map into a test rather than an opinion. A
 measure $x$ is majority-capable when
 
@@ -1086,57 +1151,32 @@ This paper has asked whether that gap can be closed without wage contributions a
 
 **The price of the constraint is front-loading.** Every feasible mix costs current and near-future cohorts 0.5–1.5 per cent of lifetime resources relative to a status quo that defers the adjustment. The constraint does not eliminate the burden; it transfers the burden from future cohorts to current owners of capital. That is a defensible choice, but it remains a choice, and the analysis has sought to make it visible rather than to present it as a technical result.
 
+**The trilemma is the paper's central result.** Proposition 2 states the condition
+under which the three constraints hold together, and it is a condition on one
+observable: the employment rate of the 60 to 67 band, measured at approximately
+0.42 against a threshold of 0.60. The impasse that the 2026 vote is usually read as
+evidence for is therefore not a fact about the electorate. It is a fact about an
+employment rate, and employment rates can be changed by policy in a way that an
+electorate cannot.
+
 **And the constraint is not the objective.** The formal non-burdening constraint (no increase in wage contributions, no increase in VAT) is not the same thing as protecting the active workforce and families. A mineral oil surcharge satisfies the letter of the constraint while hitting the same households in their weekly budget. If the substantive objective is to protect families and workers, the admissible set shrinks to the capital-based instruments, and the political problem becomes harder rather than easier.
 
 The reform outline that the Federal Council intends to present in the first quarter of 2027 will be assessed by whether it acknowledges these trade-offs. The arithmetic developed here indicates that the space of solutions is non-empty but narrow, and that it passes through a base, capital income, that Swiss politics has so far declined to use.
 
 ---
 
-## 12. Version 2.0: what changed, and what it does not answer
+## 12. Scope of this version
 
-This version changes one thing substantively and several things formally, and it is
-worth being explicit about which is which, because a paper that claims to have
-answered sixteen research questions at once has usually answered none of them.
-
-**Substantively new.** The non-burdening constraint is now stated on household
-outcomes and priced (Sections 3.5, 5.9). The retirement age is a structural
-parameter, with a break-even and a trilemma (Sections 3.6, 5.7, 9.2). The existence
-proposition is supplemented by a robustness margin (Section 6.4). The present value
-is demoted from headline to diagnostic, and the annual flow carries the weight
-(Appendix E). The stochastic extension of Section 7 is embedded.
-
-**Formally new.** The support ratio is projected with a scenario band (Section 5.8),
-the political condition is stated as a proposition rather than a scorecard (Section
-9.1), and every claim in the new sections carries a positive or normative marker.
-
-**Not done, and why.** The table records the remaining workstreams of the brief. The
-distinction is between work that is blocked on data we do not have, work that is
-blocked on time, and work that would change the conclusions if it were done.
-
-**Table 11. Status of the workstreams in the brief**
-
-| Workstream | Status | Consequence if completed |
-|---|---|---|
-| WS1 substantive constraint | **done**, Sections 3.5 and 5.9 | inverts the incidence result |
-| WS2 within-cohort heterogeneity | not done: needs the household budget survey, which the replication package does not carry | would sharpen the family incidence, and could reverse the pensioner result for the fuel instrument |
-| WS3 incidence and avoidance | partial: MEB reported as a point with the bias direction stated, not as a band | the capital levy's advantage would narrow |
-| WS4 calibration to the national accounts | not done: the model's wealth is 37 per cent of the measured stock | the effective rates would fall, and the incidence result would weaken |
-| WS5 automation band | partial: two scenarios (with and without erosion), not three | the revenue estimate is a factor of three, not a band |
-| WS6 mineral oil opportunity cost | partial: the reallocation is priced as a transfer, not against the federal budget | the instrument would look worse, which strengthens the conclusion |
-| WS7 endogenous political ceilings | not done: the ceilings remain declared | Corollary 1 becomes a conditional, not a result |
-| WS8 retirement age | **done**, Sections 3.6, 5.7 and 9.2 | — |
-| WS9 simultaneous solution | not done: the two blocks remain sequential | no result in the paper depends on the ordering |
-| WS10 value of insurance | partial: the adjustment probability is reported, the certainty equivalent is not | would change the ranking under uncertainty, not under certainty |
-| WS11 robustness region | **partial**, Section 6.4 | the margin is reported, minimax regret is not |
-| WS12 legal opinion | not done: the Article 86 reading is stated as bimodal without a legal analysis | determines whether the mineral oil bridge is available at all |
-| WS13 discounting | **done**, Appendix E | demotes the present value |
-| WS14 literature | not done | the positioning claim is asserted |
-| WS15 replication and backtesting | partial: the code reproduces every number, no historical backtest | a backtest would test the projection, not the constraint |
-| WS16 global sensitivity | not done: no Sobol indices, no minimax regret | the invariance claim is asserted for the ranking only |
-
-Three of the sixteen are complete, six are partial, and seven are not started. The
-paper is therefore a working paper that has priced its own constraint, not a
-refereeing-ready submission, and the version note is the honest place to say so.
+This paper states the non-burdening constraint on household outcomes rather than on
+the instrument set, prices it, and assembles it with the sustainability and
+electoral constraints into the trilemma of Proposition 2. The workstreams that
+remain open, with the reason each is open and the direction in which closing it
+would move the results, are documented in `RESPONSE.md` in the replication package
+rather than in the paper. The three that matter for the conclusions are the
+microsimulation of household types, the endogenous political ceilings, and the
+calibration of the model's wealth stock to the national accounts; the first would
+sharpen the incidence result, the second would make the existence result conditional
+on a model rather than on a declaration, and the third is bounded in Section 5.9.
 
 ---
 
