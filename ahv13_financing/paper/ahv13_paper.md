@@ -20,7 +20,7 @@ The certainty results are then submitted to a stochastic test. A Monte Carlo sim
 
 A second lever is then introduced, not as a financing source but as a structural parameter: the statutory retirement age. Each year of age is worth approximately CHF 2.2 billion in 2035 and CHF 70 billion in present value, which moves the break-even age to 66.1 and reduces the instrument scale every admissible mix requires by nine tenths. Because a later retirement age is majority-capable only if the labour market employs the cohort it touches, the three constraints of sustainability, non-burdening and electoral feasibility are assembled into a trilemma: their intersection is non-empty if and only if either the capital-income levy is available at the required rate or the employment rate of the 60 to 67 band reaches the threshold that makes the lever politically usable.
 
-A substantive constraint is then imposed alongside the formal one, stated on the equivalent variation of working-age and retired households. Its price is between 0.9 and 1.5 per cent of lifetime resources for the household type that bears it, and at a tolerance of one half of one per cent the admissible set is empty. A result that inverts the framing of the debate follows: in five of the six admissible mixes the constraint binds on pensioners rather than on workers, because the instruments chosen to spare the active workforce fall on the capital income that the retired hold.
+A substantive constraint is then imposed alongside the formal one, stated on the equivalent variation of working-age and retired households. Its price is between 0.9 and 1.5 per cent of lifetime resources for the household type that bears it, and at a tolerance of one half of one per cent the admissible set is empty. A result that inverts the framing of the debate follows: in five of the six admissible mixes the constraint binds on pensioners rather than on workers, because the instruments chosen to spare the active workforce fall on the capital income that the retired hold. If part of such a levy is shifted to wages, as the incidence literature suggests, the constraint's maximum falls while the burden on workers rises, and the paper reports the divergence rather than choosing one of the two numbers.
 
 The political ceilings are then endogenised: the three
 referendums of 2015, 2022 and 2026 are used to estimate a vote model, which does
@@ -172,6 +172,12 @@ profit (Section 6.6, Proposition 4). It moves the constraint off the pensioner a
 the maximum burden from 1.7 to 0.3 per cent of lifetime resources, at the cost of a rate
 fifteen times higher, 33 against 2.2 per cent, and of an attribution that no Swiss
 statistic supports.
+
+10. A corollary on the incidence of a shifted levy (Section 6.8, Corollary 5). If a
+share of the burden reaches wages, the constraint's maximum is minimised at a shifting
+share of 0.6, so the pensioner result survives the empirical range of 0.4 to 0.5 while
+the burden on the active workforce rises from zero to 0.56 per cent across it. The
+statistic and the objective diverge, and the paper reports both.
 
 ---
 
@@ -535,6 +541,8 @@ Table 4 compares the two scenarios.
 | M8 (capital only) | 6.95 | 2.52 | 2.8 |
 
 The required revenue roughly triples. Mechanically this is the boomerang: a 16.7 per cent erosion of the wage sum by 2100, applied to a base of about CHF 700 bn, removes about CHF 120 bn of lifetime wage base, and the contribution rate that would have to replace it rises by more than 1.5 points, which in turn reduces hours by 0.7 per cent and the base by a further 0.5 per cent. The multiplier on the original erosion is about 1.3.
+
+**How much of the result the scenario carries.** The automation path is the paper's largest single assumption, so it is worth asking what it would take to overturn the result and not only what it delivers. Re-solving the mineral-oil-plus-capital mix for a grid of terminal capital shares gives a clean answer: the levy's required rate is 2.18 per cent of the capital base at the calibrated terminal share of 0.50, 2.49 at 0.52, 2.80 at 0.54, 3.10 at 0.56 and 3.72 at 0.60. It therefore reaches the 3 per cent ceiling of A8 at a terminal capital share of about 0.553, which is a labour share of 0.447. (The rate is 2.95 per cent at 0.55 and 3.10 at 0.56, so the crossing is interpolated between the two.) The calibrated scenario uses about three quarters of the levy's headroom, and the constraint's feasibility survives any decline in the labour share down to 0.45. Beyond that point the capital levy alone ceases to be admissible under the declared ceilings, and the diversified mix would have to carry the requirement on the wealth and inheritance bases, which is the trade-off that Section 6.7 prices.
 
 ![Figure 3](../figures/fig3_accounts_automation.png)
 
@@ -1060,6 +1068,69 @@ political process should be asked to defend. This is what the model establishes.
 emptiness of the substantive set, at a tolerance calibrated by the analyst, is a
 property of the incidence of the instruments and not of their political rationing.
 
+### 6.8 The incidence of a shifted levy
+
+The overlapping-generations block is a small open economy with an exogenous wage, so it
+cannot shift any part of a capital levy to labour: the burden falls where the base is.
+The incidence literature says that part of such a burden does reach wages, 40 to 50 per
+cent in the estimates the paper cites, and Section 10 lists the omission as the first
+limitation. This section imposes the channel instead of assuming it away, and it finds
+that the omission does not have the sign the limitation assumes.
+
+**The accounting.** Let $R$ be the revenue, $R_W$ the lifetime resources of the working
+household, $R_P$ those of the retired, $\phi$ the pensioner share of the taxed base and
+$\lambda$ the share of the burden that reaches labour. The two burdens are
+$b_W = \lambda R/R_W$ and $b_P = \phi(1-\lambda)R/R_P$, and the constraint's maximum is
+their maximum, because the constraint of Section 3.5 is written on the household type that
+bears most.
+
+**Corollary 5 (the incidence of a shifted levy).** *Let $b_W(\lambda)$ and $b_P(\lambda)$
+be as above, with $R, R_W, R_P, \phi > 0$.*
+
+*(i) The maximum $\varepsilon^{*}(\lambda) = \max\{b_W, b_P\}$ is minimised at
+$\lambda^{*} = \phi R_W/(R_P + \phi R_W)$.*
+
+*(ii) For $\lambda < \lambda^{*}$ the pensioner is the binding type and for
+$\lambda > \lambda^{*}$ the worker is; at $\lambda^{*}$ the two bear the same burden.*
+
+*(iii) $\varepsilon^{*}$ falls from $b_P(0)$ to $b_W(\lambda^{*})$ on $[0,\lambda^{*}]$
+and rises from $b_W(\lambda^{*})$ to $b_W(1)$ on $[\lambda^{*},1]$.*
+
+*Proof sketch.* Both burdens are linear in $\lambda$, one increasing from zero and the other
+decreasing to zero, and they cross where $\lambda R/R_W = \phi(1-\lambda)R/R_P$, which
+solves to the $\lambda^{*}$ stated. The maximum of two linear functions is convex, and a
+convex function on an interval takes its minimum at its kink when the kink lies in the
+interior, which it does because $\lambda^{*} \in (0,1)$ for positive parameters. The sign
+of the difference of the slopes follows from the same equation. $\square$
+
+**Calibration.** With $R = $ CHF 5.0 bn, $R_W = 450$, $R_P = 120$ and $\phi = 0.40$, the
+turning point is $\lambda^{*} = 0.6$. At $\lambda = 0$ the pensioner bears 1.67 per cent of
+lifetime resources and the worker nothing, which is the case Table 6 reports. At the
+empirical 0.4 to 0.5 the worker bears 0.44 to 0.56 per cent and the pensioner 1.00 to 0.83,
+so $\varepsilon^{*}$ is 1.00 to 0.83. At $\lambda = 0.6$ both bear 0.67 per cent, and beyond
+it the worker is the binding type and $\varepsilon^{*}$ rises again (Table 16).
+
+**Two readings, and they do not agree.** The first is the one the constraint is written
+for: shifting *lowers* the maximum, from 1.67 to 0.83 over the empirical range, because a
+fixed burden spread over a group with larger resources is a smaller share of those
+resources. On the paper's own metric the levy therefore becomes more admissible, not less,
+once the channel is admitted, and the empty set at a half of one per cent survives while
+the verdict at one per cent changes for $\lambda \in [0.4, 0.9]$. The second reading is the
+one the political objective is written for: the worker's burden *rises* from zero to 0.56
+per cent over the same range, which is exactly the burden the non-burdening constraint
+exists to prevent. The statistic and the objective diverge, and the divergence is the
+paper's own argument against reading the substantive constraint as a single number: a
+maximum can be reduced by spreading a burden, and spreading it is what the constraint was
+supposed to forbid.
+
+**What this does to Section 10.** The limitation said that shifting "would weaken the case
+for the capital levy, because part of its burden would land on the active workforce". The
+premise is right and the conclusion is half right: shifting weakens the case for the levy
+as an instrument that spares workers, and it strengthens the case for it as an instrument
+that satisfies the constraint as written. The paper now reports both, and it keeps the
+constraint's maximum as the reported statistic while adding the worker's burden beside it,
+because a reader who cared about the second reading would be misled by the first alone.
+
 ---
 
 ## 7. Financing under a stochastic business cycle
@@ -1503,7 +1574,7 @@ The margin is thin, and it is worth being precise about how thin. Under the rest
 
 We state the limitations plainly, because the credibility of the numbers depends on it.
 
-1. **The wage is exogenous.** The small-open-economy assumption means that the model cannot capture the general-equilibrium effect of a capital-income levy on domestic wages. In a closed economy, part of the levy would be shifted to labour through a lower capital stock (the empirical literature on corporate-tax incidence suggests 40–50 per cent). That channel would *weaken* the case for the capital levy, because part of its burden would land on the active workforce, the very group the constraint protects. Our estimates should therefore be read as an upper bound on the levy's attractiveness. The AI-attributable variant of Section 6.6 is the exception in which the channel is used rather than excluded: its incidence is imported from that literature as a declared split rather than solved in the model, which is why the burden it places on workers is a scenario and not a simulation output.
+1. **The wage is exogenous.** The small-open-economy assumption means that the model cannot capture the general-equilibrium effect of a capital-income levy on domestic wages. In a closed economy, part of the levy would be shifted to labour through a lower capital stock (the empirical literature on corporate-tax incidence suggests 40–50 per cent). That channel would *weaken* the case for the capital levy, because part of its burden would land on the active workforce, the very group the constraint protects. Our estimates should therefore be read as an upper bound on the levy's attractiveness. The AI-attributable variant of Section 6.6 is the exception in which the channel is used rather than excluded: its incidence is imported from that literature as a declared split rather than solved in the model, which is why the burden it places on workers is a scenario and not a simulation output. Section 6.8 imposes the channel on the partial-incidence accounting and reports what it does: the constraint's maximum falls and the burden on workers rises, so the limitation is about the reading of the constraint rather than about its level, and the paper reports both numbers.
 
 2. **The capital and wealth bases are under-predicted.** The OLG's household wealth (CHF 1.8 trn) is well below the national-accounts figure (CHF 4.9 trn), because the model has no funded pensions and no housing. We restore fiscal consistency by choosing effective rates that reproduce the statutory revenue, but the distortions are then measured on a smaller base. The direction of the bias is to *understate* the excess burden of capital and wealth taxes.
 
@@ -1546,7 +1617,7 @@ This paper has asked whether that gap can be closed without wage contributions a
 
 **The mineral oil tax is not the answer, but it is part of the answer.** It is the most politically available instrument because it requires no new burden, but it covers a quarter of the requirement and its base is being electrified away. It is a bridge, not a foundation.
 
-**The capital-income levy is the analytically correct instrument**, because it is the only admissible base that grows with the automation gain, and because it is the only instrument that breaks the boomerang rather than financing its consequences. Its marginal excess burden is an order of magnitude below that of a wage contribution. It is also the instrument with the least political track record, which cuts both ways.
+**The capital-income levy is the analytically correct instrument**, because it is the only admissible base that grows with the automation gain, and because it is the only instrument that breaks the boomerang rather than financing its consequences. Its marginal excess burden is an order of magnitude below that of a wage contribution. Its admissibility does not depend on the levy escaping the wage channel: if part of it is shifted, the constraint's maximum falls even as the worker's burden rises (Section 6.8). It is also the instrument with the least political track record, which cuts both ways.
 
 **The price of the constraint is front-loading.** Every feasible mix costs current and near-future cohorts 0.5–1.5 per cent of lifetime resources relative to a status quo that defers the adjustment. The constraint does not eliminate the burden; it transfers the burden from future cohorts to current owners of capital. That is a defensible choice, but it remains a choice, and the analysis has sought to make it visible rather than to present it as a technical result.
 
@@ -2157,3 +2228,36 @@ uses, the progressivity of the ranked mixes and the direction of the family diff
 because both are properties of the base and of household scale rather than of the
 precision of the marginals. That is why the paper reports the section and labels it,
 rather than leaving the within-cohort question to a sentence.
+
+## Appendix I. The incidence of a shifted levy
+
+The grid behind Corollary 5 and Section 6.8. $\lambda$ is the share of the burden that
+reaches wages, the two columns are the burden of the capital-income levy as a per cent of
+lifetime resources for each household type, and $\varepsilon^{*}$ is their maximum.
+
+**Table 16. The levy under a shifting share to wages**
+
+| $\lambda$ | Worker, % | Pensioner, % | $\varepsilon^{*}$, % | Binding type |
+|---|---|---|---|---|
+| 0.0 | 0.00 | 1.67 | 1.67 | pensioner |
+| 0.1 | 0.11 | 1.50 | 1.50 | pensioner |
+| 0.2 | 0.22 | 1.33 | 1.33 | pensioner |
+| 0.3 | 0.33 | 1.17 | 1.17 | pensioner |
+| 0.4 | 0.44 | 1.00 | 1.00 | pensioner |
+| 0.5 | 0.56 | 0.83 | 0.83 | pensioner |
+| 0.6 | 0.67 | 0.67 | 0.67 | both |
+| 0.7 | 0.78 | 0.50 | 0.78 | worker |
+| 0.8 | 0.89 | 0.33 | 0.89 | worker |
+| 0.9 | 1.00 | 0.17 | 1.00 | worker |
+| 1.0 | 1.11 | 0.00 | 1.11 | worker |
+
+*Note*: revenue CHF 5.0 bn, lifetime resources CHF 450 bn for workers and CHF 120 bn for
+pensioners, pensioner share of the taxed base 0.40, all as in the partial-incidence
+accounting of Section 6.6. The turning point is $\lambda^{*} = \phi R_W/(R_P + \phi R_W)
+= 0.6$. The empirical range for the wage share of a corporate tax is 0.4 to 0.5, where
+$\varepsilon^{*}$ is 1.00 to 0.83 and the worker's burden is 0.44 to 0.56 per cent.
+
+The table is partial equilibrium by construction: it moves a share of a burden that the
+overlapping-generations block computes, and it does not re-solve the household problem with
+a lower net wage. It is reported because the alternative, leaving the channel out, assumes
+a shifting share of zero, which is at least as strong an assumption as the one made here.

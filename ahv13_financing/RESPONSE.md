@@ -474,6 +474,80 @@ doctrinal and not authoritative: it states the structure of the legal question, 
 answer to it. Both are labelled in the paper, in Section 5.10, in Appendix G and in
 Section 10, and the labels say which sentence is a result and which is a reading.
 
+## Version 5.5 addendum: two break-evens, and what they do to the paper's weakest points
+
+This round adds no new instrument and no new model. It attacks the two questions a
+referee would ask first, and it finds that one of them changes a sentence in the
+limitations.
+
+### The levy is shifted to wages, and the paper had the sign of the consequence wrong
+
+Section 10 said that shifting "would weaken the case for the capital levy, because part of
+its burden would land on the active workforce". The premise is right. The conclusion is
+half right, and the half that is wrong is the one the paper's own metric measures.
+
+With resources of CHF 450 bn for workers and CHF 120 bn for pensioners, a pensioner share
+of the taxed base of 0.40 and a shifting share lambda, the two burdens are lambda*R/450 and
+0.40*(1-lambda)*R/120. Their maximum is minimised exactly where they cross, at lambda* =
+phi*R_W/(R_P + phi*R_W) = 0.6, and the crossing gives the whole story: the constraint's
+maximum falls from 1.67 per cent to 0.67 over the range, while the burden on workers rises
+from zero to 0.56 per cent over the empirical 0.4 to 0.5. The statistic improves as the
+policy worsens, which is the strongest argument in the paper against reading the constraint
+as a single number.
+
+The empty set at a half of one per cent survives the channel. The verdict at one per cent
+does not: it becomes admissible for shifting shares between 0.4 and 0.9. The pensioner
+result survives the empirical range, and at 0.5 the two burdens are 0.83 and 0.56, which is
+a thinner margin than the paper had before.
+
+Corollary 5 and Section 6.8 carry this, Appendix I and Table 16 carry the grid, and Section
+10's first limitation now says that the limitation is about the reading of the constraint
+rather than about its level. The abstract, the conclusions and the list of contributions
+each gained one clause, because three of them made a claim about the levy that the new
+corollary sharpens.
+
+### The automation scenario is a scenario, so here is where it breaks
+
+The paper's largest assumption is the labour-share path, and the honest response is a
+break-even rather than another scenario. Re-solving the mineral-oil-plus-capital mix for a
+grid of terminal capital shares gives: 2.18 per cent of the capital base at 0.50, 2.49 at
+0.52, 2.80 at 0.54, 3.10 at 0.56, 3.72 at 0.60. The 3 per cent ceiling of A8 is reached at a
+terminal capital share of 0.553, a labour share of 0.447. The calibrated scenario uses
+about three quarters of the levy's headroom, and the constraint survives any decline of the
+labour share to 0.45.
+
+The number is worth reading twice, because it cuts both ways. It says the paper's
+conclusion is robust to a labour share materially below the calibrated one, which is the
+reassurance the scenario needed. It also says that the answer is not robust to an
+automation story much faster than the paper's: a labour share of 0.40 puts the levy at 3.72
+per cent, a quarter above its ceiling, and the mix would have to move to the wealth and
+inheritance bases, which is exactly the trade-off Section 6.7 prices.
+
+### What this makes the paper, and what it still is not
+
+Two propositions with closed-form turning points, a synthetic-population microsimulation
+with bands, a doctrinal legal memorandum and two break-evens are a different paper from the
+one that had one model and a table of scenarios. They do not make it a JEEA paper. What is
+still missing, in the order a referee would raise it:
+
+1. **Unit-record microsimulation.** The synthetic population declares what the HBS would
+   estimate. Section 5.10 says so, Appendix H lists the declarations, and the module would
+   take the file without a rewrite. Until then the within-cohort results are a
+   well-labelled construction, not an estimate.
+2. **An identified automation path.** The labour-share scenario is calibrated, and the
+   break-even bounds its influence rather than identifying it. A task-content estimate for
+   the Swiss labour force, in the Acemoglu-Restrepo framework, is the missing piece, and it
+   would replace the scenario with a measurement.
+3. **A theory of the optimal mix.** The paper shows which mixes are admissible and at what
+   cost, not which mix a government that valued both constraints would choose. The
+   ingredients are there, the excess burdens of Table 2 and the incidence of Table 6, and
+   the problem is a constrained minimisation with two shadow prices; it is not written.
+4. **A formal legal opinion.** Appendix G is the doctrinal structure, not the opinion.
+
+The first two are data work and the third is a week of theory. None of them changes the
+paper's central claim, which is a statement about the price and the incidence of a
+constraint rather than about an instrument.
+
 ## Scope note, moved out of the paper
 
 The following paragraph was Section 12 of the paper and is now here, because a change
