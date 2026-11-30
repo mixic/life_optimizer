@@ -1,0 +1,6 @@
+# Regenerable output (mc_run.py writes it; see README)
+out/
+tmp_*.png
+
+__pycache__/
+*.pyc

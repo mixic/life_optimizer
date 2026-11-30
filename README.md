@@ -332,6 +332,43 @@ the paper itself.
 
 ---
 
+## Companion simulator: the Konjunktur Monte Carlo
+
+`konjunktur_mc` asks the same question as the paper, but under uncertainty. The
+paper solves one projection and asks which financing instrument satisfies a
+sustainability constraint. This asks what happens across four thousand draws from a
+world in which growth, the oil price and war are all random — which strategies
+survive, who carries the risk, and what the cycle does to the answer.
+
+```bash
+py -3 konjunktur_mc/code/mc_run.py       # seven strategies x 4,000 paths
+py -3 konjunktur_mc/code/mc_figures.py   # six figures
+```
+
+The shock process is the part that earns the name. A three-state conflict chain —
+calm, tension, war — drives oil-price jumps and a world growth drag; oil and the
+world cycle are correlated, fat-tailed, and pass through to Swiss inflation,
+unemployment and the fund's return, with the franc appreciating as a safe haven
+when the world slows.
+
+Three results are worth carrying away. The strategies are close to macro-neutral and
+far from distributionally neutral, because a levy that pays pensions is a transfer
+between households with similar spending propensities: the capital levy holds the
+contribution rate at 8.65 per cent until 2053 where the status quo gives way in
+2037, and it is the only instrument that takes more from the top quintile than from
+the bottom. The mineral oil reallocation buys two years and then runs out. And
+conflict is a first-order risk to the economy — a high-conflict world cuts mean
+growth from 1.51 to 1.27 per cent — and a second-order risk to the fund, because the
+buffer swamps the annual cyclical swing and the adjustment is timed by demography.
+
+It is a separate directory for the same reason the other two are: its numbers come
+from a stochastic model with declared parameters, and the boundary should be a
+directory that cannot be imported by accident. See
+[`konjunktur_mc/README.md`](konjunktur_mc/README.md) for the model, the calibration
+provenance and the five things it is not.
+
+---
+
 ## AI authoring and comprehension: an identification failure, and what it would take
 
 `comprehension_cost` asks whether the hours AI saves writing code are given back understanding
@@ -797,6 +834,9 @@ life-optimizer/
 │                                 library plus CLI: pre-registered, Declared parameters,
 │                                 a control that lets it report the opposite conclusion
 ├── multipolar_sim/               Companion Monte Carlo world simulator (see above)
+├── konjunktur_mc/                Companion Monte Carlo simulator: Swiss Konjunktur,
+│                                 oil, conflict; seven financing strategies scored on
+│                                 macro, fiscal and household outcomes across 4,000 paths
 ├── ahv13_financing/              Companion paper and model: the 13th AHV pension's
 │                                 financing without wage contributions or VAT, and what
 │                                 the non-burdening constraint costs; LaTeX paper,
