@@ -1,0 +1,15 @@
+# LaTeX build products
+*.aux
+*.log
+*.out
+*.toc
+
+# Regenerable model output (see README: rebuild with code/run_all.py)
+out/
+
+# Python
+__pycache__/
+*.pyc
+
+# Page renders used for proof-reading
+tmp_pages/

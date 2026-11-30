@@ -293,6 +293,45 @@ its module map.
 
 ---
 
+## Companion paper: financing the 13th AHV pension without taxing work
+
+`ahv13_financing` is a paper and the model behind it, on a question this repository
+keeps meeting from the personal side. The optimizer answers what a working life is
+worth to the person choosing it; the paper asks who pays when the pension system
+adjusts, and what happens if the two obvious instruments are ruled out.
+
+The setting is the vote of 29 November 2026. The thirteenth AHV monthly pension was
+accepted in 2024 without a financing instrument. The VAT increase designed to pay for
+part of it was rejected by 55.2 per cent of voters and 24 of 26 cantons, and the first
+payment still goes out in December 2026. The question is whether the gap can be closed
+without raising wage contributions and without raising VAT, and at what cost.
+
+```bash
+py -3 ahv13_financing/code/run_all.py       # solve the model, ~90 s
+py -3 ahv13_financing/code/build_paper.py   # Markdown -> LaTeX -> PDF
+```
+
+The answer is a qualified yes, and the qualifications are the finding. The mineral oil
+reallocation covers about a quarter of the requirement and its base is being electrified
+away, so it is a bridge and not a foundation. Automation roughly triples the required
+revenue, because the labour share falls and the contribution rate has to replace it.
+On a Harberger measure a capital-income levy costs 0.15 per cent per franc raised against
+16 per cent for a wage contribution, and it is the only admissible base that grows with
+the automation gain — which is why the constraint set is non-empty at all, and why the
+result is as fragile as it is.
+
+It is a separate directory rather than a module of the optimizer, for the same reason
+`multipolar_sim` is a separate crate: its figures come from a structural model with
+declared parameters, and the optimizer's come from official tables or are flagged as
+unsourced. The boundary should be a directory that cannot be `use`d by accident.
+
+See [`ahv13_financing/README.md`](ahv13_financing/README.md) for the layout, the
+rebuild commands and the five things the numbers are not, and
+[`ahv13_financing/paper/ahv13_paper.pdf`](ahv13_financing/paper/ahv13_paper.pdf) for
+the paper itself.
+
+---
+
 ## AI authoring and comprehension: an identification failure, and what it would take
 
 `comprehension_cost` asks whether the hours AI saves writing code are given back understanding
@@ -758,6 +797,10 @@ life-optimizer/
 │                                 library plus CLI: pre-registered, Declared parameters,
 │                                 a control that lets it report the opposite conclusion
 ├── multipolar_sim/               Companion Monte Carlo world simulator (see above)
+├── ahv13_financing/              Companion paper and model: the 13th AHV pension's
+│                                 financing without wage contributions or VAT, and what
+│                                 the non-burdening constraint costs; LaTeX paper,
+│                                 three embedded figures, Python model
 ├── src/
 │   ├── main.rs                   CLI, command dispatch, orchestration
 │   ├── lib.rs                    Library surface and module map

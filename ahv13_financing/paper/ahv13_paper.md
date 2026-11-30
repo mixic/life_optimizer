@@ -1,0 +1,627 @@
+# Financing the Thirteenth AHV Pension without Taxing Work
+
+### A generational-accounting and overlapping-generations analysis of non-wage, non-VAT instruments for the Swiss old-age insurance
+
+**Milan Nikolic** · Independent Researcher · m_nikolic@yahoo.com · Working paper, 30 November 2026
+
+---
+
+## Abstract
+
+On 29 November 2026 Swiss voters rejected, by 55.2 per cent of the popular vote and in 24 of 26 cantons, the constitutional provision that would have financed part of the thirteenth AHV monthly pension through a 0.4 percentage-point increase in the standard value-added tax rate. The thirteenth pension is nevertheless paid for the first time in December 2026, at an annual cost rising from roughly CHF 4 billion to CHF 5 billion. The AHV therefore faces a financing gap that, under the statutory contribution rate, the Federal Social Insurance Office projects at CHF 4.2 billion (2035, real 2024 prices), and that is projected to keep growing because the wage-sum base grows more slowly than expenditure.
+
+This paper asks a deliberately constrained question: *can the gap be closed without raising wage contributions and without raising VAT, and if so at what efficiency and intergenerational cost?* We build a two-block model — an annual fiscal projection calibrated on the official BSV reference scenario to 2040 and extended to 2140, linked to a sixteen-period overlapping-generations model of a small open economy with endogenous labour supply, bequests and an explicit automation channel — and evaluate six candidate instruments: reallocation of the non-earmarked share of the mineral oil tax, a federal wealth tax, a federal inheritance tax, a levy on household capital income (the economically coherent version of a "robot tax"), a financial transaction tax, and a restructuring of the federal contribution.
+
+Four results stand out. First, the mineral oil reallocation is **necessary but radically insufficient**: at CHF 2.0 billion per year it covers about a quarter of the requirement in 2035, and its base erodes at roughly 2 per cent per year with electrification, so it is a declining annuity against a rising liability. Second, with endogenous automation the required permanent revenue is **CHF 7–9 billion per year** (about 1 per cent of GDP); without further automation it is **CHF 2.5–3.0 billion**. The automation channel therefore roughly triples the price of the non-burdening constraint, and it does so through the mechanism the paper formalises: a falling labour share lowers the wage sum, forces the contribution rate up, and the higher rate further depresses labour supply. Third, on a Harberger measure the efficiency ranking is unambiguous — a capital-income levy (marginal excess burden 0.15 per cent) and a wealth or inheritance tax (0.04–0.6 per cent) dominate a mineral oil surcharge (10 per cent), a financial transaction tax (6.7 per cent) and a wage-contribution increase (16 per cent). Fourth, the intergenerational incidence of all feasible mixes is *not* neutral: relative to a status quo that back-loads the adjustment onto future cohorts through a contribution rate rising to 10.9 per cent by 2075, every mix that satisfies the sustainability constraint strictly imposes a lifetime loss of 0.5–1.5 per cent of resources, concentrated on cohorts born between 2060 and 2120.
+
+We state a formal existence proposition: under assumptions A1–A8 the set of admissible financing mixes satisfying both the non-burdening and the sustainability constraint is non-empty, and it is characterised by a single inequality relating the required permanent revenue to the maximum yield of the capital-based instruments at their political ceilings; when the mineral oil reallocation is capped at its legal maximum and the capital-income levy is capped at 3 per cent, the set is empty in the automation scenario if the inheritance tax is also politically capped at the 2015 proposal level. The intersection of "economically efficient" and "politically feasible" is therefore non-empty but thin, and it hinges on an instrument — the capital-income levy — that has never been on a Swiss ballot.
+
+The paper is explicit that the non-burdening constraint is a *normative* choice, not a positive result of the analysis. We separate throughout what the model implies from what the model cannot decide.
+
+**Keywords:** pay-as-you-go pensions, generational accounting, overlapping generations, tax incidence, automation, mineral oil tax, Switzerland
+
+**JEL:** H55, H23, H24, J11, E62, D63
+
+---
+
+## 1. Introduction
+
+### 1.1 The situation on 30 November 2026
+
+Switzerland accepted the thirteenth AHV monthly pension on 3 March 2024 with 58.2 per cent of the vote. It is a benefit expansion without a financing instrument: the constitutional article mandates the payment but is silent on its funding. In 2025 the Federal Council and Parliament therefore designed a companion provision, the *Bundesbeschluss über die Zusatzfinanzierung der AHV durch eine Erhöhung der Mehrwertsteuer*, which raised the standard VAT rate by 0.4 points to 8.5 per cent and the special rate for accommodation by 0.2 points to 4.0 per cent, leaving the reduced rate on necessities untouched. On 29 November 2026 the provision was rejected by 55.2 per cent of voters and in 24 of 26 cantons, with the No campaign outspending the Yes campaign by roughly two to one.
+
+The fiscal consequence is immediate and mechanical. The first thirteenth pension is paid in December 2026, to 2.6 million pensioners, at an additional annual cost of CHF 4 billion, rising to an estimated CHF 5 billion from 2035. The BSV reference scenario of August 2025 has the AHV current balance (the *Umlageergebnis*, which excludes investment returns) turning from a surplus of CHF 2.8 billion in 2024 into a deficit of CHF 1.1 billion in 2026, CHF 1.9 billion in 2030 and CHF 4.2 billion in 2035. The fund, at CHF 59.1 billion at the end of 2025 (of which CHF 10.3 billion are unrecoverable claims on the disability insurance), would cover 60 per cent of annual expenditure in 2035 under the official projection, and 42 per cent net of those claims; the responsible minister described the reserve as covering only half of costs by 2035. The responsible minister described the situation as serious and announced a *Auslegeordnung* for the first quarter of 2027 as a prelude to an "AHV reform 2030" that will consider benefits as well as revenues.
+
+### 1.2 The question this paper asks
+
+A financing reform can be built on four families of instruments: wage contributions (*Lohnbeiträge*), consumption taxes (*Mehrwertsteuer*), general federal revenue (the federal contribution, currently 20.2 per cent of expenditure), or new earmarked bases. The first two are the standard repertoire, and they are exactly the two that the political process has just used and lost. The third is an accounting identity, not a source: it reallocates an existing burden.
+
+This paper therefore asks whether a financing architecture exists that (i) closes the AHV gap over a 30–50 year horizon, (ii) does **not** increase the wage contribution rate, (iii) does **not** increase VAT, and (iv) is constitutionally and politically admissible. We call (ii)–(iii) the **non-burdening constraint**. We treat it as a hard constraint imposed by the principal, not as an optimality condition, and we return in Section 7 to what that choice costs and what it presupposes.
+
+The candidate instruments are those that have actually been discussed in Switzerland over the last decade:
+
+| Instrument | Core logic | Principal constraint |
+|---|---|---|
+| Mineral oil tax reallocation | Redirect to the AHV the part of the tax that currently flows to the general federal budget (about 40 per cent) | Art. 86 BV ties the revenue to road-transport tasks; a constitutional amendment is required |
+| Federal wealth tax | Progressive annual levy on high net wealth, e.g. a CHF 5 million exemption and a 0.33 per cent rate | Cantonal competence; centre-right opposition |
+| Federal inheritance tax | Levy on large estates and gifts, share directed to the AHV | Rejected in 2015 with 71 per cent No; opposed by the Federal Council |
+| Financial transaction tax | Levy on securities and currency transactions | Assessed by the Federal Council as unsuitable for AHV financing because of distortion and loss of locational attractiveness |
+| Capital-income / automation levy | Tax the capital income generated by automation rather than the machine itself | A "robot tax" was rejected in 2018 as impractical and technology-discriminatory; a residence-based capital-income levy is the coherent alternative |
+| Federal contribution restructuring | Raise the federal share above 20.2 per cent, financed by reallocating existing revenue | Requires expenditure cuts elsewhere or a general tax increase |
+
+### 1.3 The boomerang
+
+The intellectual core of the problem is a feedback loop that conventional pension-finance arithmetic treats as exogenous. Write the pay-as-you-go identity in any period as
+
+$$\tau_t W_t = R_t P_t - F_t, \qquad (1)$$
+
+where $W_t$ is the contribution base (the wage sum), $R_t$ the replacement rate, $P_t$ the number of pensioners and $F_t$ other revenue. If automation lowers the labour share of income so that $W_t = (1-\alpha_t)Y_t$ with $\alpha_t$ rising, then for given benefits the contribution rate must rise:
+
+$$\frac{\partial \tau_t}{\partial \alpha_t} = \frac{R_t P_t - F_t}{W_t^{2}}\,\frac{\partial W_t}{\partial \alpha_t} > 0. \qquad (2)$$
+
+The higher rate reduces the net wage, which reduces labour supply, which lowers $W_t$ again. The loop
+
+$$\alpha_t \uparrow \;\Rightarrow\; W_t \downarrow \;\Rightarrow\; \tau_t \uparrow \;\Rightarrow\; (1-\tau_t)w_t \downarrow \;\Rightarrow\; L_t \downarrow \;\Rightarrow\; W_t \downarrow \quad (3)$$
+
+is what we call the boomerang. The question the paper poses is whether any admissible instrument mix can capture part of the automation gain on a base that is *not* the wage sum, and thereby break (3) rather than merely finance its consequences.
+
+The mineral oil tax is analytically interesting here for a specific reason: it is neither a labour base nor a consumption base in the sense of VAT, and its base is a resource flow that is institutionally and physically distinct from both. It is, in the language of the paper, a **rent base** rather than a **factor base**. Whether it is a *fair* base is a different question, and Section 7 argues that it is not, because its incidence is regressive across households even though it is not levied on wages.
+
+### 1.4 What the paper contributes
+
+1. A two-block model that keeps the official fiscal arithmetic intact (so that results are comparable with BSV projections) while adding behavioural responses from a structural OLG model, with an explicit revenue-consistency condition linking the two.
+2. A formal treatment of the automation–financing loop (3) and a quantification of its fiscal price: the required permanent revenue triples when the labour share falls from 0.60 to 0.50.
+3. A comparative evaluation of six instruments on five criteria, with a transparent accounting of where each number comes from and a separate treatment of what the model can and cannot deliver.
+4. An existence proposition (Section 6) whose assumptions are stated as testable properties of the calibration rather than as rhetorical devices.
+5. An explicit separation of positive from normative analysis (Section 7), including the demonstration that the *formal* non-burdening constraint ($\partial \tau/\partial t \le 0$, $\theta^{VAT}=0$) is **not** equivalent to the *substantive* objective of not burdening families.
+
+---
+
+## 2. Institutional and legal setting
+
+### 2.1 The AHV's financing architecture
+
+The AHV is financed by four streams. Wage contributions (8.7 per cent of covered earnings, split equally between employee and employer, of which 8.65 per cent is effectively collected) supply about 73 per cent of revenue. The federal contribution, fixed by Article 112 of the Federal Constitution at a share of expenditure and set at 20.2 per cent by the AHV 21 reform, supplies about 19 per cent. A share of VAT revenue supplies about 8 per cent. The remainder comes from the casino levy, interest and miscellaneous items (BSV 2025).
+
+Three features of this architecture matter for what follows. First, the federal contribution is *pro-cyclical by construction*: because it is a fixed share of expenditure, it rises automatically with the demographic expansion of the pension bill, and a government that wishes to reduce it must legislate a lower share. Second, the VAT share is a *fixed percentage of a fixed percentage*, so any increase requires a change in the VAT rate itself — precisely the instrument rejected on 29 November 2026. Third, there is no instrument whose base grows automatically with capital income, which is the base that automation expands.
+
+### 2.2 Article 86 and the mineral oil tax
+
+Article 86 of the Federal Constitution authorises the Confederation to levy a consumption tax on motor fuels and ties the use of the revenue to road-transport tasks, including the environmental and landscape-protection measures connected with motorised road traffic. The earmarking is implemented in ordinary legislation, and within that legislation a substantial share of the proceeds — commonly cited as about 40 per cent — is not assigned to the road funds and flows into the general federal budget.
+
+This produces an important legal nuance that the political debate usually flattens. If a share of the revenue is *de facto* not earmarked, then redirecting that share to the AHV is arguably a matter of ordinary legislation, not of constitutional amendment. If, on the other hand, Article 86 is read as requiring the *whole* of the revenue to serve road-transport purposes, then the current 40 per cent routing is itself constitutionally questionable and any redirection requires an amendment. The two readings have very different political prices: an ordinary statute can be challenged by referendum but needs only a parliamentary majority, whereas a constitutional amendment needs a double majority of people and cantons. We treat the legal feasibility of the mineral oil instrument as a **bimodal** variable — cheap under the narrow reading, expensive under the broad one — and we show in Section 5 that even the cheap reading does not rescue the instrument, because its yield is too small.
+
+### 2.3 The 2026 referendum as a calibration point
+
+The rejection of the VAT provision is the fourth data point in a sequence that constrains any feasibility assessment: the 2015 rejection of the federal inheritance tax (71 per cent No), the 2018 rejection of a robot tax (in the form of the Federal Council's negative response to the Reynard postulate), the Federal Council's repeated assessment of a financial transaction tax as unsuitable for social-insurance financing, and now the 2026 VAT rejection (55.2 per cent No, 24 of 26 cantons).
+
+Two lessons can be drawn. First, **the referendum premium on visible household taxes is large**: a 0.4-point VAT increase that would have cost a median household roughly CHF 200–250 per year was rejected by a 10-point margin. Second, **the No coalition is heterogeneous**: the FDP and SVP opposed the VAT increase on distributional and budgetary grounds, the unions and the centre-left supported it, and the rejection therefore does not signal a rejection of *any* financing, only of *this* one. Any instrument that is invisible on a household bill — a levy collected at the level of the firm or the financial intermediary — faces a structurally lower political cost. This is a positive observation about political economy, not an endorsement.
+
+---
+
+## 3. Model
+
+### 3.1 Architecture
+
+The model has two blocks that are solved sequentially and linked through a revenue-consistency condition.
+
+**Block A** is an annual fiscal projection of the AHV from 2024 to 2140. For 2024–2040 it reproduces the official BSV reference scenario line by line (expenditure, contributions, VAT share, federal contribution, other income, current balance, fund). Beyond 2040 it extends the expenditure ratio and the wage sum with a demographic hump peaking around 2060 and a slow decline thereafter.
+
+**Block B** is a sixteen-period overlapping-generations model in the Auerbach–Kotlikoff tradition, calibrated to Swiss aggregates, with five-year periods from 2025 to 2204. It supplies the behavioural objects that Block A cannot produce: the labour-supply response to the contribution rate, the saving response to capital and wealth taxes, the lifetime incidence of each instrument by birth cohort, and the equivalent variation needed for a welfare ranking.
+
+The link is deliberately one-directional and iterated to a fixed point. Block B produces the wage sum $W_t$ and the capital and bequest bases $K_t, B_t$; Block A converts them into a fund path through
+
+$$A_{t+1} = (1+r_f)A_t + \tau_t W_t + \sum_k \theta^k_t B^k_t + F_t + M_t + O_t - E_t, \qquad (4)$$
+
+with $r_f = 2$ per cent real, and tests the two constraints of Section 3.5. The iteration is on the instrument scale $\lambda$ and on the contribution rate. We describe the algorithm in Appendix C.
+
+The separation is a modelling choice with a cost and a benefit. The cost is that the model does not solve for a single general equilibrium in which the fiscal block and the household block clear simultaneously; in particular the wage rate is exogenous, which is the small-open-economy assumption. The benefit is that the fiscal arithmetic remains comparable with the official projections, which is what makes the numbers in Section 5 interpretable by a policy audience. We flag the consequence in Section 9.
+
+### 3.2 Households
+
+Households live for $J=16$ five-year periods from age 20 to age 95. They supply labour elastically until the statutory retirement age (age group 9, i.e. 60–64) and are retired thereafter. Preferences are of the Greenwood–Hercowitz–Huffman (GHH) form
+
+$$u(c,\ell) = \frac{\left(c - \chi \frac{\ell^{1+1/\eta}}{1+1/\eta}\right)^{1-\sigma}}{1-\sigma}, \qquad \sigma = 2, \quad \eta = 0.40, \qquad (5)$$
+
+with a warm-glow bequest motive $\phi_b\, a_{T+1}^{1-\sigma}/(1-\sigma)$, $\phi_b = 0.50$. GHH preferences are chosen because they eliminate the wealth effect on labour supply, which in a model with a growing wage would otherwise drive hours to zero or to the ceiling; the resulting labour supply depends on the *net tax rate*, not on the wage level, which is the property the paper needs:
+
+$$\ell_t = \left(\frac{1-\tau_t}{\chi}\right)^{\eta}. \qquad (6)$$
+
+With $\eta = 0.40$ and $\chi$ normalised so that $\ell = 0.75$ at $\tau = 8.65$ per cent, a one-point increase in the contribution rate reduces hours by 0.44 per cent — the intensive-margin response that feeds the boomerang (3).
+
+The budget constraint in a period is
+
+$$a_{t+1} = R_{t}\,\frac{1+\big(1-\theta^K_t\big)\big((1+r)^5-1\big) - 5\theta^W_t}{\psi_{j-1}}\, a_t + y_t + p_t - c_t - \lambda^{LS}_t, \qquad (7)$$
+
+where $\psi_{j-1}$ is the five-year survival probability and the division implements a perfect annuity; $\theta^K$ is a levy on capital income, $\theta^W$ a wealth tax (applied to the *effective* base, see 3.4) and $\lambda^{LS}$ the lump-sum equivalent used to price a federal-contribution expansion. Borrowing is constrained at $a \ge 0$.
+
+Because GHH preferences make the problem piecewise affine in assets, the policy function is of the form $X_j(a) = A_j a + B_j$ where $X = c - v(\ell)$ is full consumption net of the leisure cost, and $(A_j,B_j)$ can be obtained by backward recursion with an exact terminal condition $a_{T+1} = \kappa X_T$, $\kappa = (\phi_b(1-\theta^I))^{1/\sigma}$. This gives an exact solution — no discretisation error — in about forty lines of code; Appendix C gives the recursion. The borrowing constraint truncates the saving function at zero and is applied in the forward simulation.
+
+### 3.3 Firms, prices and automation
+
+Production is Cobb–Douglas with a time-varying capital share,
+
+$$Y_t = A_t K_t^{\alpha_t} L_t^{1-\alpha_t}, \qquad \alpha_t: 0.40 \rightarrow 0.50 \text{ between 2025 and 2100}, \qquad (8)$$
+
+and the economy is a small open economy facing a world real interest rate of 3 per cent, so the capital-labour ratio and hence the wage are determined by the world return and productivity:
+
+$$\frac{K_t}{L_t} = \left(\frac{\alpha_t A_t}{r+\delta}\right)^{\frac{1}{1-\alpha_t}}, \qquad w_t = (1-\alpha_t)A_t^{\frac{1}{1-\alpha_t}}\left(\frac{\alpha_t}{r+\delta}\right)^{\frac{\alpha_t}{1-\alpha_t}}. \qquad (9)$$
+
+The automation scenario is implemented as a *relative* erosion of the wage-sum base against the official projection:
+
+$$W_t^{\text{auto}} = \frac{1-\alpha_t}{1-\alpha_0}\, W_t^{\text{official}}, \qquad (10)$$
+
+so that by 2100 the wage sum is 16.7 per cent below the official path. This is the formal counterpart of the premise that while automation raises output and can raise wages, it lowers the *share* of output that is contractually wage, and the AHV's contribution base is the share, not the level.
+
+**This is the single most consequential assumption in the paper.** We therefore report every result under both the automation scenario and a counterfactual with a constant labour share.
+
+### 3.4 Instruments
+
+Each instrument is described by a base, a statutory rate and a yield. The reference yields at 2025 prices are:
+
+| Instrument | Base | Reference rate | Yield 2025 (CHF bn) |
+|---|---|---|---|
+| Mineral oil reallocation | 40 % of a CHF 5.0 bn tax | full reallocation | 2.00 |
+| Mineral oil surcharge | fuel consumption, elasticity 0.8 | +20 % on the rate | 0.84 |
+| Federal wealth tax | 26 % of CHF 4,900 bn national wealth | 0.33 % | 4.20 |
+| Federal inheritance tax | 45 % of estates | 10 % | 3.00 |
+| Capital-income levy | 75 % of $\alpha Y$ | 1.0 per cent | 2.23 |
+| Financial transaction tax | securities turnover | reference rate | 2.00 (max ≈ 2.8) |
+| Federal contribution | general budget | CHF 3 bn | 3.00 |
+
+Three modelling decisions deserve comment.
+
+*Revenue consistency.* The model's aggregate household wealth (CHF 1,822 bn in 2025) is below the national-accounts figure of about CHF 4,900 bn, because the model has neither funded occupational pensions nor housing and because pure life-cycle models under-predict wealth. Rather than force the model's wealth to the observed level — which would require an implausible discount factor — we choose the *effective* tax rates inside the OLG so that households bear exactly the revenue the statutory rates raise on the observed bases. This guarantees fiscal consistency; it means that the distortion of capital and wealth taxes is measured on a smaller base than the statutory one, so the resulting excess burdens are **lower bounds**.
+
+*Mineral oil.* The reallocation is modelled as a pure transfer: it raises revenue for the AHV without creating a new burden on any household, because the burden already exists and is currently borne by the general budget. This is analytically important and is the reason the instrument is attractive in the first place — but it also means that its cost is an *opportunity cost* to the federal budget, which must be financed elsewhere. A surcharge on the rate, by contrast, is a new burden and is modelled with a demand elasticity of 0.8.
+
+*Federal contribution.* Modelled as a lump-sum transfer from the general budget, i.e. with a zero marginal excess burden in the household block but a real opportunity cost in the form of foregone public spending. This makes the instrument look artificially attractive on efficiency grounds; we treat the political economy of the required expenditure cuts in Section 8 rather than pretending to price public goods.
+
+### 3.5 The two constraints
+
+**Sustainability** has two parts, and we impose both:
+
+(i) *Intertemporal solvency* (generational accounting): the present value of future primary deficits must not exceed the fund,
+
+$$G_0 \;=\; \sum_{t\ge 2026} \frac{E_t - R_t}{(1+r_f)^{t-2025}} \;+\; \frac{\bar s}{r_f}(1+r_f)^{-(T-2025)} \;-\; A_{2025} \;\le\; 0, \qquad (11)$$
+
+with a terminal perpetuity $\bar s$ based on the last five years of the projection.
+
+(ii) *Statutory reserve adequacy*: the fund must cover at least half of annual expenditure at every date up to 2075 (the legal minimum).
+
+**The non-burdening constraint** is
+
+$$\frac{\partial \tau_t}{\partial t} \le 0 \quad \forall t, \qquad \theta^{VAT}_t = 0 \quad \forall t. \qquad (12)$$
+
+In the implementation, the contribution rate is frozen at its statutory value and the VAT rate is held at its 2024 level. All adjustment is carried by the instrument vector $\theta_t^k$, with a cap $\bar\theta^k$ on each rate reflecting its political ceiling (Section 8).
+
+---
+
+## 4. Calibration
+
+The calibration has three layers. The fiscal layer is taken verbatim from the official projection. The demographic layer is a parametric projection calibrated to reproduce the old-age dependency path implied by the official expenditure ratio. The behavioural layer is standard and is reported in full in Appendix B.
+
+| Parameter | Value | Source / rationale |
+|---|---|---|
+| AHV wage sum 2025 | CHF 454.5 bn | BSV: expenditure ÷ expenditure ratio |
+| Contribution rate | 8.65 % effective | BSV, 2024 accounts |
+| Federal contribution | 20.2 % of expenditure | Art. 112 BV, AHV 21 |
+| Fund, end-2025 | CHF 59.1 bn | BSV (48.8 net of IV claims) |
+| Pensions | CHF 30.0 thousand per pensioner | BSV expenditure ÷ population 65+ |
+| Real interest rate | 3.0 % | world rate, small open economy |
+| Discount rate for G0 | 2.0 % | real Confederation benchmark, sensitivity 1–3 % |
+| CRRA | 2.0 | standard |
+| Frisch elasticity | 0.40 | midpoint of micro estimates |
+| Capital share | 0.40 → 0.50 | automation scenario |
+| Discount factor | 0.99 per year | pure time preference 1 % |
+| Bequest weight | 0.50 | calibrated to a wealth–income ratio of ≈2.4 |
+
+The model's old-age dependency ratio rises from 0.35 in 2025 to a peak of 0.47 in the mid-2030s and declines to about 0.39 after 2040. This profile is flatter and earlier than the BFS scenario A-00-2025 (which peaks near 0.50 around 2050); it is a deliberate simplification, and it is the one place where the demographic block departs from the official projection. Because expenditure is taken exogenously from the BSV path, the flat dependency ratio does not affect the fiscal results; it affects only the pension per retiree in the household block. The model's wage sum reproduces the official series exactly in the baseline (CHF 454.5 bn in 2025).
+
+---
+
+## 5. Results
+
+### 5.1 The baseline: solvency is purchased with the contribution rate
+
+The status quo is *not* insolvent. If the contribution rate is allowed to adjust every year so that the current account balances, it rises from 8.2 per cent of the wage sum in 2025 to 9.4 per cent in 2035 and 10.9 per cent in 2075 — an increase of 1.2 points within a decade and 2.7 points within fifty years — and the fund never breaches the statutory minimum ($G_0 = -59$ bn, minimum reserve ratio 1.03). This is the honest version of the "sustainability" baseline: the system can be kept solvent, but only by transferring the adjustment to the contribution rate, which is exactly what the non-burdening constraint forbids.
+
+Freezing the rate instead produces the arithmetic that the BSV reports and extends it. With $\tau$ held at 8.65 per cent:
+
+- the fund is exhausted in **2039**;
+- the minimum reserve ratio falls to **−3.7** (i.e. the fund is deep in deficit);
+- the present value of the unfunded gap is **$G_0 = 551$ bn** at a 2 per cent real discount rate.
+
+That CHF 551 bn is the object the instrument mix must eliminate. It is large relative to the annual flow because it capitalises a *permanent* and *growing* shortfall: about CHF 5 bn in 2035 rising to CHF 17 bn (real) by 2075 under automation, and the ratio of the gap to GDP never falls.
+
+![Figure 1](../figures/fig1_fund_and_tau.png)
+
+**Figure 1.** (a) AHV fund under the closed-loop status quo, under a frozen contribution rate, and under three feasible mixes. (b) The contribution rate required to balance the current account, 2025–2075.
+
+### 5.2 The mineral oil instrument is necessary but radically insufficient
+
+Reallocating the full 40 per cent of the mineral oil tax that currently flows to the general budget yields **CHF 2.03 bn in 2025**, declining at 2 per cent per year as the fuel base erodes with electrification, to CHF 1.96 bn in 2035. Against a requirement of CHF 8.6 bn in 2035 this covers **23 per cent**. The pure mineral-oil mix (M1) is therefore infeasible under the automation scenario ($G_0 = +476$ bn) and infeasible even without automation ($G_0 = +104$ bn).
+
+This is the paper's first substantive result, and it is robust: even if the constitutional obstacle disappeared tomorrow and the entire non-earmarked share were redirected, the instrument finances a quarter of the problem and does so with a base that shrinks. The reason is structural rather than parametric. The mineral oil tax is a tax on a *stock of vehicles and a flow of kilometres*, and both are being electrified and decarbonised; the AHV liability is indexed to wages and driven by the number of pensioners. A declining base cannot fund a rising liability except temporarily.
+
+A surcharge on the mineral oil rate (M9) does no better: at a 20 per cent rate increase it yields about CHF 0.84 bn net of demand response, and at higher rates the Laffer curve turns over well before the gap closes ($G_0 = +357$ bn at the optimum).
+
+### 5.3 The feasible set
+
+Six mixes satisfy both constraints. Table 1 reports the scale $\lambda$ (multiples of the reference rate), the implied statutory rates, the required revenue and the resulting sustainability gap.
+
+**Table 1. Feasible financing mixes (automation scenario)**
+
+| Mix | Instruments | Scale | Implied rates | Revenue 2025 | Revenue 2035 | $G_0$ |
+|---|---|---|---|---|---|---|
+| M2 | MO + wealth | 1.36 | wealth 0.45 % | 7.85 | 8.82 | −49 |
+| M3 | MO + inheritance | 1.73 | inheritance 17.3 % | 7.31 | 8.18 | 0 |
+| M4 | MO + capital levy | 2.18 | capital 2.18 % | 6.98 | 7.87 | −41 |
+| M6 | MO + federal | 1.73 | +CHF 5.18 bn | 7.31 | 8.18 | 0 |
+| M7 | MO + mixed | 1.69 | wealth 0.19 %, inheritance 5.6 %, capital 0.56 % | 7.44 | 8.35 | −30 |
+| M8 | capital only | 2.56 | capital 2.56 % | 5.82 | 6.95 | −57 |
+
+![Figure 2](../figures/fig2_incidence_revenue.png)
+
+**Figure 2.** (a) Lifetime incidence of three feasible mixes, measured as the equivalent variation relative to the closed-loop status quo. (b) Revenue required in 2025 and 2035 to satisfy both constraints.
+
+Four observations follow.
+
+*First, the required rates are politically legible.* The wealth tax needs 0.45 per cent rather than the 0.33 per cent proposed in the public debate; the inheritance tax needs 17.3 per cent, close to the 20 per cent of the 2015 initiative that was rejected with 71 per cent No; the capital levy needs 2.2 per cent; the federal contribution needs an increase of CHF 5.2 bn, about half of the current federal contribution. None of these is outside the historical range of Swiss proposals, and all of them are above what has been politically achievable.
+
+*Second, the federal contribution (M6) is the only mix that reaches the target without any new earmarked tax*, and it is the one with the lowest efficiency cost in the household block — but it is an accounting solution rather than a financing one, since the CHF 5.2 bn must be cut from other federal spending or raised through the general tax system, which reintroduces the very instruments the constraint excludes.
+
+*Third, the mixed instrument (M7) is the least intrusive*: it closes the gap with a wealth tax at 0.19 per cent, an inheritance tax at 5.6 per cent and a capital levy at 0.56 per cent. Diversification across bases is valuable precisely because each base is politically rationed; the mix exploits the fact that the political ceilings bind at different levels.
+
+*Fourth, the capital-only mix (M8) is feasible without the mineral oil instrument*, at 2.56 per cent rather than 2.18 per cent. This matters because it shows that the mineral oil reallocation is not *necessary* for feasibility — it is merely convenient. The corollary is that the constitutional obstacle in Article 86 is not, by itself, decisive.
+
+### 5.4 Efficiency
+
+Table 2 reports the marginal excess burden per franc of revenue, using the Harberger approximation $\text{MEB} = \tfrac12\,\varepsilon\, t/(1-t)$ with the elasticities of the household block and the effective wedges on each base. The numbers are deliberately conservative and exclude avoidance and relocation, which we discuss below.
+
+**Table 2. Marginal excess burden**
+
+| Instrument | Base elasticity | Effective wedge | MEB (CHF per CHF) |
+|---|---|---|---|
+| Capital-income levy | 0.15 | 2.0 % | 0.0015 |
+| Wealth tax | 0.25 | 0.33 % | 0.0004 |
+| Inheritance tax | 0.10 | 10.0 % | 0.0056 |
+| Financial transaction tax | 1.20 | 10.0 % | 0.067 |
+| Mineral oil surcharge | 0.80 | 20.0 % | 0.100 |
+| Mineral oil reallocation | — | — | ≈0 (transfer; opportunity cost only) |
+| Wage contribution | 0.40 | 45.0 % | 0.164 |
+| Federal contribution | — | — | 0 (lump-sum equivalent) |
+
+The ranking is unambiguous and is driven by two structural facts. Capital-based instruments are efficient because their bases are large relative to the revenue required: the same CHF 7 billion is a rate of 0.55 per cent on the slice of national wealth above CHF 5 million, 3.1 per cent on household capital income, and 16 per cent on the mineral oil base — one revenue, three very different prices. Consumption-type instruments are inefficient because the required rate is large relative to the base and the elasticity is high. And the wage contribution is the most inefficient of all, not because its rate is high in isolation but because it is *added to an existing wedge* of roughly 45 per cent, so the marginal franc is taxed at the margin of an already-distorted margin.
+
+The wealth tax's very low number (0.0004) should be read with caution. It reflects the absence of relocation and avoidance in the model. In a small open economy with a mobile tax base the relevant elasticity is not the saving elasticity but the *relocation* elasticity, and the empirical literature suggests that a 0.33 per cent wealth tax on CHF 5 million-plus fortunes generates substantial base flight. We return to this in Section 9; the qualitative ranking survives, but the magnitude of the advantage of wealth over capital income does not.
+
+### 5.5 Intergenerational incidence
+
+Figure 2(a) and Table 3 report the equivalent variation by birth cohort, measured against the closed-loop status quo.
+
+**Table 3. Lifetime incidence relative to the status quo (per cent of lifetime resources)**
+
+| Mix | Mean | Worst cohort | Range |
+|---|---|---|---|
+| M2 (wealth) | −0.95 | −1.38 | 0.92 |
+| M4 (capital) | −0.82 | −1.18 | 0.78 |
+| M6 (federal) | −1.41 | −1.50 | 0.21 |
+| M7 (mixed) | −0.61 | −0.88 | 0.58 |
+| M8 (capital only) | −0.95 | −1.38 | 0.92 |
+
+Three results are worth emphasising.
+
+*All feasible mixes are worse than the status quo in the aggregate.* This is not a modelling artefact; it is the price of the constraint. The status quo back-loads the adjustment: the contribution rate rises gradually to 10.9 per cent by 2075, so cohorts born before 2050 bear almost none of the cost, and cohorts born after 2075 bear it through a rate that is high but applied to a base that is smaller. Any mix that satisfies the sustainability constraint *now* must raise revenue *now*, and front-loading is costly because the discount rate is positive.
+
+*The mix that satisfies the constraint most strictly is the most costly.* M6 (federal contribution) has $G_0 = 0$ exactly and the largest average loss (−1.41 per cent) but the smallest dispersion (0.21), because a lump-sum instrument distributes the burden almost uniformly. M4 (capital levy) has a smaller average loss but a wider range, because capital ownership is concentrated among older cohorts.
+
+*The capital levy is the most intergenerationally progressive instrument* in the sense that its burden falls on the cohorts that own capital, which are the cohorts aged 50 and above. This is the mirror image of the wage contribution, whose burden falls on cohorts aged 20–60. The two instruments are therefore *substitutes along the generational dimension*, which is exactly why the political coalitions that support them are different.
+
+The generational accounts in Appendix D make the same point in level form: a cohort born in 2065 pays, in present value, CHF 874 thousand more than it receives under the status quo, whereas a cohort born after 2225 is a net recipient. The system is a transfer from the cohorts that are currently of working age and their children to the cohorts that are currently retired, and the mix choice determines *which* working cohorts carry it.
+
+### 5.6 The automation channel: the price triples
+
+Table 4 compares the two scenarios.
+
+**Table 4. Required revenue with and without further automation (CHF bn, 2035)**
+
+| Mix | Automation | No automation | Ratio |
+|---|---|---|---|
+| M2 (wealth) | 8.82 | 2.78 | 3.2 |
+| M3 (inheritance) | 8.18 | 2.84 | 2.9 |
+| M4 (capital) | 7.87 | 2.76 | 2.9 |
+| M6 (federal) | 8.18 | 2.84 | 2.9 |
+| M7 (mixed) | 8.35 | 2.78 | 3.0 |
+| M8 (capital only) | 6.95 | 2.52 | 2.8 |
+
+The required revenue roughly triples. Mechanically this is the boomerang: a 16.7 per cent erosion of the wage sum by 2100, applied to a base of about CHF 700 bn, removes about CHF 120 bn of lifetime wage base, and the contribution rate that would have to replace it rises by more than 1.5 points, which in turn reduces hours by 0.7 per cent and the base by a further 0.5 per cent. The multiplier on the original erosion is about 1.3.
+
+![Figure 3](../figures/fig3_accounts_automation.png)
+
+**Figure 3.** (a) Generational accounts under the status quo. (b) Revenue required in 2035 under the two automation scenarios.
+
+This is the paper's answer to the question the brief poses: the mineral oil tax enters the loop not as an automation-related base but as a rent base, and a rent base *does* break the loop in the narrow sense — revenue from fuel is insensitive to the labour supply response — but it breaks it only for the first two billion francs. Beyond that, only a base that grows with the automation gain can keep the contribution rate flat, and the only such base in the admissible set is capital income.
+
+---
+
+## 6. Existence
+
+We now state the result in the form the brief requires. Let $\mathcal{M}$ be the set of admissible mixes, $\theta$ their rate vector, $\bar\theta$ the vector of political ceilings, and $R(\theta)$ the resulting permanent revenue path.
+
+**Assumption A1 (demography).** The old-age dependency ratio follows the BSV/BFS scenario A-00-2025 and peaks before 2075.
+
+**Assumption A2 (benefits).** The replacement rate is held constant in real terms; no benefit cut is available as an adjustment margin.
+
+**Assumption A3 (base erosion).** The fuel base erodes at a constant rate $g_{MO} > 0$; the capital and wealth bases grow at least as fast as GDP.
+
+**Assumption A4 (automation).** The labour share declines monotonically from 0.60 to 0.50 between 2025 and 2100 and is constant thereafter.
+
+**Assumption A5 (preferences and technology).** GHH preferences with $\eta > 0$; small open economy with an exogenous world interest rate; Cobb–Douglas production.
+
+**Assumption A6 (legal admissibility).** The mineral oil reallocation is available at its full non-earmarked amount, possibly at the price of a constitutional amendment; the other instruments are available at the statutory level of government (federal) without cantonal consent.
+
+**Assumption A7 (revenue consistency).** For every $\theta$, households bear exactly $R(\theta)$ in present value.
+
+**Assumption A8 (political ceilings).** $\bar\theta^W = 0.5$ per cent, $\bar\theta^I = 20$ per cent, $\bar\theta^K = 3$ per cent, $\bar\theta^{MO} = 2$ bn, $\bar\theta^{FTT}$ = the revenue-maximising rate.
+
+**Proposition 1 (existence).** *Under A1–A8, the set*
+
+$$\mathcal{F} = \{\theta \in \mathcal{M} : G_0(\theta) \le 0,\; A_t(\theta) \ge 0.5 E_t \;\forall t \le 2075,\; \theta \le \bar\theta,\; \tau_t = \tau_0,\; \theta^{VAT}=0\}$$
+
+*is non-empty if and only if*
+
+$$\underbrace{R^{*}}_{\text{required permanent revenue}} \;\le\; \underbrace{\bar\theta^{K} B^{K}_0 + \bar\theta^{W}B^{W}_0 + \bar\theta^{I}B^{I}_0 + \bar\theta^{MO}B^{MO}_0}_{\text{maximum admissible yield at the political ceilings}}, \qquad (13)$$
+
+*where $R^{*}$ is the permanent revenue that solves $G_0(R^{*}) = 0$.*
+
+*Proof sketch.* $G_0$ is continuous and strictly decreasing in each $\theta^k$ and in the scale $\lambda$ (by A3, A7 and the monotonicity of the fund recursion in revenue); the feasible set is therefore a closed upper set in $\lambda$. Non-emptiness is equivalent to the maximum admissible revenue dominating $R^{*}$, which is (13). The sufficiency direction is constructive: the bisection algorithm of Appendix C produces a $\lambda^{*}$ and the associated rate vector. $\square$
+
+**Corollary 1 (calibration).** *In the calibrated automation scenario the required permanent revenue is $R^{*} \approx 7.0$ bn (2025-equivalent). With $\bar\theta^{MO} = 2$ bn, $\bar\theta^K = 3$ per cent, $\bar\theta^W = 0.5$ per cent and $\bar\theta^I = 20$ per cent, the maximum admissible yield is $2.0 + 6.7 + 6.4 + 6.0 = 21.1$ bn, so $\mathcal{F} \ne \emptyset$ with a margin of three to one. The margin is politically rather than arithmetically determined: under a restrictive combination — no mineral oil reallocation (broad reading of Article 86), a capital levy capped at 1 per cent, a wealth tax at the 0.33 per cent reference rate and an inheritance tax capped at 5 per cent — the maximum admissible yield is $2.2 + 4.2 + 1.5 = 7.9$ bn, a margin of 13 per cent. If the capital levy is capped at 0.5 per cent instead, the maximum falls to $1.1 + 4.2 + 1.5 = 6.8$ bn $< 7.0$ bn and $\mathcal{F} = \emptyset$.*
+
+**Corollary 2 (the mineral oil trap).** *The reallocation has zero excess burden per franc raised, because it creates no new burden — it redirects an existing one — and it should therefore be exhausted first in every mix. But it is dominated on the sustainability dimension: its yield is capped at about CHF 2 bn and its base decays at $g_{MO} = 2$ per cent a year, so any mix that relies on it for more than a quarter of the requirement ceases to satisfy the reserve constraint before 2050. It is a bridge, and its span is short.*
+
+Corollary 1 is the paper's central quantitative claim, and it should be read with its conditionality intact. The non-emptiness of $\mathcal{F}$ is not a statement that a reform will happen; it is a statement that the constraint set is not empty *given* the political ceilings. The binding assumption is the capital-income levy at 3 per cent, an instrument that has never been voted on and that the Federal Council has not endorsed in this form.
+
+---
+
+## 7. Positive and normative analysis
+
+The brief requires an explicit separation, and it matters more here than in most policy papers, because the entire exercise is conditioned on a constraint that is a *choice*.
+
+### 7.1 What the model establishes (positive)
+
+The following statements are implications of the model and the calibration, and they are falsifiable by the data:
+
+1. *The status quo is solvent but requires a contribution-rate increase of 1.2 points by 2035 and 2.7 points by 2075.* This is arithmetic given the official expenditure projection and the official wage-sum projection; it does not depend on preferences.
+2. *Freezing the contribution rate produces an unfunded present value of CHF 551 bn and exhausts the fund by 2039.* This depends on the discount rate and on the extension of the expenditure ratio beyond 2040, both of which are stated.
+3. *The mineral oil reallocation covers about a quarter of the requirement and is decaying.* This is a property of the base and of electrification, not of the model's behavioural parameters.
+4. *The required revenue triples when the labour share falls from 0.60 to 0.50.* This is the quantitative content of the boomerang and is the paper's main positive finding.
+5. *Capital-based instruments have a lower marginal excess burden than consumption-based instruments by an order of magnitude.* This follows from base size and elasticity, and is robust to the parameterisation.
+
+### 7.2 What the model cannot establish (normative)
+
+The following are *not* results of the analysis, and any claim to the contrary would be a category error:
+
+**(a) That the non-burdening constraint is the right objective.** The constraint says that the adjustment must not fall on wage contributions or VAT. It says nothing about the many other ways in which the adjustment can fall on the same households. A mineral oil surcharge does not appear in the wage contribution rate, but it is a regressive consumption tax: fuel expenditure is a larger share of the budget of low-income and rural households, and of families with children who depend on a car. A wealth tax does not appear in the wage bill, but it is borne by the same households in their capacity as asset owners. The *formal* constraint (12) is therefore **not** equivalent to the *substantive* objective of not burdening the active workforce or families; it is at best a proxy for it, and the proxies diverge in exactly the cases that matter — mineral oil, and to a lesser degree inheritance.
+
+**(b) That the intergenerational distribution implied by the mixes is fair.** The model reports that every feasible mix costs current and near-future cohorts 0.5–1.5 per cent of lifetime resources relative to a status quo that defers the cost to cohorts born after 2075. Whether that deferral is unjust, or whether the discount rate used to compare cohorts is the right one, is a normative question. Generational accounting has no internal criterion for choosing between the cohorts; it only describes the transfer.
+
+**(c) That the political ceilings are exogenous.** The ceilings in A8 are the outcome of a political process that the model does not explain. The 2026 referendum is informative about the *level* of the ceiling on visible household taxes; it says nothing about the ceiling on a capital-income levy, which has never been tested.
+
+**(d) That efficiency is the right ranking criterion.** The paper ranks instruments by marginal excess burden, which is a utilitarian criterion applied to the tax side. A Rawlsian would weight the burden on the worst-off household differently, and a generational-neutrality criterion would weight cohorts differently. Table 5 reports the three rankings, and they do not coincide.
+
+### 7.3 The three welfare rankings
+
+**Table 5. Welfare ranking under alternative social welfare functions**
+
+| Mix | Utilitarian (mean EV) | Rawlsian (worst cohort) | Generational-neutral (range) |
+|---|---|---|---|
+| M7 (mixed) | 1st (−0.61) | 1st (−0.88) | 2nd (0.58) |
+| M4 (capital) | 2nd (−0.82) | 2nd (−1.18) | 3rd (0.78) |
+| M2 (wealth) | 3rd (−0.95) | 3rd (−1.38) | 4th (0.92) |
+| M8 (capital only) | 3rd (−0.95) | 3rd (−1.38) | 4th (0.92) |
+| M6 (federal) | 4th (−1.41) | 4th (−1.50) | 1st (0.21) |
+
+The utilitarian and Rawlsian orderings agree; the generational-neutral ordering reverses the position of the federal contribution, which is worst on average and best on dispersion. This is not a technicality: it is the substantive tension between *how much* is taken and *how unevenly* it is taken, and no social welfare function resolves it without a value judgement about the relative weight of the worst-off generation.
+
+---
+
+## 8. The policy-feasibility map
+
+Table 6 consolidates the five criteria for every mix.
+
+**Table 6. Comparative matrix (automation scenario unless stated)**
+
+| Mix | Fiscal sustainability | Intergenerational incidence (mean / worst) | Efficiency (MEB) | Legal feasibility | Political feasibility |
+|---|---|---|---|---|---|
+| M1 MO only | ✗ $G_0=+476$ | — | ≈0 (transfer) | 2/5: Art. 86 amendment under the broad reading | 4/5: no new household burden, but insufficient |
+| M2 MO + wealth | ✓ $G_0=-49$ | −0.95 / −1.38 | 0.043 | 2/5: federal competence contested | 1/5: centre-right opposition, no federal precedent |
+| M3 MO + inheritance | ✓ $G_0=0$ | n.m. (no household burden modelled) | 0.040 | 3/5: federal competence established | 1/5: rejected 71 % in 2015 |
+| M4 MO + capital levy | ✓ $G_0=-41$ | −0.82 / −1.18 | 0.032 | 4/5: federal surcharge on capital income constructible | 2/5: untested; "robot tax" rejected in 2018 conflated the two |
+| M5 MO + FTT | ✗ $G_0=+292$ (✓ without automation) | — | 0.083 | 4/5 | 2/5: Federal Council assessed as unsuitable |
+| M6 MO + federal | ✓ $G_0=0$ | −1.41 / −1.50 | 0.037 (opportunity cost not priced) | 5/5: no constitutional obstacle | 2/5: requires CHF 5.2 bn of expenditure cuts |
+| M7 MO + mixed | ✓ $G_0=-30$ | −0.61 / −0.88 | 0.039 | 3/5 | 2/5: hardest to campaign on, easiest to defend |
+| M8 capital only | ✓ $G_0=-57$ | −0.95 / −1.38 | 0.002 | 4/5 | 2/5 |
+
+Two remarks on the scoring. The legal column is graduated because the mineral oil instrument is bimodal (cheap under the narrow reading of Article 86, expensive under the broad one) and because the federal competence over a capital-income surcharge is constructible but untested. The political column is calibrated on the historical record rather than on opinion data: a 71 per cent rejection (2015), a 55.2 per cent rejection with 24 of 26 cantons (2026) and an unbroken record of Federal Council opposition are strong evidence, whereas the absence of a vote on the capital-income levy is not evidence of feasibility in either direction — it is the absence of evidence.
+
+Combining the efficiency ranking (Section 5.4) with the political record (Section 2.3), the instruments fall into three regions.
+
+**Economically efficient but politically blocked.**
+
+- *Capital-income levy.* MEB 0.15 per cent, the only instrument whose base grows with the automation gain, and the only one that breaks the boomerang. Blocked by the 2018 rejection of the robot tax (which conflated the instrument with a tax on machines), by the absence of a federal competence over capital income in the relevant form, and by the opposition of the financial centre. It has never been tested at the ballot box in this form — which is both its weakness (no revealed support) and its opportunity (no revealed opposition).
+- *Wealth tax.* MEB 0.04 per cent on the Harberger measure, higher once avoidance is priced. Blocked by cantonal competence and by the centre-right, and it has been rejected at the federal level whenever attempted.
+- *Inheritance tax.* MEB 0.56 per cent, and the only instrument that is *both* efficient and directed at a concentrated base. Blocked by the 71 per cent No of 2015 and by the Federal Council's opposition.
+
+**Politically feasible but economically costly or insufficient.**
+
+- *Mineral oil reallocation.* The most politically available instrument — it requires no new burden on any household — but it covers a quarter of the need and decays.
+- *Federal contribution restructuring.* No new tax, but a CHF 5.2 bn hole in the federal budget that must be closed by expenditure cuts or by the general tax system; the "no new tax" claim is an accounting illusion.
+- *Financial transaction tax.* Assessed as unsuitable by the Federal Council and, on our estimates, revenue-capped at about CHF 2.8 bn by base elasticity; it cannot close the gap even at the Laffer peak.
+
+**The intersection.**
+
+The intersection of "efficient" and "feasible" is non-empty but thin: it contains the **capital-income levy combined with the mineral oil reallocation** (M4), and the **diversified mixed instrument** (M7). M4 is the theoretically cleanest — it finances the gap on the base that automation expands, and it is the only mix whose revenue grows faster than the liability. M7 is the politically more plausible — it spreads the burden across three bases, none of which needs to reach its full reference rate, and it is the best mix on the utilitarian and Rawlsian criteria. Neither has been voted on.
+
+The margin is thin, and it is worth being precise about how thin. Under the restrictive combination of Corollary 1 — no mineral oil reallocation, a capital levy capped at 1 per cent, a wealth tax at 0.33 per cent and an inheritance tax at 5 per cent — the maximum admissible yield is CHF 7.9 bn against a requirement of CHF 7.0 bn, a margin of 13 per cent. Halve the capital levy ceiling and the set is empty. The non-burdening constraint is therefore satisfiable, but not robustly: it survives on the strength of a single instrument that has never been tested, and it fails if that instrument is capped at half the rate the arithmetic requires.
+
+---
+
+## 9. Limitations
+
+We state the limitations plainly, because the credibility of the numbers depends on it.
+
+1. **The wage is exogenous.** The small-open-economy assumption means that the model cannot capture the general-equilibrium effect of a capital-income levy on domestic wages. In a closed economy, part of the levy would be shifted to labour through a lower capital stock (the empirical literature on corporate-tax incidence suggests 40–50 per cent). That channel would *weaken* the case for the capital levy, because part of its burden would land on the active workforce — the very group the constraint protects. Our estimates should therefore be read as an upper bound on the levy's attractiveness.
+
+2. **The capital and wealth bases are under-predicted.** The OLG's household wealth (CHF 1.8 trn) is well below the national-accounts figure (CHF 4.9 trn), because the model has no funded pensions and no housing. We restore fiscal consistency by choosing effective rates that reproduce the statutory revenue, but the distortions are then measured on a smaller base. The direction of the bias is to *understate* the excess burden of capital and wealth taxes.
+
+3. **Avoidance and relocation are absent.** The wealth-tax MEB of 0.04 per cent is a pure saving-distortion number. In a small open economy with a mobile tax base, relocation is the binding margin and the empirical semi-elasticities imply excess burdens an order of magnitude larger. The ranking survives; the magnitudes do not.
+
+4. **The discount rate dominates the sustainability gap.** $G_0$ moves from roughly CHF 1,000 bn at a 1 per cent real discount rate to CHF 200 bn at 3 per cent, because the gap grows at a rate close to the discount rate. The *required annual revenue* is much more stable (CHF 7–9 bn at 2 per cent, CHF 6–8 bn at 3 per cent), which is why we report the flow rather than the stock as the headline.
+
+5. **The political ceilings are assumptions.** A8 is not estimated; it is asserted from the historical record. The existence result is conditional on it.
+
+6. **No within-cohort heterogeneity.** The model has one representative household per cohort, so it cannot address the distributional question *within* a generation — which is precisely where a mineral oil tax and a VAT are most damaging. We handle that qualitatively in Section 7.2 and flag it as the most important extension.
+
+---
+
+## 10. Conclusion
+
+The thirteenth AHV pension is a benefit that was decided without a financing instrument, and the financing instrument that was designed for it has just been rejected. The arithmetic that follows is unforgiving: on the official projection the system is solvent only if the contribution rate rises by 1.2 points within a decade and 2.7 points within fifty years, and if it does not, the present value of the unfunded liability is about CHF 0.55 trillion.
+
+This paper has asked whether that gap can be closed without wage contributions and without VAT. The answer is a qualified yes, and the qualifications are the substance.
+
+**The mineral oil tax is not the answer, but it is part of the answer.** It is the most politically available instrument because it requires no new burden, but it covers a quarter of the requirement and its base is being electrified away. It is a bridge, not a foundation.
+
+**The capital-income levy is the analytically correct instrument**, because it is the only admissible base that grows with the automation gain, and because it is the only instrument that breaks the boomerang rather than financing its consequences. Its marginal excess burden is an order of magnitude below that of a wage contribution. It is also the instrument with the least political track record — which cuts both ways.
+
+**The price of the constraint is front-loading.** Every feasible mix costs current and near-future cohorts 0.5–1.5 per cent of lifetime resources relative to a status quo that defers the adjustment. The constraint does not eliminate the burden; it changes who bears it, from future cohorts to current capital owners. That is a defensible choice, but it is a choice, and the paper has tried to make the choice visible rather than to dress it as a technical result.
+
+**And the constraint is not the objective.** The formal non-burdening constraint — no increase in wage contributions, no increase in VAT — is not the same thing as protecting the active workforce and families. A mineral oil surcharge satisfies the letter of the constraint while hitting the same households in their weekly budget. If the substantive objective is to protect families and workers, the admissible set shrinks to the capital-based instruments, and the political problem becomes harder rather than easier.
+
+The reform that the Federal Council will sketch in the first quarter of 2027 will be judged on whether it acknowledges these trade-offs. The arithmetic in this paper suggests that the space of solutions is not empty, but that it is narrow, and that it runs through a base — capital income — that Swiss politics has so far refused to touch.
+
+---
+
+## References
+
+Auerbach, A. J., and L. J. Kotlikoff (1987). *Dynamic Fiscal Policy*. Cambridge University Press.
+
+Auerbach, A. J., and L. J. Kotlikoff (1987). "Evaluating fiscal policy with a simulation model." *Economic Review*, Federal Reserve Bank of Cleveland.
+
+Arulampalam, W., M. P. Devereux, and G. Maffini (2012). "The direct incidence of corporate income tax on wages." *European Economic Review* 56(6), 1038–1054.
+
+Boadway, R., and D. Wildasin (1984). *Public Sector Economics*. Little, Brown.
+
+Bundesamt für Sozialversicherungen (2025). *Finanzperspektiven der AHV und der IV bis 2040*. Bern, 20 August 2025.
+
+Bundesamt für Sozialversicherungen (2025). *AHV-Statistik 2024*. Bern.
+
+Diamond, P. A. (1965). "National debt in a neoclassical growth model." *American Economic Review* 55(5), 1126–1150.
+
+Eidgenössische Finanzkontrolle (2016). *Prüfung der Verwendung des Mineralölsteuerertrags*. Bern.
+
+Fuest, C., A. Peichl, and S. Siegloch (2018). "Do higher corporate taxes reduce wages? Micro evidence from Germany." *American Economic Review* 108(2), 393–418.
+
+Greenwood, J., Z. Hercowitz, and G. W. Huffman (1988). "Investment, capacity utilization, and the real business cycle." *American Economic Review* 78(3), 402–417.
+
+Harberger, A. C. (1964). "The measurement of waste." *American Economic Review* 54(3), 58–76.
+
+Kotlikoff, L. J. (1992). *Generational Accounting: Knowing Who Pays, and When, for What We Spend*. Free Press.
+
+Nieuwkoop, R. et al. (2002). *OLGA: Overlapping Generations Model and Generational Accounting*. National Research Programme 45, Swiss National Science Foundation.
+
+Samuelson, P. A. (1958). "An exact consumption-loan model of interest with or without the social contrivance of money." *Journal of Political Economy* 66(6), 467–482.
+
+Schweizerischer Bundesrat (2025). *Botschaft zum Bundesbeschluss über die Zusatzfinanzierung der AHV durch eine Erhöhung der Mehrwertsteuer*. Bern.
+
+Schweizerischer Bundesrat (2018). *Stellungnahme zum Postulat Reynard 17.3036 "Keine Einkommenssteuer für Roboter und künstliche Intelligenz"*. Bern.
+
+Bundesverfassung der Schweizerischen Eidgenossenschaft, SR 101, Articles 86 and 112.
+
+Bundesgesetz über die Alters- und Hinterlassenenversicherung (AHVG), SR 831.10.
+
+---
+
+## Appendix A. Equations
+
+**A.1 Pay-as-you-go identity and the boomerang.** Equations (1)–(3) in the text. The labour-supply response in (6) gives
+
+$$\frac{\partial \ln W_t}{\partial \tau_t} = -\eta\,\frac{1}{1-\tau_t}, \qquad (A1)$$
+
+so the total effect of automation on the contribution rate, holding benefits fixed, is
+
+$$\frac{\partial \tau_t}{\partial \alpha_t}\bigg|_{\text{general equilibrium}} = \frac{\partial \tau_t}{\partial \alpha_t}\bigg|_{\text{mechanical}}\left(1 + \eta\,\frac{\tau_t}{1-\tau_t}\right)^{-1}. \qquad (A2)$$
+
+With $\eta = 0.4$ and $\tau = 0.09$ the correction factor is 1.04; the boomerang adds about 4 per cent to the mechanical effect, which is small but not negligible over fifty years.
+
+**A.2 Affine policy recursion.** Let $X_j(a) = A_j a + B_j$ and $a' = C_j a + D_j$. With $\varphi_j = [\beta\psi_j R_{j+1}]^{-1/\sigma}$:
+
+$$C_j = \frac{R_j}{1+\varphi_j A_{j+1}}, \qquad D_j = \frac{p_j + \hat w_j - \varphi_j B_{j+1}}{1+\varphi_j A_{j+1}}, \qquad (A3)$$
+
+$$A_j = \varphi_j A_{j+1} C_j, \qquad B_j = \varphi_j\left(A_{j+1}D_j + B_{j+1}\right), \qquad (A4)$$
+
+terminal conditions $A_J = R_J/(1+\kappa)$, $B_J = (p_J+\hat w_J)/(1+\kappa)$, $\kappa = (\phi_b(1-\theta^I))^{1/\sigma}$. The borrowing constraint is applied in the forward simulation as $a' = \max(C_j a + D_j, 0)$.
+
+**A.3 Equivalent variation.** Because utility is homogeneous of degree $1-\sigma$ in full consumption,
+
+$$1+\lambda_c = \left(\frac{U^{SQ}_c}{U^{mix}_c}\right)^{\frac{1}{\sigma-1}}, \qquad (A5)$$
+
+which is exact and requires no numerical integration.
+
+**A.4 Generational accounts.** For cohort $c$,
+
+$$GA_c = \sum_{j}\left(\frac{1}{1+r_f}\right)^{5(t_c+j)}\Big[\tau_t y_{cj} + \theta^K_t r a_{cj} + \theta^W_t a_{cj} - p_t\Big] \cdot \mathbf{1}_{t_c+j \le T}. \qquad (A6)$$
+
+---
+
+## Appendix B. Calibration table
+
+| Symbol | Description | Value | Source |
+|---|---|---|---|
+| $W_{2025}$ | AHV wage sum | CHF 454.5 bn | BSV, expenditure ÷ ratio |
+| $E_{2024}$ | AHV expenditure | CHF 50.9 bn | BSV definitive accounts |
+| $\tau_0$ | contribution rate | 8.65 % | BSV |
+| $F/E$ | federal contribution | 20.2 % | Art. 112 BV |
+| $M/E$ | VAT share | 8.3 % | BSV |
+| $A_{2025}$ | fund | CHF 59.1 bn | BSV |
+| $r_f$ | discount rate | 2.0 % | Confederation benchmark |
+| $r$ | world real rate | 3.0 % | assumption |
+| $\delta$ | depreciation | — | embedded in $(1+r)^5$ |
+| $\sigma$ | CRRA | 2.0 | literature |
+| $\eta$ | Frisch elasticity | 0.40 | literature |
+| $\beta$ | annual discount factor | 0.99 | 1 % time preference |
+| $\phi_b$ | bequest weight | 0.50 | wealth target |
+| $\alpha_0,\alpha_1$ | capital share | 0.40, 0.50 | automation scenario |
+| $g_{MO}$ | fuel base erosion | 2.0 %/yr | electrification |
+| $\varepsilon_{MO}$ | fuel demand elasticity | 0.8 | literature |
+| $\varepsilon_{FTT}$ | transaction elasticity | 1.2 | literature |
+
+## Appendix C. Solution algorithm
+
+1. **Baseline demographic and wage paths.** Project the population by five-year age group with a survival vector calibrated to Swiss period life expectancy; compute the working-age population, the pensioner population and the implied pension per pensioner from the official expenditure path.
+2. **Wage path.** Set the wage per full-time equivalent so that the model's wage sum equals the official series at the baseline labour supply.
+3. **Closed-loop status quo.** Iterate on the 36-period contribution-rate vector: solve the OLG, aggregate the wage sum, compute the rate that balances the current account, damp by 0.5, repeat to $10^{-7}$.
+4. **Gap.** Freeze $\tau$ at $\tau_0$, solve the OLG, compute the fund path, the reserve ratio and $G_0$.
+5. **Mix solution.** For each mix, bisect on the scale $\lambda$ on $[0, 4]$ (400 points for capped mixes) until both constraints hold; then re-solve the OLG with the implied effective rates, recompute the bases and the revenue, and repeat the bisection twice to convergence.
+6. **Welfare.** Compute the equivalent variation per cohort by (A5), the generational accounts by (A6), and the three social welfare measures.
+
+All code is in `code/`; `code/model.py` contains the OLG, `code/run_all.py` the fiscal block and the experiments, and `code/figures.py` the figures. Runtime is about ninety seconds on a single core.
+
+## Appendix D. Generational accounts
+
+Present value of net payments to the AHV and the general budget, CHF thousands per capita, discount rate 2 per cent. Negative values are net contributors.
+
+| Birth cohort | Status quo | Frozen $\tau$ |
+|---|---|---|
+| 2025 | −150 | −150 |
+| 2050 | −883 | −883 |
+| 2065 | −874 | −874 |
+| 2085 | −576 | −592 |
+| 2105 | −370 | −415 |
+| 2145 | −212 | −270 |
+| 2185 | −76 | −112 |
+| 2225 | +48 | +30 |
+
+The profile is hump-shaped for the same reason as in every generational accounting exercise: cohorts born in the 2060s pay a high contribution rate for their entire working life while the pension bill is at its demographic peak, and the cohorts born after the transition inherit a system with a lower dependency ratio.

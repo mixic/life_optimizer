@@ -1,0 +1,706 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+build_paper.py -- generate the LaTeX source of the A13-AHV paper and compile it
+to PDF.
+
+    paper/ahv13_paper.md  ->  paper/ahv13_paper.tex  ->  paper/ahv13_paper.pdf
+
+The Markdown file is the single source of truth for the prose.  This script
+implements the subset of Markdown used in the paper (headings, paragraphs,
+display and inline mathematics, pipe tables, figures, ordered and unordered
+lists, bold/italic), special-cases the theorem-like blocks of Section 6, and
+injects a hand-written bibliography so that the printed document is a
+self-contained scientific paper.
+
+Usage
+    py -3 code/build_paper.py            # build
+    py -3 code/build_paper.py --keep     # keep .aux/.log
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import subprocess
+import sys
+import unicodedata
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+PAPER = os.path.join(ROOT, "paper")
+MD = os.path.join(PAPER, "ahv13_paper.md")
+TEX = os.path.join(PAPER, "ahv13_paper.tex")
+PDF = os.path.join(PAPER, "ahv13_paper.pdf")
+
+# ------------------------------------------------------------------------------
+# 1. Unicode -> LaTeX
+# ------------------------------------------------------------------------------
+UNICODE = {
+    "\u2212": "-",              # minus sign
+    "\u2013": "--",             # en dash
+    "\u2014": "---",            # em dash
+    "\u2019": "'",              # right single quote
+    "\u2018": "`",
+    "\u201c": "``",
+    "\u201d": "''",
+    "\u00b7": r"$\cdot$",
+    "\u00a0": "~",
+    "\u2248": r"$\approx$",
+    "\u2264": r"$\leq$",
+    "\u2265": r"$\geq$",
+    "\u00d7": r"$\times$",
+    "\u2192": r"$\rightarrow$",
+    "\u21d2": r"$\Rightarrow$",
+    "\u2191": r"$\uparrow$",
+    "\u2193": r"$\downarrow$",
+    "\u2713": r"$\checkmark$",
+    "\u2717": r"$\times$",
+    "\u2020": r"$^{\dagger}$",
+    "\u00b0": r"$^{\circ}$",
+    "\u00b9": r"$^{1}$",
+    "\u2080": r"$_{0}$",
+    "\u00b2": r"$^{2}$",
+    "\u00b3": r"$^{3}$",
+    "\u207b": r"$^{-}$",
+}
+
+TEX_SPECIALS = {
+    "&": r"\&", "%": r"\%", "#": r"\#", "_": r"\_",
+    "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}",
+    "^": r"\textasciicircum{}", "\\": r"\textbackslash{}",
+}
+
+
+def esc(s: str) -> str:
+    """Escape LaTeX special characters in a text (non-math) fragment."""
+    out = []
+    for ch in s:
+        out.append(TEX_SPECIALS.get(ch, ch))
+    return "".join(out)
+
+
+def inline(s: str) -> str:
+    """
+    Convert one line of Markdown inline content to LaTeX.
+
+    Mathematics is stashed behind placeholders first, so that neither the
+    escaping nor the emphasis patterns can touch it (an asterisk inside
+    $R^{*}$ is not an italic marker).
+    """
+    for k, v in UNICODE.items():
+        s = s.replace(k, v)
+    math = []
+
+    def stash(m):
+        math.append(m.group(0))
+        return "\x00%d\x00" % (len(math) - 1)
+
+    s = re.sub(r"\$[^$]*\$", stash, s)
+    s = esc(s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", s)
+    s = re.sub(r"(?<!\*)\*([^*]+?)\*(?!\*)", r"\\emph{\1}", s)
+    s = re.sub(r"\x00(\d+)\x00", lambda m: math[int(m.group(1))], s)
+    return s
+
+
+def strip_eq_number(s: str) -> str:
+    """Remove a trailing \\qquad (n) tag from a display equation."""
+    return re.sub(r"\s*\\qquad\s*\(A?\d+\)\s*$", "", s.strip())
+
+
+# ------------------------------------------------------------------------------
+# 2. Preamble
+# ------------------------------------------------------------------------------
+PREAMBLE = r"""
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=2.4cm,right=2.4cm,top=2.5cm,bottom=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\captionsetup{font=small,labelfont=bf,justification=justified,
+  singlelinecheck=false,skip=6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\renewcommand{\theproposition}{\arabic{proposition}}
+\renewcommand{\thecorollary}{\arabic{corollary}}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=blue!45!black,
+  urlcolor=blue!45!black,
+  pdftitle={Financing the Thirteenth AHV Pension without Taxing Work},
+  pdfsubject={Generational accounting and overlapping generations},
+  pdfkeywords={AHV, pay-as-you-go, generational accounting, tax incidence,
+               automation, mineral oil tax, Switzerland}
+}
+
+\newcommand{\thesisnote}[1]{\begin{quote}\small\itshape #1\end{quote}}
+
+\begin{document}
+"""
+
+# ------------------------------------------------------------------------------
+# 3. Bibliography (hand-written; the Markdown list is skipped)
+# ------------------------------------------------------------------------------
+BIB = r"""
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+
+\bibitem{auerbach1987}
+Auerbach, A.~J., and L.~J. Kotlikoff (1987).
+\newblock \emph{Dynamic Fiscal Policy}. Cambridge University Press.
+
+\bibitem{arulampalam2012}
+Arulampalam, W., M.~P. Devereux, and G.~Maffini (2012).
+\newblock The direct incidence of corporate income tax on wages.
+\newblock \emph{European Economic Review} 56(6), 1038--1054.
+
+\bibitem{bsv2025}
+Bundesamt f\"ur Sozialversicherungen (2025).
+\newblock \emph{Finanzperspektiven der AHV und der IV bis 2040}. Bern,
+  20.\ August 2025.
+
+\bibitem{bsv2025b}
+Bundesamt f\"ur Sozialversicherungen (2025).
+\newblock \emph{AHV-Statistik 2024}. Bern.
+
+\bibitem{boadway1984}
+Boadway, R., and D. Wildasin (1984).
+\newblock \emph{Public Sector Economics}. Little, Brown.
+
+\bibitem{diamond1965}
+Diamond, P.~A. (1965).
+\newblock National debt in a neoclassical growth model.
+\newblock \emph{American Economic Review} 55(5), 1126--1150.
+
+\bibitem{efk2016}
+Eidgen\"ossische Finanzkontrolle (2016).
+\newblock \emph{Pr\"ufung der Verwendung des Mineral\"olsteuerertrags}. Bern.
+
+\bibitem{fuest2018}
+Fuest, C., A. Peichl, and S. Siegloch (2018).
+\newblock Do higher corporate taxes reduce wages? Micro evidence from Germany.
+\newblock \emph{American Economic Review} 108(2), 393--418.
+
+\bibitem{ghh1988}
+Greenwood, J., Z. Hercowitz, and G.~W. Huffman (1988).
+\newblock Investment, capacity utilization, and the real business cycle.
+\newblock \emph{American Economic Review} 78(3), 402--417.
+
+\bibitem{harberger1964}
+Harberger, A.~C. (1964).
+\newblock The measurement of waste.
+\newblock \emph{American Economic Review} 54(3), 58--76.
+
+\bibitem{kotlikoff1992}
+Kotlikoff, L.~J. (1992).
+\newblock \emph{Generational Accounting: Knowing Who Pays, and When, for What We
+  Spend}. Free Press.
+
+\bibitem{nieuwkoop2002}
+Nieuwkoop, R., et al. (2002).
+\newblock \emph{OLGA: Overlapping Generations Model and Generational
+  Accounting}. National Research Programme 45, Swiss National Science
+  Foundation.
+
+\bibitem{samuelson1958}
+Samuelson, P.~A. (1958).
+\newblock An exact consumption-loan model of interest with or without the social
+  contrivance of money.
+\newblock \emph{Journal of Political Economy} 66(6), 467--482.
+
+\bibitem{br2025}
+Schweizerischer Bundesrat (2025).
+\newblock \emph{Botschaft zum Bundesbeschluss \"uber die Zusatzfinanzierung der
+  AHV durch eine Erh\"ohung der Mehrwertsteuer}. Bern.
+
+\bibitem{br2018}
+Schweizerischer Bundesrat (2018).
+\newblock \emph{Stellungnahme zum Postulat Reynard 17.3036 ``Keine
+  Einkommenssteuer f\"ur Roboter und k\"unstliche Intelligenz''}. Bern.
+
+\bibitem{bv}
+Bundesverfassung der Schweizerischen Eidgenossenschaft, SR 101,
+\newblock Articles 86 and 112.
+
+\bibitem{ahvg}
+Bundesgesetz \"uber die Alters- und Hinterlassenenversicherung (AHVG),
+\newblock SR 831.10.
+
+\end{thebibliography}
+"""
+
+# Inline citation injection, applied to the converted LaTeX text.
+CITES = [
+    ("in the Auerbach--Kotlikoff tradition",
+     r"in the Auerbach--Kotlikoff tradition~\cite{auerbach1987}"),
+    ("Greenwood--Hercowitz--Huffman (GHH) form",
+     r"Greenwood--Hercowitz--Huffman (GHH) form~\cite{ghh1988}"),
+    ("using the Harberger approximation",
+     r"using the Harberger approximation~\cite{harberger1964}"),
+    ("(the empirical literature on corporate-tax incidence suggests 40--50 per cent)",
+     r"(the empirical literature on corporate-tax incidence suggests 40--50 per"
+     r" cent~\cite{arulampalam2012,fuest2018})"),
+    ("(BSV 2025).", r"(\cite{bsv2025})."),
+    ("the BSV reference scenario of August 2025",
+     r"the BSV reference scenario of August 2025~\cite{bsv2025}"),
+    ("Nieuwkoop", r"Nieuwkoop"),
+]
+
+FIGURES = {
+    "Figure 1": ("fig:fund", "fig1_fund_and_tau.png"),
+    "Figure 2": ("fig:incidence", "fig2_incidence_revenue.png"),
+    "Figure 3": ("fig:accounts", "fig3_accounts_automation.png"),
+}
+
+
+# ------------------------------------------------------------------------------
+# 4. Converter
+# ------------------------------------------------------------------------------
+def cells(row: str) -> list[str]:
+    row = row.strip()
+    if row.startswith("|"):
+        row = row[1:]
+    if row.endswith("|"):
+        row = row[:-1]
+    return [c.strip() for c in row.split("|")]
+
+
+def is_table_row(line: str) -> bool:
+    s = line.strip()
+    return s.startswith("|") and s.endswith("|") and s.count("|") >= 2
+
+
+def is_table_sep(line: str) -> bool:
+    s = line.strip()
+    return bool(re.fullmatch(r"\|[\s:\-\|]+\|", s)) and "-" in s
+
+
+def table_env(rows: list[list[str]], caption: str) -> str:
+    ncol = max(len(r) for r in rows)
+    rows = [r + [""] * (ncol - len(r)) for r in rows]
+
+    rag = r">{\raggedright\arraybackslash}"
+    if ncol == 7:                      # Table 1: mix / instruments / numbers
+        spec = r"@{}p{0.9cm}Xp{1.0cm}Xp{1.5cm}p{1.5cm}p{1.0cm}@{}"
+        size = r"\small"
+    elif ncol >= 6:                    # Table 6: the comparative matrix
+        spec = ("@{}" + rag + "p{1.6cm}" + rag + "p{1.9cm}"
+                + rag + "p{2.05cm}" + rag + "p{1.15cm}" + "XX@{}")
+        size = r"\footnotesize"
+    else:
+        spec = "@{}" + "*{%d}{%sX}" % (ncol, rag) + "@{}"
+        size = r"\small"
+
+    body = []
+    for i, r in enumerate(rows):
+        body.append(" & ".join(inline(c) for c in r) + r" \\")
+        if i == 0:
+            body.append(r"\midrule")
+
+    lines = [r"\begin{table}[htbp]", r"\centering"]
+    if caption:
+        lines.append(r"\caption{%s}" % inline(caption))
+    lines += [size, r"\begin{tabularx}{\textwidth}{%s}" % spec, r"\toprule",
+              *body, r"\bottomrule", r"\end{tabularx}", r"\end{table}"]
+    return "\n".join(lines)
+
+
+def figure_env(key: str, caption: str) -> str:
+    label, fname = FIGURES[key]
+    path = "../figures/" + fname
+    return "\n".join([
+        r"\begin{figure}[htbp]",
+        r"\centering",
+        r"\includegraphics[width=\textwidth]{%s}" % path,
+        r"\caption{%s}" % inline(caption),
+        r"\label{%s}" % label,
+        r"\end{figure}",
+    ])
+
+
+def heading(level: int, text: str) -> list[str]:
+    text = re.sub(r"^\d+(\.\d+)*\.?\s+", "", text.strip())
+    text = re.sub(r"^Appendix\s+[A-Z]\.?\s*", "", text.strip())
+    t = inline(text)
+    if level == 2:
+        return ["\\section{%s}" % t]
+    if level == 3:
+        return ["\\subsection{%s}" % t]
+    return ["\\subsubsection{%s}" % t]
+
+
+def theorem_of(line: str):
+    m = re.match(r"^\*\*(Proposition|Corollary)\s+(\d+)\s*\(([^)]*)\)\.\*\*\s*(.*)$",
+                 line.strip())
+    if not m:
+        return None
+    return m.group(1).lower(), m.group(3), m.group(4)
+
+
+def convert(md_path: str) -> tuple[str, str]:
+    with open(md_path, encoding="utf-8") as f:
+        raw = f.read()
+    lines = raw.split("\n")
+
+    body: list[str] = []
+    abstract: list[str] = []
+    mode = "normal"            # normal | abstract | refs
+    i = 0
+    n = len(lines)
+    first_h1 = True
+    para: list[str] = []
+    list_kind = None           # "item" | "enum" | None
+
+    def flush_para():
+        nonlocal para
+        if para:
+            target = abstract if mode == "abstract" else body
+            target.append(" ".join(x.strip() for x in para))
+            target.append("")
+            para = []
+
+    def close_list():
+        nonlocal list_kind
+        if list_kind == "item":
+            body.append(r"\end{itemize}")
+            body.append("")
+        elif list_kind == "enum":
+            body.append(r"\end{enumerate}")
+            body.append("")
+        list_kind = None
+
+    while i < n:
+        line = lines[i]
+        s = line.strip()
+
+        # ---- blank -----------------------------------------------------------
+        if not s:
+            flush_para()
+            i += 1
+            continue
+
+        # ---- title block -----------------------------------------------------
+        if first_h1 and s.startswith("# "):
+            first_h1 = False
+            i += 1
+            while i < n and not lines[i].strip():
+                i += 1
+            if i < n and lines[i].strip().startswith("### "):
+                i += 1
+            while i < n and not lines[i].strip():
+                i += 1
+            if i < n and (lines[i].strip().startswith("**Milan Nikolic")
+                          or lines[i].strip().startswith("**Working paper")):
+                i += 1
+            continue
+
+        # ---- horizontal rule -------------------------------------------------
+        if s == "---":
+            flush_para()
+            close_list()
+            i += 1
+            continue
+
+        # ---- headings --------------------------------------------------------
+        mh = re.match(r"^(#{2,4})\s+(.*)$", s)
+        if mh:
+            flush_para()
+            close_list()
+            level = len(mh.group(1))
+            title = mh.group(2).strip()
+            if title.lower() == "abstract":
+                mode = "abstract"
+                i += 1
+                continue
+            if title.lower() == "references":
+                mode = "refs"
+                i += 1
+                continue
+            if mode == "abstract":
+                mode = "normal"
+            if mode == "refs":
+                mode = "normal"
+            if title.startswith("Appendix A"):
+                body.append(r"\appendix")
+                body.append(r"\setcounter{equation}{0}")
+                body.append(r"\renewcommand{\theequation}{A\arabic{equation}}")
+                body.append("")
+            body.extend(heading(level, title))
+            body.append("")
+            i += 1
+            continue
+
+        if mode == "refs":
+            i += 1
+            continue
+
+        # ---- keywords / JEL --------------------------------------------------
+        if s.startswith("**Keywords:**") or s.startswith("**JEL:**"):
+            flush_para()
+            body.append(r"\vspace{0.4em}" if s.startswith("**Keywords:**") else "")
+            if s.startswith("**Keywords:**") and mode == "abstract":
+                mode = "normal"
+            body.append(inline(s).replace("\\textbf{Keywords:}", r"\noindent\textbf{Keywords:}")
+                                      .replace("\\textbf{JEL:}", r"\noindent\textbf{JEL:}"))
+            body.append("")
+            i += 1
+            continue
+
+        # ---- figure ----------------------------------------------------------
+        mf = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", s)
+        if mf:
+            flush_para()
+            close_list()
+            key = mf.group(1).strip()
+            i += 1
+            cap = ""
+            while i < n and not lines[i].strip():
+                i += 1
+            if i < n and lines[i].strip().startswith("**Figure"):
+                cap = re.sub(r"^\*\*Figure\s+\d+\.\*\*\s*", "", lines[i].strip())
+                i += 1
+            body.append(figure_env(key, cap))
+            body.append("")
+            continue
+
+        # ---- table -----------------------------------------------------------
+        if is_table_row(s):
+            flush_para()
+            close_list()
+            rows = []
+            while i < n and is_table_row(lines[i].strip()):
+                if not is_table_sep(lines[i].strip()):
+                    rows.append(cells(lines[i]))
+                i += 1
+            # a caption in the preceding paragraph?
+            caption = ""
+            if body and re.match(r"^\\textbf\{Table\s+\d+\.", body[-1]):
+                caption = re.sub(r"^\\textbf\{Table\s+\d+\.\s*", "", body[-1])
+                caption = caption.rstrip("}")
+                body.pop()
+                if body and body[-1] == "":
+                    body.pop()
+            body.append(table_env(rows, caption))
+            body.append("")
+            continue
+
+        # ---- display mathematics --------------------------------------------
+        if s.startswith("$$"):
+            flush_para()
+            close_list()
+            eq = s.strip("$").strip()
+            tag = re.search(r"\\qquad\s*\(A?\d+\)\s*$", eq)
+            numbered = tag is not None
+            if numbered:
+                eq = eq[:tag.start()].rstrip()
+            env = "equation" if numbered else "equation*"
+            short = len(eq) <= 95
+            body.append(r"\begin{%s}" % env if short
+                        else r"{\small\begin{%s}" % env)
+            body.append(eq)
+            body.append(r"\end{%s}" % env if short
+                        else r"\end{%s}}" % env)
+            body.append("")
+            i += 1
+            continue
+
+        # ---- theorem-like blocks --------------------------------------------
+        th = theorem_of(s)
+        if th:
+            flush_para()
+            close_list()
+            env, label, rest = th
+            body.append(r"\begin{%s}[%s]" % (env, label))
+            if rest:
+                body.append(inline(rest))
+            i += 1
+            while i < n and lines[i].strip() and not lines[i].strip().startswith("$$"):
+                body.append(inline(lines[i].strip()))
+                i += 1
+            # consume interleaved display equations
+            while i < n:
+                t = lines[i].strip()
+                if t.startswith("$$"):
+                    eq = strip_eq_number(t.strip("$").strip())
+                    body.append(r"\begin{equation*}")
+                    body.append(eq)
+                    body.append(r"\end{equation*}")
+                    i += 1
+                    while i < n and not lines[i].strip():
+                        i += 1
+                    if i < n and not lines[i].strip().startswith("$$") \
+                            and not re.match(r"^[A-Z(]", lines[i].strip()):
+                        pass
+                    continue
+                if not t:
+                    break
+                body.append(inline(t))
+                i += 1
+            body.append(r"\end{%s}" % env)
+            body.append("")
+            continue
+
+        mp = re.match(r"^\*Proof sketch\.\*\s*(.*)$", s)
+        if mp:
+            flush_para()
+            close_list()
+            body.append(r"\begin{proof}[Proof sketch]")
+            if mp.group(1):
+                body.append(inline(mp.group(1).replace(r"$\square$", "")))
+            i += 1
+            while i < n and lines[i].strip():
+                body.append(inline(lines[i].strip().replace(r"$\square$", "")))
+                i += 1
+            body.append(r"\end{proof}")
+            body.append("")
+            continue
+
+        # ---- lists -----------------------------------------------------------
+        mi = re.match(r"^[-*]\s+(.*)$", s)
+        me = re.match(r"^(\d+)\.\s+(.*)$", s)
+        if mi or me:
+            flush_para()
+            kind = "item" if mi else "enum"
+            if list_kind != kind:
+                close_list()
+                body.append(r"\begin{itemize}" if kind == "item" else r"\begin{enumerate}")
+                list_kind = kind
+            txt = mi.group(1) if mi else me.group(2)
+            body.append(r"\item " + inline(txt))
+            i += 1
+            continue
+
+        # ---- ordinary paragraph text ----------------------------------------
+        close_list()
+        para.append(inline(s))
+        i += 1
+
+    flush_para()
+    close_list()
+
+    # ---- post-processing: citations -----------------------------------------
+    body_txt = "\n".join(body)
+    for old, new in CITES:
+        if old in body_txt and new != old:
+            body_txt = body_txt.replace(old, new, 1)
+
+    return "\n".join(abstract), body_txt
+
+
+# ------------------------------------------------------------------------------
+# 5. Assemble
+# ------------------------------------------------------------------------------
+TITLE = r"""
+\title{%
+  \vspace{-2.2em}
+  {\LARGE\bfseries Financing the Thirteenth AHV Pension\\[0.15em]
+   without Taxing Work}\\[0.9em]
+  {\large A generational-accounting and overlapping-generations analysis\\
+   of non-wage, non-VAT instruments for the Swiss old-age insurance}\\[0.4em]
+}
+\author{%
+  Milan Nikolic\\[0.25em]
+  {\normalsize Independent Researcher}\\[0.15em]
+  {\normalsize\texttt{m\_nikolic@yahoo.com}}
+}
+\date{\small Working paper \textperiodcentered{} 30 November 2026}
+\maketitle
+"""
+
+
+def build_tex() -> str:
+    abstract, body = convert(MD)
+    doc = [PREAMBLE, TITLE]
+    if abstract.strip():
+        doc.append(r"\begin{abstract}")
+        doc.append(abstract.strip())
+        doc.append(r"\end{abstract}")
+    doc.append(r"\vspace{0.6em}")
+    doc.append(body)
+    doc.append(BIB)
+    doc.append(r"\end{document}")
+    return "\n\n".join(doc) + "\n"
+
+
+# ------------------------------------------------------------------------------
+# 6. Compile
+# ------------------------------------------------------------------------------
+def compile_pdf(keep: bool = False) -> int:
+    cmd = ["pdflatex", "-interaction=nonstopmode", "-halt-on-error",
+           "-file-line-error", os.path.basename(TEX)]
+    for run in (1, 2):
+        res = subprocess.run(cmd, cwd=PAPER, capture_output=True, text=True,
+                             errors="replace")
+        if res.returncode != 0:
+            log = os.path.join(PAPER, "ahv13_paper.log")
+            print("pdflatex failed on run %d" % run)
+            if os.path.exists(log):
+                txt = open(log, encoding="utf-8", errors="replace").read()
+                tail = txt[-4000:]
+                print("\n".join(
+                    l for l in tail.splitlines()
+                    if l.startswith("!") or "Error" in l or "l." in l or
+                    "LaTeX Warning" in l)[-3000:])
+            return res.returncode
+    if not keep:
+        for ext in (".aux", ".log", ".out"):
+            p = os.path.join(PAPER, "ahv13_paper" + ext)
+            if os.path.exists(p):
+                os.remove(p)
+    return 0
+
+
+def main() -> int:
+    try:
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    except Exception:
+        pass
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--keep", action="store_true")
+    args = ap.parse_args()
+
+    if not os.path.exists(MD):
+        print("source not found:", MD)
+        return 2
+    tex = build_tex()
+    with open(TEX, "w", encoding="utf-8", newline="\n") as f:
+        f.write(tex)
+    print("wrote %s (%d lines, %d chars)" % (TEX, tex.count("\n"), len(tex)))
+    rc = compile_pdf(keep=args.keep)
+    if rc == 0:
+        size = os.path.getsize(PDF)
+        pages = count_pages(PDF)
+        print("wrote %s (%d pages, %.0f kB)" % (PDF, pages, size / 1024))
+    return rc
+
+
+def count_pages(pdf: str) -> int:
+    try:
+        with open(pdf, "rb") as f:
+            data = f.read()
+        return len(re.findall(rb"/Type\s*/Page[^s]", data))
+    except Exception:
+        return -1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
