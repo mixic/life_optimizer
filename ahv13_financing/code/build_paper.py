@@ -294,6 +294,7 @@ FIGURES = {
     "Figure 10": ("fig:within", "fig10_within_cohort.png"),
     "Figure 11": ("fig:legalmap", "fig11_legal_map.png"),
     "Figure 12": ("fig:legalavail", "fig12_legal_availability.png"),
+    "Figure 13": ("fig:aidiv", "fig13_ai_dividend.png"),
 }
 
 

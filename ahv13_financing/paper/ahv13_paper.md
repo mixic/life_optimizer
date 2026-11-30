@@ -31,6 +31,11 @@ the paper reports that. Proposition 3 is the central result: under endogenous
 ceilings the admissible set is empty, and the only remaining condition is the
 retirement-age lever.
 
+A third channel of automation is then priced. Participation, complementarity and
+administration together yield a dividend of CHF 0.29 billion a year in 2035, or
+3.7 per cent of what the constraint requires: positive, untaxed and small, and
+smaller than the erosion it mitigates.
+
 The three constraints are then assembled into a single statement, Proposition 2: sustainability, non-burdening and electoral feasibility are jointly satisfiable if and only if either financing closes the gap at the current retirement age or the employment rate of the 60 to 67 band reaches the threshold that makes the retirement-age lever politically usable. The proposition identifies the quantity on which the impasse turns, and the paper reports the measured value of that quantity against the threshold.
 
 The paper is explicit that the non-burdening constraint is a *normative* choice, not a positive result of the analysis. The positive and the normative components are separated throughout, and each of the concluding claims is assigned to one of the two. The central contribution is not that the constraint can be satisfied; it is that its price, its incidence and its political aporia are made visible.
@@ -252,6 +257,26 @@ The automation scenario is implemented as a *relative* erosion of the wage-sum b
 $$W_t^{\text{auto}} = \frac{1-\alpha_t}{1-\alpha_0}\, W_t^{\text{official}}, \qquad (10)$$
 
 so that by 2100 the wage sum is 16.7 per cent below the official path. This is the formal counterpart of the premise that while automation raises output and can raise wages, it lowers the *share* of output that is contractually wage, and the AHV's contribution base is the share, not the level.
+
+**The three channels by which automation reaches the wage sum.** The labour-share
+channel above treats automation as substitution, and substitution is not the only
+channel. Three others are in the literature and in the debate, and they act on the
+wage sum rather than on the labour share. *Participation*: when automation takes over
+work that is unattractive, repetitive or physically damaging, the labour supply of the
+remaining workforce falls by less than the displacement, because the workers freed from
+that work were not willing to supply it at the going wage. *Complementarity*: where the
+technology amplifies rather than replaces human work, in care, teaching and advice, the
+productivity of the worker rises. *Administration*: the scheme's own operating costs
+fall. Writing $\delta_t$ for the displaced share of the wage bill, $\eta_U \in (0,1)$
+for the participation recovery, $\gamma$ for the complementarity elasticity and
+$\theta_C$ for the share of work that is complementary,
+
+$$\frac{W_t^{AI}}{W_t} = \big(1-\delta_t(1-\eta_U)\big)\big(1+\gamma\theta_C s_t\big),$$
+
+where $s_t$ is the automation progress index of (10). The dividend relative to full
+substitution is $\tau_t W_t[(\cdot) - (1-\delta_t)]$ plus the administrative saving. It
+is positive by construction and it is small, because the two recoveries are fractions
+of a loss rather than gains in their own right. Section 6.6 prices it.
 
 **This is the single most consequential assumption in the paper.** We therefore report every result under both the automation scenario and a counterfactual with a constant labour share.
 
@@ -512,6 +537,17 @@ The required revenue roughly triples. Mechanically this is the boomerang: a 16.7
 ![Figure 3](../figures/fig3_accounts_automation.png)
 
 **Figure 3.** (a) Generational accounts under the status quo. (b) Revenue required in 2035 under the two automation scenarios.
+
+**The AI dividend.** Priced on the calibration of Section 6.6, the three channels
+are worth CHF 0.29 billion per year in 2035 and CHF 4.4 billion by 2100, with a band
+of 0.15 to 0.43 in 2035 across the parameter ranges. That is 3.7 per cent of the
+2035 requirement of CHF 7.9 billion, and it is smaller than the ten per cent claimed
+in the public debate for a reason that is worth stating: the paper's labour-share
+path was calibrated on observed data, which already contain whatever participation
+and complementarity the past has delivered. What the dividend measures is the part
+that the historical path does *not* contain, and that part is small. The dividend
+does not offset the automation erosion; it is a mitigation of it, and the erosion
+remains the larger quantity by an order of magnitude.
 
 This is the paper's answer to the question the brief poses: the mineral oil tax enters the loop not as an automation-related base but as a rent base, and a rent base *does* break the loop in the narrow sense (revenue from fuel is insensitive to the labour supply response) but it breaks it only for the first two billion francs. Beyond that, only a base that grows with the automation gain can keep the contribution rate flat, and the only such base in the admissible set is capital income.
 
@@ -837,6 +873,48 @@ anything. The constructive finding of Section 6 is therefore conditional on
 assumption A8 in a stronger sense than that section originally claimed: not merely
 that the ceilings are declared, but that endogenising them reverses the verdict.
 
+
+### 6.6 The AI dividend and the existence condition
+
+The existence condition of Section 6.1 is an inequality between the required revenue
+and the maximum admissible yield. The AI dividend enters that inequality as a third
+term, and it is the only term that requires no tax at all.
+
+**Proposition 4 (the AI dividend).** *Let $\Delta^{AI}$ be the net annual effect of
+the three channels on the AHV balance. Then*
+
+$$\Delta^{AI} = \tau_t W_t\Big[\big(1-\delta_t(1-\eta_U)\big)\big(1+\gamma\theta_C s_t\big) - (1-\delta_t)\Big] + A^0\,\delta_A\,\theta_{AI},$$
+
+*which is positive whenever $\delta_t\eta_U + \gamma\theta_C s_t > 0$, that is,
+whenever participation or complementarity operates at all. The condition for the
+dividend to be positive is therefore not restrictive; the question is its size.*
+
+Calibrating $\eta_U = 0.30$, $\gamma = 0.20$, $\theta_C = 0.20$, $\theta_U = 0.25$,
+$\delta_A = 0.10$ and $\theta_{AI} = 0.50$ — each inside the range the literature
+supports and each declared rather than estimated — gives the path of Figure 13.
+
+**Corollary 3 (the size of the dividend).** *The dividend is CHF 0.29 billion per year
+in 2035, rising to CHF 4.4 billion by 2100, with a range of 0.15 to 0.43 in 2035
+across the parameter band. It is therefore 3.7 per cent of the 2035 financing
+requirement of CHF 7.9 billion, and it does not replace the capital-income levy,
+which supplies the whole of the requirement rather than a thirtieth of it.*
+
+**Corollary 4 (the link to the retirement age).** *If the removal of unattractive work
+raises the effective employment rate of the 60 to 67 band, the dividend also lowers
+the threshold $\bar e$ of Proposition 2. The mechanism is the one the paper needs,
+because the trilemma collapsed to that single condition: work that is less like an
+assembly line is work that the cohorts the lever touches are more willing to do.*
+
+![Figure 13](../figures/fig13_ai_dividend.png)
+
+**Figure 13.** The AI dividend under the base calibration and the parameter band, 2026–2100, CHF billion per year.
+
+The proposition should be read with its limit. The dividend is a fraction of a loss,
+not a source of revenue, and it is smaller than the uncertainty in the loss itself:
+the automation scenario moves the requirement by a factor of three, while the dividend
+moves it by four per cent. It is reported because a paper that models automation only
+as a threat has told half the story, and because the half it omits is the half the
+political debate is actually about.
 
 ### 6.5 The robustness region and the distance from emptiness
 
@@ -1217,7 +1295,9 @@ written to make, and it is the one the evidence supports: there is no financing
 solution, and there is only the retirement-age solution.
 
 The proposition is not a restatement of the obvious. It identifies the exact
-quantity that separates an impasse from a solution: the employment rate of the
+quantity that separates an impasse from a solution, and Corollary 4 adds a
+second: a dividend that makes the work of the 60 to 67 band more attractive
+lowers the threshold the condition is stated against. the employment rate of the
 60 to 67 band. Two configurations are consistent with the 2026 vote and lead in
 opposite directions. In the first, the cap on the capital-income levy binds at a
 rate below what financing alone requires and $e_{60\text{–}67}$ stays at 0.42; then
@@ -1347,6 +1427,15 @@ This paper has asked whether that gap can be closed without wage contributions a
 **The capital-income levy is the analytically correct instrument**, because it is the only admissible base that grows with the automation gain, and because it is the only instrument that breaks the boomerang rather than financing its consequences. Its marginal excess burden is an order of magnitude below that of a wage contribution. It is also the instrument with the least political track record, which cuts both ways.
 
 **The price of the constraint is front-loading.** Every feasible mix costs current and near-future cohorts 0.5–1.5 per cent of lifetime resources relative to a status quo that defers the adjustment. The constraint does not eliminate the burden; it transfers the burden from future cohorts to current owners of capital. That is a defensible choice, but it remains a choice, and the analysis has sought to make it visible rather than to present it as a technical result.
+
+**Automation is not only a threat.** It removes work that the workforce no longer
+wants to do, and it amplifies work that it does. The three channels of Section 6.6 are
+worth CHF 0.29 billion a year in 2035 and CHF 4.4 billion by 2100, which is 3.7 per
+cent of what the constraint requires. The dividend is real, it requires no tax, and it
+is small. It does not replace the capital-income levy. It does lower the threshold on
+the one condition the trilemma collapsed to, because work that is less like an
+assembly line is work that the cohorts the retirement-age lever touches are more
+willing to do.
 
 **The trilemma is the paper's central result.** Proposition 2 states the condition
 under which the three constraints hold together, and it is a condition on one

@@ -163,3 +163,32 @@ of Table 7 reports it.
 **What remains open.** WS5, WS9, WS10, WS12, WS14, WS15 and WS16. Of these, WS10 (the
 certainty equivalent) is the one that could change a ranking rather than a magnitude,
 and WS12 is the one the authors cannot substitute for.
+
+## Version 4.0 addendum: the AI dividend, and what the brief's own arithmetic gives
+
+The brief asks for three channels of automation, a proposition, and a calibration. They
+are in Section 3.3, Section 5.6, Section 6.6 (Proposition 4, Corollaries 3 and 4),
+Section 9.2 and the conclusions, with Figure 13.
+
+The result is smaller than the brief's Corollary 3 claims, and the reason matters. On
+the brief's own formula and a calibration inside its stated ranges, the dividend is
+CHF 0.29 billion a year in 2035, not 0.5, and 3.7 per cent of the requirement rather
+than ten. The gap comes from what is counted as the counterfactual. The paper's
+labour-share path was calibrated on observed data, which already contain whatever
+participation and complementarity the past delivered; the dividend can therefore only
+claim the part the historical path does not contain. Measured against full
+substitution the number is larger, but full substitution is not the policy question.
+
+The sign is not in doubt: participation and complementarity are fractions of a loss,
+so Proposition 4 holds whenever either operates, and that condition is almost
+vacuous. What the proposition establishes is the order of magnitude, and the order of
+magnitude is that the dividend does not substitute for the capital-income levy. It
+lowers the threshold in Proposition 2, which is the only condition the trilemma
+collapsed to, and that is its real contribution.
+
+The parameters are declared, not estimated: the participation recovery, the
+complementarity elasticity, and the displaced share are each taken from the middle of
+a range the literature supports. The band is 0.15 to 0.43 in 2035. A task-content
+adoption of the Acemoglu-Restrepo framework to the Swiss labour force would replace
+three declarations with three estimates, and it is the natural next step for this
+channel.
