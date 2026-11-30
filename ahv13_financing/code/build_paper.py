@@ -117,8 +117,21 @@ def inline(s: str) -> str:
     s = esc(s)
     s = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", s)
     s = re.sub(r"(?<!\*)\*([^*]+?)\*(?!\*)", r"\\emph{\1}", s)
+    s = re.sub(r"Figure\s+(\d+)([a-z]?)", figure_ref, s)
     s = re.sub(r"\x00(\d+)\x00", lambda m: math[int(m.group(1))], s)
     return s
+
+
+def figure_ref(m: "re.Match") -> str:
+    """
+    Turn a body reference "Figure N" into \\ref{...}, so that the number printed
+    in the PDF is the one LaTeX assigns and the Markdown number can never drift
+    from it.  "Figure 4a" becomes "Figure~\\ref{fig:retage}a".
+    """
+    key = "Figure %d" % int(m.group(1))
+    if key not in FIGURES:
+        raise SystemExit("body reference to a figure that is not in FIGURES: %r" % m.group(0))
+    return "Figure~\\ref{%s}%s" % (FIGURES[key][0], m.group(2))
 
 
 def strip_eq_number(s: str) -> str:
@@ -281,22 +294,29 @@ CITES = [
     ("Nieuwkoop", r"Nieuwkoop"),
 ]
 
+# Keyed by the number in the Markdown alt text.  The order of the values is the
+# order of appearance in the document, and the figure counter is checked against
+# it while parsing (see FIG_ORDER below), so a figure inserted out of sequence
+# fails the build instead of producing a paper with misnumbered exhibits.
 FIGURES = {
     "Figure 1": ("fig:fund", "fig1_fund_and_tau.png"),
     "Figure 2": ("fig:incidence", "fig2_incidence_revenue.png"),
     "Figure 3": ("fig:accounts", "fig3_accounts_automation.png"),
-    "Figure 4": ("fig:bc_tau", "fig4_bc_tau_paths.png"),
-    "Figure 5": ("fig:bc_cycle", "fig5_bc_cycle.png"),
-    "Figure 6": ("fig:bc_war", "fig6_bc_war_risk.png"),
-    "Figure 7": ("fig:retage", "fig7_retirement_age.png"),
-    "Figure 8": ("fig:support", "fig8_support_ratio.png"),
-    "Figure 9": ("fig:polmap", "fig9_political_map.png"),
-    "Figure 10": ("fig:within", "fig10_within_cohort.png"),
-    "Figure 11": ("fig:legalmap", "fig11_legal_map.png"),
-    "Figure 12": ("fig:legalavail", "fig12_legal_availability.png"),
-    "Figure 13": ("fig:aidiv", "fig13_ai_dividend.png"),
-    "Figure 14": ("fig:airent", "fig14_ai_rent_incidence.png"),
+    "Figure 4": ("fig:retage", "fig4_retirement_age.png"),
+    "Figure 5": ("fig:support", "fig5_support_ratio.png"),
+    "Figure 6": ("fig:within", "fig6_within_cohort.png"),
+    "Figure 7": ("fig:aidiv", "fig7_ai_dividend.png"),
+    "Figure 8": ("fig:airent", "fig8_ai_rent_incidence.png"),
+    "Figure 9": ("fig:bc_tau", "fig9_bc_tau_paths.png"),
+    "Figure 10": ("fig:bc_cycle", "fig10_bc_cycle.png"),
+    "Figure 11": ("fig:bc_war", "fig11_bc_war_risk.png"),
+    "Figure 12": ("fig:polmap", "fig12_political_map.png"),
+    "Figure 13": ("fig:legalmap", "fig13_legal_map.png"),
+    "Figure 14": ("fig:legalavail", "fig14_legal_availability.png"),
 }
+
+# Alt-text keys of the figures, in the order they were emitted.
+FIG_ORDER = []
 
 
 # ------------------------------------------------------------------------------
@@ -385,12 +405,47 @@ def heading(level: int, text: str) -> list[str]:
     return ["\\subsubsection{%s}" % t]
 
 
+TH_COUNTER = {"proposition": 0, "corollary": 0}
+EQ_COUNTER = [0]
+TABLE_COUNTER = [0]
+
+
+def display_equation(eq_text: str) -> list[str]:
+    """
+    Render one display equation.  A trailing \\qquad (n) tag means the Markdown
+    declares the number: the LaTeX counter is forced to it and the declaration is
+    checked against the order of appearance, so a numbered equation in the text can
+    never print under a different number than the one it is cited by.
+    """
+    eq = eq_text.strip()
+    m = re.search(r"\\(?:quad|qquad)\s*\(A?(\d+)\)\s*$", eq)
+    out = []
+    if m:
+        num = int(m.group(1))
+        expected = EQ_COUNTER[0] + 1
+        if num != expected:
+            raise SystemExit(
+                "equations are not numbered in order of appearance: expected (%d), "
+                "found (%d)" % (expected, num))
+        EQ_COUNTER[0] = num
+        eq = eq[:m.start()].rstrip()
+        out.append(r"\setcounter{equation}{%d}" % (num - 1))
+        env = "equation"
+    else:
+        env = "equation*"
+    short = len(eq) <= 95
+    out.append(r"\begin{%s}" % env if short else r"{\small\begin{%s}" % env)
+    out.append(eq)
+    out.append(r"\end{%s}" % env if short else r"\end{%s}}" % env)
+    return out
+
+
 def theorem_of(line: str):
     m = re.match(r"^\*\*(Proposition|Corollary)\s+(\d+)\s*\(([^)]*)\)\.\*\*\s*(.*)$",
                  line.strip())
     if not m:
         return None
-    return m.group(1).lower(), m.group(3), m.group(4)
+    return m.group(1).lower(), int(m.group(2)), m.group(3), m.group(4)
 
 
 def convert(md_path: str) -> tuple[str, str]:
@@ -481,6 +536,7 @@ def convert(md_path: str) -> tuple[str, str]:
                 body.append(r"\setcounter{equation}{0}")
                 body.append(r"\renewcommand{\theequation}{A\arabic{equation}}")
                 body.append("")
+                EQ_COUNTER[0] = 0
             body.extend(heading(level, title))
             body.append("")
             i += 1
@@ -508,13 +564,29 @@ def convert(md_path: str) -> tuple[str, str]:
             flush_para()
             close_list()
             key = mf.group(1).strip()
+            expected = "Figure %d" % (len(FIG_ORDER) + 1)
+            if key != expected:
+                raise SystemExit(
+                    "figures are not numbered in order of appearance: "
+                    "expected %r, found %r (line %d)" % (expected, key, i + 1))
+            FIG_ORDER.append(key)
             i += 1
             cap = ""
             while i < n and not lines[i].strip():
                 i += 1
             if i < n and lines[i].strip().startswith("**Figure"):
-                cap = re.sub(r"^\*\*Figure\s+\d+\.\*\*\s*", "", lines[i].strip())
+                # A caption may run over several lines; join them until the first
+                # blank line or the next block element, so that a wrapped caption
+                # is not cut off mid-sentence in the PDF.
+                cap_lines = [lines[i].strip()]
                 i += 1
+                while i < n:
+                    nxt = lines[i].strip()
+                    if not nxt or nxt.startswith("**") or nxt.startswith("!["):
+                        break
+                    cap_lines.append(nxt)
+                    i += 1
+                cap = re.sub(r"^\*\*Figure\s+\d+\.\*\*\s*", "", " ".join(cap_lines))
             body.append(figure_env(key, cap))
             body.append("")
             continue
@@ -528,14 +600,27 @@ def convert(md_path: str) -> tuple[str, str]:
                 if not is_table_sep(lines[i].strip()):
                     rows.append(cells(lines[i]))
                 i += 1
-            # a caption in the preceding paragraph?
+            # a caption in the preceding paragraph?  flush_para() leaves a blank
+            # separator behind, so the caption sits two slots up, not one.
             caption = ""
-            if body and re.match(r"^\\textbf\{Table\s+\d+\.", body[-1]):
+            tab = None
+            if body and body[-1] == "":
+                body.pop()
+            if body and re.match(r"^\\textbf\{Table\s+(\d+)\.", body[-1]):
+                tab = int(re.match(r"^\\textbf\{Table\s+(\d+)\.", body[-1]).group(1))
                 caption = re.sub(r"^\\textbf\{Table\s+\d+\.\s*", "", body[-1])
                 caption = caption.rstrip("}")
                 body.pop()
                 if body and body[-1] == "":
                     body.pop()
+            if tab is not None:
+                expected = TABLE_COUNTER[0] + 1
+                if tab != expected:
+                    raise SystemExit(
+                        "tables are not numbered in order of appearance: expected "
+                        "Table %d, found Table %d" % (expected, tab))
+                TABLE_COUNTER[0] = tab
+                body.append(r"\setcounter{table}{%d}" % (tab - 1))
             body.append(table_env(rows, caption))
             body.append("")
             continue
@@ -544,18 +629,7 @@ def convert(md_path: str) -> tuple[str, str]:
         if s.startswith("$$"):
             flush_para()
             close_list()
-            eq = s.strip("$").strip()
-            tag = re.search(r"\\qquad\s*\(A?\d+\)\s*$", eq)
-            numbered = tag is not None
-            if numbered:
-                eq = eq[:tag.start()].rstrip()
-            env = "equation" if numbered else "equation*"
-            short = len(eq) <= 95
-            body.append(r"\begin{%s}" % env if short
-                        else r"{\small\begin{%s}" % env)
-            body.append(eq)
-            body.append(r"\end{%s}" % env if short
-                        else r"\end{%s}}" % env)
+            body.extend(display_equation(s.strip("$").strip()))
             body.append("")
             i += 1
             continue
@@ -565,33 +639,53 @@ def convert(md_path: str) -> tuple[str, str]:
         if th:
             flush_para()
             close_list()
-            env, label, rest = th
+            env, num, label, rest = th
+            expected = TH_COUNTER[env] + 1
+            if num != expected:
+                raise SystemExit(
+                    "%ss are not numbered in order of appearance: expected %s %d, "
+                    "found %s %d (line %d)"
+                    % (env, env, expected, env, num, i + 1))
+            TH_COUNTER[env] = num
+            # Force the printed number to the one the Markdown declares, so that a
+            # numbered statement in the text always carries the number it is called
+            # by elsewhere in the paper.
+            body.append(r"\setcounter{%s}{%d}" % (env, num - 1))
             body.append(r"\begin{%s}[%s]" % (env, label))
-            if rest:
-                body.append(inline(rest))
             i += 1
-            while i < n and lines[i].strip() and not lines[i].strip().startswith("$$"):
-                body.append(inline(lines[i].strip()))
-                i += 1
-            # consume interleaved display equations
+            buf: list[str] = [rest] if rest else []
+
+            def flush_statement():
+                if buf:
+                    body.append(inline(" ".join(buf)))
+                    buf.clear()
+
             while i < n:
                 t = lines[i].strip()
                 if t.startswith("$$"):
-                    eq = strip_eq_number(t.strip("$").strip())
-                    body.append(r"\begin{equation*}")
-                    body.append(eq)
-                    body.append(r"\end{equation*}")
+                    flush_statement()
+                    body.extend(display_equation(t.strip("$").strip()))
                     i += 1
+                    # the statement continues after a display if, and only if, the
+                    # next block of prose is still part of it
                     while i < n and not lines[i].strip():
                         i += 1
-                    if i < n and not lines[i].strip().startswith("$$") \
-                            and not re.match(r"^[A-Z(]", lines[i].strip()):
-                        pass
                     continue
                 if not t:
+                    # A blank line ends the statement unless the next block is a
+                    # further numbered part of it, as in (i), (ii), (iii).
+                    j = i
+                    while j < n and not lines[j].strip():
+                        j += 1
+                    if j < n and lines[j].strip().startswith("*("):
+                        flush_statement()
+                        body.append(r"\par")
+                        i = j
+                        continue
                     break
-                body.append(inline(t))
+                buf.append(t)
                 i += 1
+            flush_statement()
             body.append(r"\end{%s}" % env)
             body.append("")
             continue

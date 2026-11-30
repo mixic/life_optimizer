@@ -45,7 +45,7 @@ short = {"Mineral oil reallocation": "Mineral oil\nreallocation",
          "VAT increase": "VAT increase",
          "Wage contribution": "Wage\ncontribution"}
 
-# ---------------------------------------------------------------- figure 11
+# ---------------------------------------------------------------- figure 13
 rows = ["amendment\nrequired", "double majority\nrequired", "feasibility\nscore (0-5)"]
 M = np.zeros((3, len(names)))
 for j, k in enumerate(names):
@@ -72,10 +72,10 @@ ax.set_title("Legal position of each instrument (green: no obstacle)", pad=8)
 fig.colorbar(im, ax=ax, shrink=0.75, ticks=[0, 0.5, 1],
              label="0 none, 0.5 contingent, 1 required")
 fig.tight_layout()
-fig.savefig(os.path.join(FIG, "fig11_legal_map.png"))
+fig.savefig(os.path.join(FIG, "fig13_legal_map.png"))
 plt.close(fig)
 
-# ---------------------------------------------------------------- figure 12
+# ---------------------------------------------------------------- figure 14
 avail = [D["availability"][k] for k in names]
 score = [L[k]["score"] for k in names]
 fig, ax = plt.subplots(figsize=(8.2, 3.2))
@@ -92,6 +92,6 @@ for b, v in zip(bars, avail):
 ax.set_title("Probability that the instrument can be used at all, "
              "given the contested readings and the required vote")
 fig.tight_layout()
-fig.savefig(os.path.join(FIG, "fig12_legal_availability.png"))
+fig.savefig(os.path.join(FIG, "fig14_legal_availability.png"))
 plt.close(fig)
-print("figures 11 and 12 written")
+print("figures 13 and 14 written")

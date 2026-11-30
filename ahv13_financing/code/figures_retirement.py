@@ -44,7 +44,7 @@ gap35 = [r["gap_2035"] for r in D["rows"]]
 g0 = [r["g0"] for r in D["rows"]]
 req = [r["required"] for r in D["rows"]]
 
-# ---------------------------------------------------------------- figure 7
+# ---------------------------------------------------------------- figure 4
 fig, ax = plt.subplots(1, 2, figsize=(9.4, 3.5))
 ax0b = ax[0].twinx()
 ax0b.plot(ages, gap35, "o-", color="#4c72b0",
@@ -77,10 +77,10 @@ ax[1].set_ylabel("instrument scale $\\lambda$")
 ax[1].set_title("(b) What the financing mix has to do")
 ax[1].legend(fontsize=7)
 fig.tight_layout()
-fig.savefig(os.path.join(FIG, "fig7_retirement_age.png"))
+fig.savefig(os.path.join(FIG, "fig4_retirement_age.png"))
 plt.close(fig)
 
-# ---------------------------------------------------------------- figure 8
+# ---------------------------------------------------------------- figure 5
 S = D["support"]
 fig, ax = plt.subplots(figsize=(6.8, 3.4))
 ax.plot(S["hist_years"], S["hist_vals"], "o-", color="#2b2b2b",
@@ -101,10 +101,10 @@ ax.set_title("The support ratio, 1960–2050")
 ax.legend(fontsize=7)
 ax.set_ylim(0.8, 5.4)
 fig.tight_layout()
-fig.savefig(os.path.join(FIG, "fig8_support_ratio.png"))
+fig.savefig(os.path.join(FIG, "fig5_support_ratio.png"))
 plt.close(fig)
 
-# ---------------------------------------------------------------- figure 9
+# ---------------------------------------------------------------- figure 12
 # Conditions, scored from the analysis: 2 = satisfied, 1 = conditional,
 # 0 = not satisfied.
 INSTRUMENTS = [
@@ -135,7 +135,7 @@ ax.set_title("Two constraints, and their intersection")
 fig.colorbar(im, ax=ax, shrink=0.6, ticks=[0, 1, 2],
              label="0 not met, 1 conditional, 2 met")
 fig.tight_layout()
-fig.savefig(os.path.join(FIG, "fig9_political_map.png"))
+fig.savefig(os.path.join(FIG, "fig12_political_map.png"))
 plt.close(fig)
 
-print("figures 7-9 written")
+print("figures 4, 5 and 12 written")

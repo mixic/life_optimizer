@@ -34,7 +34,7 @@ The dividend is therefore computed on two definitions and both are reported:
 Only D_net is a contribution to the financing gap, and it is the smaller of the
 two by an order of magnitude.
 
-Writes out/ai.json and Figure 13.
+Writes out/ai.json and Figure 7.
 """
 
 import json
@@ -131,11 +131,11 @@ def main():
     ax.set_title("The AI dividend: participation, complementarity, administration")
     ax.legend(fontsize=7)
     fig.tight_layout()
-    fig.savefig(os.path.join(FIG, "fig13_ai_dividend.png"))
+    fig.savefig(os.path.join(FIG, "fig7_ai_dividend.png"))
 
     with open(os.path.join(OUT, "ai.json"), "w", encoding="utf-8") as f:
         json.dump(dict(base=scen, required=req), f, indent=1)
-    print("wrote ai.json and Figure 13")
+    print("wrote ai.json and Figure 7")
 
 
 if __name__ == "__main__":

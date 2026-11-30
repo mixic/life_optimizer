@@ -35,7 +35,7 @@ third of its yield.  The substantive constraint of Section 3.5 is defined on
 workers, so the instrument that looks kinder to pensioners is the one that
 violates the constraint.
 
-Writes out/ai_rent.json and Figure 14.
+Writes out/ai_rent.json and Figure 8.
 """
 
 import json
@@ -130,11 +130,11 @@ def main():
     ax.set_title("Who pays: the same revenue, two incidence patterns")
     ax.legend(fontsize=7)
     fig.tight_layout()
-    fig.savefig(os.path.join(FIG, "fig14_ai_rent_incidence.png"))
+    fig.savefig(os.path.join(FIG, "fig8_ai_rent_incidence.png"))
 
     with open(os.path.join(OUT, "ai_rent.json"), "w", encoding="utf-8") as f:
         json.dump(dict(base=base, scenarios=scen), f, indent=1)
-    print("wrote ai_rent.json and Figure 14")
+    print("wrote ai_rent.json and Figure 8")
 
 
 if __name__ == "__main__":

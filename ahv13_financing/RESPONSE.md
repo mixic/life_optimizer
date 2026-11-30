@@ -24,7 +24,7 @@ modelled inheritance tax would burden heirs of working age modestly, so the excl
 is generous to the other mixes and does not affect the conclusion that no ranked mix
 meets a tolerance of 0.5 per cent.
 
-*Proposition 2 is now where it belongs.* It appears in the abstract, it is prepared
+*The trilemma is now where it belongs.* It appears in the abstract, it is prepared
 at the end of Section 5.9, and it is the first substantive claim in the conclusions.
 It was previously a nightcap after the comparative matrix.
 
@@ -77,7 +77,7 @@ The substantive non-burdening constraint is a **normative setting** of the princ
 not a positive result of the analysis. The paper's contribution is not that the
 constraint can be satisfied — at a tolerance of 0.5 per cent it cannot — but that its
 price (0.88 to 1.50 per cent of lifetime resources), its incidence (on pensioners, in
-five of six mixes) and its political aporia (Proposition 2, a condition on the
+five of six mixes) and its political aporia (Proposition 5, a condition on the
 employment rate of the 60 to 67 band) are made visible and quantified. Any reading of
 the paper that takes the constraint as a finding rather than as a premise is a
 misreading, and this paragraph exists to make that misreading harder.
@@ -109,7 +109,7 @@ specifications are estimated instead, and both fit within their standard errors.
 What the pair identifies is a verdict rather than a level. At the rate each instrument
 requires, the predicted yes share is 0.28 to 0.38 for the capital levy, 0.32 to 0.41
 for the wealth tax, and 0.44 to 0.48 for VAT, under the two specifications. No
-instrument commands a majority in either model. Proposition 3 therefore follows: the
+instrument commands a majority in either model. Proposition 2 therefore follows: the
 admissible set is politically empty, and the constructive result of Corollary 1 does
 not survive the endogenisation of the ceilings it depends on.
 
@@ -167,8 +167,8 @@ and WS12 is the one the authors cannot substitute for.
 ## Version 4.0 addendum: the AI dividend, and what the brief's own arithmetic gives
 
 The brief asks for three channels of automation, a proposition, and a calibration. They
-are in Section 3.3, Section 5.6, Section 6.6 (Proposition 4, Corollaries 3 and 4),
-Section 9.2 and the conclusions, with Figure 13.
+are in Section 3.3, Section 5.6, Section 6.5 (Proposition 3, Corollaries 3 and 4),
+Section 9.2 and the conclusions, with Figure 7.
 
 The result is smaller than the brief's Corollary 3 claims, and the reason matters. On
 the brief's own formula and a calibration inside its stated ranges, the dividend is
@@ -180,10 +180,10 @@ claim the part the historical path does not contain. Measured against full
 substitution the number is larger, but full substitution is not the policy question.
 
 The sign is not in doubt: participation and complementarity are fractions of a loss,
-so Proposition 4 holds whenever either operates, and that condition is almost
+so Proposition 3 holds whenever either operates, and that condition is almost
 vacuous. What the proposition establishes is the order of magnitude, and the order of
 magnitude is that the dividend does not substitute for the capital-income levy. It
-lowers the threshold in Proposition 2, which is the only condition the trilemma
+lowers the threshold in Proposition 5, which is the only condition the trilemma
 collapsed to, and that is its real contribution.
 
 The parameters are declared, not estimated: the participation recovery, the
@@ -193,6 +193,100 @@ adoption of the Acemoglu-Restrepo framework to the Swiss labour force would repl
 three declarations with three estimates, and it is the natural next step for this
 channel.
 
+## Version 5.1 addendum: the consistency pass, and the numbering behind it
+
+This round is not a new result. It removes a contradiction, and it fixes a class of
+handwork error that the review had begun to find and that ran further than the review
+saw. Proposition numbers in this log follow the paper as it now stands; where an earlier
+version numbered them differently, the mapping is trilemma 2 to 5, aporia 3 to 2, AI
+dividend 4 to 3, AI-attributable levy 5 to 4.
+
+**The contradiction is gone.** Section 11 said the AI-attributable profit tax was "not
+in the model", "not tested" and "described without being priced", while Sections 5.9 and
+6.6 modelled it, stated it as a proposition and priced it. The conclusions now report
+what the paper establishes: modelled and priced in Section 6.6, $\varepsilon^{*}$ from
+1.7 to 0.3 per cent of lifetime resources, a rate of 33 per cent against 2.2 on the
+wider base, an attribution that no Swiss statistic supports, and a majority capability
+that Appendix F cannot establish. The word "conjecture" is out of the paper. It was the
+residue of the draft in which the instrument genuinely was not modelled, and leaving it
+in would have been the one error a referee was certain to find.
+
+**Every numbered object now carries the number the text gives it.** This went further
+than the figure order the review caught, and three of the four were printing errors, not
+ordering preferences.
+
+*Figures.* Renumbered in order of appearance, 1 to 14, and the files renamed to match
+(fig1 to fig14). The AI-attributable figure moved from Section 5.9 to Section 6.6, where
+Proposition 4 formalises the instrument, so the incidence and the proposition that
+contains it now sit together and Section 5.9 prices only the six original mixes. In-text
+references are emitted as `\ref`, so a printed number can no longer disagree with the
+number in the source.
+
+*Propositions.* These were not merely out of order, they were printed one lower than
+they were called from Section 6.4 onward, because amsthm numbers by appearance and the
+Markdown declared the number it wanted. The trilemma was called Proposition 2 while
+appearing last. They are now in order of appearance: existence 1, aporia 2, AI dividend
+3, AI-attributable levy 4, trilemma 5. Every reference was remapped, including the
+conclusions, the abstract and the change log above.
+
+*Tables.* These had no LaTeX caption at all. The bold "Table n." line sat above the
+tabular as an ordinary paragraph, free to float away from its table across a page break.
+They now carry a real caption, with the counter forced to the declared number.
+
+*Equations.* Equation (3) was tagged with `\quad` rather than `\qquad`, so it was never
+numbered and every equation after it printed one lower than the text cited it. Fixed,
+and the counter is forced to the declared number.
+
+The build now fails if any of the four sequences is out of order. That is a guard rather
+than a fix, and it is the one part of this round that should outlive the round: the class
+of error the review found can no longer recur silently.
+
+**Corollary bodies leaked their asterisks.** Multi-line italic statements were converted
+one line at a time, so the opening and closing italic markers never met. The PDF printed
+literal asterisks around Corollaries 3 and 4, and parts (ii) and (iii) of the
+AI-attributable proposition fell outside the statement they belong to. Statements are now
+joined per paragraph, and a numbered part stays inside its environment.
+
+**The comparison of $\varepsilon^{*}$ is stated as what it is.** Both values come from
+the same partial-incidence accounting with the revenue held at CHF 5.0 billion, not from
+the overlapping-generations block, and the paper says so and explains why neither is
+comparable to the 1.18 of Table 6. The claim that the burden "switches to the worker" is
+also exactly knife-edge at the calibrated labour share: worker and pensioner bear 0.33
+per cent each, and the worker binds only for a labour-incidence share above 0.30. The
+paper now reports the fall in the maximum as the result and the identity of the binding
+type as a property of the incidence assumption. The review asked for "the burden shifts
+from pensioners to workers"; the paper says "moves off the pensioner", and the difference
+is deliberate.
+
+**The rate gap is fifteen, not six.** 33.3 against 2.2 per cent. The review's draft
+paragraph said six times, which is what 33 against 5.6 would be; the abstract, Section
+1.4, Proposition 4 and the conclusions all say fifteen.
+
+**Abstract and Section 1.4 carry Proposition 4.** One sentence in the abstract and a
+ninth contribution, which the review was right to miss: the most original instrument in
+the paper was not in the list of what the paper does. Section 3.4 pointed at Section 6.5
+for the evaluation of the variant; the evaluation is in 6.6, and the incidence split is
+cited where it is used.
+
+**Appendix F and Appendix G are in the document.** Table 14 sits in Appendix F, and the
+legal map of Appendix G refers to Figures 13 and 14, all checked in the built PDF rather
+than in the source. The review could not see them because its copy was truncated;
+nothing was missing.
+
+**What was deliberately not done.** Section 1.3 keeps equations (1) to (3). Moving them
+to Appendix A would renumber (4) to (16) and the A series and every citation to them, for
+a formatting gain; the derivation the review objected to, the amplification factor, is
+already in Appendix A.1, and Section 1.3 cites it rather than re-deriving it, a move made
+in the previous round. The introduction runs to under four pages of a 47-page paper. If
+the target journal imposes a shorter limit, the right cut is Section 1.1, not the
+mechanism.
+
+Two draft artefacts came out of the paper in the same pass, because they belong in this
+log and not in a submission: "Version 2.0 replaces the formal constraint" in the abstract
+and "Version 2.0 therefore reports" in Section 6.7 now read "The paper then replaces" and
+"The section therefore reports", and "the ceilings of the earlier version" is now simply
+the political ceilings.
+
 ## Scope note, moved out of the paper
 
 The following paragraph was Section 12 of the paper and is now here, because a change
@@ -200,7 +294,7 @@ log is not a section of a scientific argument.
 
 This paper states the non-burdening constraint on household outcomes rather than on the
 instrument set, prices it, assembles it with the sustainability and electoral
-constraints into the trilemma of Proposition 2, and reports that the constructive result
+constraints into the trilemma of Proposition 5, and reports that the constructive result
 does not survive the endogenisation of the political ceilings. It then prices a third
 automation channel, the AI dividend, which is positive and worth a thirtieth of the gap.
 The workstreams that remain open, with the reason each is open and the direction in

@@ -20,14 +20,14 @@ The certainty results are then submitted to a stochastic test. A companion Monte
 
 A second lever is then introduced, not as a financing source but as a structural parameter: the statutory retirement age. Each year of age is worth approximately CHF 2.2 billion in 2035 and CHF 70 billion in present value, which moves the break-even age to 66.1 and reduces the instrument scale every admissible mix requires by nine tenths. Because a later retirement age is majority-capable only if the labour market employs the cohort it touches, the three constraints of sustainability, non-burdening and electoral feasibility are assembled into a trilemma: their intersection is non-empty if and only if either the capital-income levy is available at the required rate or the employment rate of the 60 to 67 band reaches the threshold that makes the lever politically usable.
 
-Version 2.0 replaces the formal constraint with a substantive one, stated on the equivalent variation of working-age and retired households, and prices it. The price is between 0.9 and 1.5 per cent of lifetime resources for the household type that bears it, and at a tolerance of one half of one per cent the admissible set is empty. A result that inverts the framing of the debate follows: in five of the six admissible mixes the constraint binds on pensioners rather than on workers, because the instruments chosen to spare the active workforce fall on the capital income that the retired hold.
+The paper then replaces the formal constraint with a substantive one, stated on the equivalent variation of working-age and retired households, and prices it. The price is between 0.9 and 1.5 per cent of lifetime resources for the household type that bears it, and at a tolerance of one half of one per cent the admissible set is empty. A result that inverts the framing of the debate follows: in five of the six admissible mixes the constraint binds on pensioners rather than on workers, because the instruments chosen to spare the active workforce fall on the capital income that the retired hold.
 
-The political ceilings of the earlier version are then endogenised: the three
+The political ceilings are then endogenised: the three
 referendums of 2015, 2022 and 2026 are used to estimate a vote model, which does
 not identify the ceilings as a point but does identify their sign, and at the rates
 the sustainability constraint requires no instrument is predicted to command a
 majority. The constructive result therefore does not survive the endogenisation, and
-the paper reports that. Proposition 3 is the central result: under endogenous
+the paper reports that. Proposition 2 closes the constructive route: under endogenous
 ceilings the admissible set is empty, and the only remaining condition is the
 retirement-age lever.
 
@@ -36,7 +36,15 @@ administration together yield a dividend of CHF 0.29 billion a year in 2035, or
 3.7 per cent of what the constraint requires: positive, untaxed and small, and
 smaller than the erosion it mitigates.
 
-The three constraints are then assembled into a single statement, Proposition 2: sustainability, non-burdening and electoral feasibility are jointly satisfiable if and only if either financing closes the gap at the current retirement age or the employment rate of the 60 to 67 band reaches the threshold that makes the retirement-age lever politically usable. The proposition identifies the quantity on which the impasse turns, and the paper reports the measured value of that quantity against the threshold.
+A variant of the levy is then constructed and priced. Narrowing the base to the
+AI-attributable share of profit moves the constraint off the pensioner and cuts the
+maximum burden from 1.7 to 0.3 per cent of lifetime resources, but the rate that raises
+the required revenue on that base is 33 per cent against 2.2 per cent on the wider one,
+and what the pensioner no longer bears is borne by labour and by consumers. The variant
+is therefore a genuine improvement in incidence and a serious problem in administration,
+and it is reported as a conditional result rather than as a solution.
+
+The three constraints are then assembled into a single statement, Proposition 5: sustainability, non-burdening and electoral feasibility are jointly satisfiable if and only if either financing closes the gap at the current retirement age or the employment rate of the 60 to 67 band reaches the threshold that makes the retirement-age lever politically usable. The proposition identifies the quantity on which the impasse turns, and the paper reports the measured value of that quantity against the threshold.
 
 The paper is explicit that the non-burdening constraint is a *normative* choice, not a positive result of the analysis. The positive and the normative components are separated throughout, and each of the concluding claims is assigned to one of the two. The central contribution is not that the constraint can be satisfied; it is that its price, its incidence and its political aporia are made visible.
 
@@ -105,7 +113,7 @@ That last restriction is what makes the mechanism substantive rather than arithm
 higher contribution rate lowers the net wage, and hours supplied respond with elasticity
 $\eta$, so the base contracts again and the eventual adjustment exceeds the partial one:
 
-$$\alpha_t \uparrow \;\Rightarrow\; W_t \downarrow \;\Rightarrow\; \tau_t \uparrow \;\Rightarrow\; (1-\tau_t)w_t \downarrow \;\Rightarrow\; L_t \downarrow \;\Rightarrow\; W_t \downarrow \quad (3)$$
+$$\alpha_t \uparrow \;\Rightarrow\; W_t \downarrow \;\Rightarrow\; \tau_t \uparrow \;\Rightarrow\; (1-\tau_t)w_t \downarrow \;\Rightarrow\; L_t \downarrow \;\Rightarrow\; W_t \downarrow \qquad (3)$$
 
 The chain in (3) describes a fixed point rather than a sequence of independent
 steps, and the equilibrium response exceeds the partial one by the amplification
@@ -177,6 +185,12 @@ complementarity and administration, priced as a dividend of CHF 0.29 billion a y
 2035. It is positive, it requires no tax, and it is a thirtieth of what the constraint
 requires, which is the point: the AI channels mitigate the erosion without reversing
 it.
+
+9. A variant of the capital levy that narrows the base to the AI-attributable share of
+profit (Section 6.6, Proposition 4). It moves the constraint off the pensioner and cuts
+the maximum burden from 1.7 to 0.3 per cent of lifetime resources, at the cost of a rate
+fifteen times higher, 33 against 2.2 per cent, and of an attribution that no Swiss
+statistic supports.
 
 ---
 
@@ -298,9 +312,9 @@ automated production. Write $\Pi_t$ for corporate profit and $\pi^{AI}$ for the
 attributable share; the instrument raises $\theta^{AI}\pi^{AI}\Pi_t$ and the required
 rate is $\theta^{AI} = R/(\pi^{AI}\Pi_0)$. Unlike M4, which falls on the capital income
 of households and therefore on the retired, M4a is levied on firms and shifted. The
-incidence split of Section 5.9 assumes the empirical division: one third to labour, one
-third to consumers, the residual to shareholders, of whom the pension funds own a fifth.
-Section 6.5 evaluates it.
+incidence split used in Section 6.6 is the empirical division of a corporate income tax:
+one third shifted to labour, one third to consumers, the residual to shareholders, of
+whom the pension funds own a fifth. Section 6.6 states the proposition and prices it.
 
 Three modelling decisions deserve comment.
 
@@ -585,7 +599,7 @@ and Figure 4b translates the same information into what the financing mix would 
 to do: the scale $\lambda$ of every admissible mix collapses by roughly nine tenths
 at $R = 66$ and is zero at $R = 67$.
 
-![Figure 7](../figures/fig7_retirement_age.png)
+![Figure 4](../figures/fig4_retirement_age.png)
 
 **Figure 4.** (a) The current-account gap in 2035 (right axis) and the present-value gap $G_0$ (left) against the statutory retirement age, with the break-even marked. (b) The instrument scale each admissible mix requires at each age.
 
@@ -616,7 +630,7 @@ fell from about five in 1960 to three in 2025, and our demography puts the ratio
 (Figure 5). The fall is not a projection risk; it is the arithmetic of the cohorts
 already born.
 
-![Figure 8](../figures/fig8_support_ratio.png)
+![Figure 5](../figures/fig5_support_ratio.png)
 
 **Figure 5.** Contributors per pensioner, 1960–2025 (anchors from the public debate) and 2025–2050 under the paper's demography, with a scenario band rather than a probability interval.
 
@@ -641,9 +655,9 @@ household types and the tolerance at which the mix becomes admissible.
 | Mix | Workers | Pensioners | Worst type | $\varepsilon^{*}$ | Binding instrument | Distance to the ceiling |
 |---|---|---|---|---|---|---|
 | M2 MO + wealth | −0.94 % | −1.34 % | pensioner | 1.38 % | wealth | 90 % |
-| M3 MO + inheritance | not ranked | not ranked | — | — | inheritance | 86 % |
+| M3 MO + inheritance | not ranked | not ranked | n/a | n/a | inheritance | 86 % |
 | M4 MO + capital levy | −0.80 % | −1.15 % | pensioner | 1.18 % | capital | 73 % |
-| M6 MO + federal | −1.42 % | −1.29 % | worker | 1.50 % | — | — |
+| M6 MO + federal | −1.42 % | −1.29 % | worker | 1.50 % | n/a | n/a |
 | M7 MO + mixed | −0.60 % | −0.86 % | pensioner | 0.88 % | wealth | 37 % |
 | M8 capital only | −0.94 % | −1.34 % | pensioner | 1.38 % | capital | 85 % |
 
@@ -675,31 +689,14 @@ the pensioner most, which is the substantive version of the trade-off that Secti
 
 **At a tolerance of one half of one per cent, no mix is admissible.** The cheapest
 of the ranked mixes is the diversified instrument at 0.88 per cent of lifetime
-resources; the
-capital levy alone is at 1.18 and the federal contribution at 1.50. A tolerance of
+resources; the capital levy alone is at 1.18 and the federal contribution at 1.50. A
+tolerance of
 0.5 per cent, which is the value the brief suggests as an illustration, is met by
 the empty set. This is the paper's central answer to the question it was asked: the
 constraint, stated substantively rather than formally, **has a price**, and the
 price is between 0.9 and 1.5 per cent of lifetime resources for the household type
 that bears it. Whether that price is acceptable is not a question the model can
 answer; the model establishes only what it is.
-
-**The AI-attributable variant moves the constraint rather than evading it.** If the
-levy is narrowed to the AI-attributable share of profit, the pensioner burden falls by a
-factor of five, because the retired hold a fifth of the equity that receives profit
-rather than the two fifths of the capital-income base they hold under M4. But the
-burden does not vanish; it is shifted. Under the incidence split of Section 3.4,
-pensioners bear 8 per cent of the yield, shareholders 32, workers 30 and consumers 30.
-The constraint's maximum, which is what $\varepsilon^{*}$ measures, falls from 1.7 to
-0.3 per cent of lifetime resources, and the binding household type switches from the
-pensioner to the worker (Figure 14). That is a genuine improvement and it is not free:
-the instrument at the calibrated 20 per cent rate raises only 60 per cent of what M4
-raises, and closing the rest requires a rate of 33 per cent on a base of CHF 15 billion.
-
-![Figure 14](../figures/fig14_ai_rent_incidence.png)
-
-**Figure 14.** The same revenue under two incidence patterns: a levy on household
-capital income (M4) and a levy on AI-attributable profit (M4a).
 
 **Diversification buys admissibility, not efficiency.** The mixed instrument is the
 only one whose binding rate sits at 37 per cent of its ceiling, against 73 to 90 for
@@ -744,7 +741,7 @@ would raise the retired share further rather than lower it.
 
 
 The constraints priced here are not independent of the political one. Section 9.2
-assembles the three into Proposition 2, and the reader who wants the conclusion
+assembles the three into Proposition 5, and the reader who wants the conclusion
 of the exercise rather than its accounting should turn to it after this section.
 
 ### 5.10 Within-cohort incidence: the burden inside a generation
@@ -795,7 +792,7 @@ mechanism is measured and it is large enough to matter if the instrument mix cha
 percentage points of the poverty rate and 0.004 to 0.005 Gini points. The federal
 contribution leaves both essentially unchanged.
 
-![Figure 10](../figures/fig10_within_cohort.png)
+![Figure 6](../figures/fig6_within_cohort.png)
 
 **Figure 6.** (a) Within-cohort incidence by income quintile for the ranked mixes. (b) The capital-levy mix for households with and without children.
 
@@ -867,7 +864,7 @@ that assumption, and the test fails.
 
 ### 6.4 The political ceiling
 
-**Proposition 3 (the aporia under endogenous ceilings).** *Let $\bar\theta^{\text{pol}}$
+**Proposition 2 (the aporia under endogenous ceilings).** *Let $\bar\theta^{\text{pol}}$
 be the largest rate of an instrument at which the predicted yes share of
 Proposition F.1 reaches one half, estimated on the 2015, 2022 and 2026 referendums.
 Under either of the two specifications of Appendix F, and at the median-voter
@@ -890,7 +887,7 @@ removes the constructive result rather than confirming it.
 
 **This is the chapter's result.** The sequence matters, and it is the point at which this paper is least comfortable.
 Corollary 1 establishes that the admissible set is non-empty when the ceilings are
-taken as given. Proposition 3 shows that the ceilings which deliver that result lie
+taken as given. Proposition 2 shows that the ceilings which deliver that result lie
 above the level at which the measures command a majority, so that the set which
 survives the sustainability constraint is politically empty. Both statements are
 reported here rather than the more congenial of the two, because a paper that
@@ -906,7 +903,7 @@ The existence condition of Section 6.1 is an inequality between the required rev
 and the maximum admissible yield. The AI dividend enters that inequality as a third
 term, and it is the only term that requires no tax at all.
 
-**Proposition 4 (the AI dividend).** *Let $\Delta^{AI}$ be the net annual effect of
+**Proposition 3 (the AI dividend).** *Let $\Delta^{AI}$ be the net annual effect of
 the three channels on the AHV balance. Then*
 
 $$\Delta^{AI} = \tau_t W_t\Big[\big(1-\delta_t(1-\eta_U)\big)\big(1+\gamma\theta_C s_t\big) - (1-\delta_t)\Big] + A^0\,\delta_A\,\theta_{AI},$$
@@ -916,8 +913,8 @@ whenever participation or complementarity operates at all. The condition for the
 dividend to be positive is therefore not restrictive; the question is its size.*
 
 Calibrating $\eta_U = 0.30$, $\gamma = 0.20$, $\theta_C = 0.20$, $\theta_U = 0.25$,
-$\delta_A = 0.10$ and $\theta_{AI} = 0.50$ — each inside the range the literature
-supports and each declared rather than estimated — gives the path of Figure 13.
+$\delta_A = 0.10$ and $\theta_{AI} = 0.50$, each inside the range the literature
+supports and each declared rather than estimated, gives the path of Figure 7.
 
 **Corollary 3 (the size of the dividend).** *The dividend is CHF 0.29 billion per year
 in 2035, rising to CHF 4.4 billion by 2100, with a range of 0.15 to 0.43 in 2035
@@ -927,13 +924,13 @@ which supplies the whole of the requirement rather than a thirtieth of it.*
 
 **Corollary 4 (the link to the retirement age).** *If the removal of unattractive work
 raises the effective employment rate of the 60 to 67 band, the dividend also lowers
-the threshold $\bar e$ of Proposition 2. The mechanism is the one the paper needs,
+the threshold $\bar e$ of Proposition 5. The mechanism is the one the paper needs,
 because the trilemma collapsed to that single condition: work that is less like an
 assembly line is work that the cohorts the lever touches are more willing to do.*
 
-![Figure 13](../figures/fig13_ai_dividend.png)
+![Figure 7](../figures/fig7_ai_dividend.png)
 
-**Figure 13.** The AI dividend under the base calibration and the parameter band, 2026–2100, CHF billion per year.
+**Figure 7.** The AI dividend under the base calibration and the parameter band, 2026–2100, CHF billion per year.
 
 The proposition should be read with its limit. The dividend is a fraction of a loss,
 not a source of revenue, and it is smaller than the uncertainty in the loss itself:
@@ -942,9 +939,9 @@ moves it by four per cent. It is reported because a paper that models automation
 as a threat has told half the story, and because the half it omits is the half the
 political debate is actually about.
 
-### 6.6 The AI pension: Proposition 5
+### 6.6 The AI pension: Proposition 4
 
-**Proposition 5 (the AI-attributable profit tax).** *Let $\pi^{AI}$ be the share of
+**Proposition 4 (the AI-attributable profit tax).** *Let $\pi^{AI}$ be the share of
 profit attributable to automated production, $\theta^{AI}$ the rate on it, and let a
 profit tax be shifted with shares $\lambda_L$ to labour, $\lambda_C$ to consumers and
 $1-\lambda_L-\lambda_C$ to shareholders, of whom pension funds hold $\phi$.*
@@ -956,27 +953,69 @@ income.*
 
 *(ii) Its $\varepsilon^{*}$ is lower than M4's whenever the burden it shifts onto
 labour and consumers is small enough, relative to their resources, that the maximum over
-household types falls. At the calibrated shares it does: $\varepsilon^{*}$ is 0.3 per
-cent against 1.7, and the binding household type switches from the pensioner to the
-worker.*
+household types falls. At the calibrated shares it does: $\varepsilon^{*}$ falls from
+1.7 per cent to 0.3, and the pensioner ceases to be the household type on which the
+constraint binds.*
 
 *(iii) It is majority-capable only if the predicted support for a tax on the machines
 is higher than for a tax on capital, which the model of Appendix F cannot establish,
 because support there is driven by measured burden and the burden is now spread.*
 
+The two values that part (ii) compares are like for like. The 1.7 per cent is the
+capital levy at the 2.2 per cent rate at which it carries the 2035 requirement on its
+own; the 0.3 per cent is the AI-attributable levy at the 33 per cent rate at which it
+does the same; and both are computed in the same partial-incidence accounting with the
+revenue held at CHF 5.0 billion. Neither is an output of the overlapping-generations
+block, and they should therefore not be read against Table 6, where the same instrument
+appears inside the mineral oil mix, at the reference rate of 1 per cent and with the
+reallocation covering part of the requirement, and where $\varepsilon^{*} = 1.18$. Both
+valuations hold the revenue fixed and change only the base: CHF 15 billion against one
+roughly fifteen times larger, which is where the factor of fifteen between the two
+required rates comes from.
+
+**The variant moves the constraint rather than evading it.** If the levy is narrowed to
+the AI-attributable share of profit, the pensioner burden falls by a factor of five,
+because the retired hold a fifth of the equity that receives profit rather than the two
+fifths of the capital-income base they hold under M4. But the burden does not vanish; it
+is shifted. Under the incidence split of Section 3.4, pensioners bear 8 per cent of the
+yield, shareholders 32, workers 30 and consumers 30, and the maximum over household
+types, which is what $\varepsilon^{*}$ measures, falls from 1.7 to 0.3 per cent of
+lifetime resources (Figure 8).
+
+The identity of the worst-off type is a property of the incidence assumption rather than
+a result of the calibration. At the calibrated labour share the worker and the pensioner
+bear 0.33 per cent each, so the constraint binds on both: the worker is the binding type
+for a labour-incidence share at or above 0.30 and the pensioner below it, and the
+calibrated split sits exactly on that boundary. What the calibration does establish is
+the fall in the maximum, and it survives the parameter band, with $\varepsilon^{*}$
+between 0.3 and 0.5 per cent across the three scenarios against 1.7 for M4. The fall
+comes from the size of the groups over which the burden is spread, not from the way it is
+divided between them.
+
+The improvement is real and it is not free. The base-case rate of 20 per cent
+raises CHF 3.0 billion of the CHF 5.0 billion that M4 raises, and the rate that raises
+the whole of it on this base is 33 per cent: fifteen times the rate that raises it on the
+wider one.
+
+![Figure 8](../figures/fig8_ai_rent_incidence.png)
+
+**Figure 8.** The same revenue under two incidence patterns: a levy on household
+capital income (M4) and a levy on AI-attributable profit (M4a).
+
 The proposition is the honest form of a claim that is usually made without the third
-part. The AI-attributable variant does escape the pensioner constraint, and it does so
-by spreading the burden over three groups whose combined resources are larger than the
-retired's, which is why the maximum falls. But it reaches the workers, whom M4 does not
-reach at all, and it requires a rate of 33 per cent to raise what a rate of 2.2 per cent
-raises on the wider base. It is a genuine improvement in incidence and a serious
-problem in administration, and the paper reports both rather than choosing.
+part. The AI-attributable variant does escape the pensioner constraint, by spreading the
+burden over three groups whose combined resources are larger than the retired's. But it
+reaches the workers, whom M4 does not reach at all; it needs a rate fifteen times higher
+to raise the same revenue; and the attribution on which that rate is levied is the part
+of the calculation that no Swiss statistic supports. It is a genuine improvement in
+incidence and a serious problem in administration, and the paper reports both rather than
+choosing.
 
 ### 6.7 The robustness region and the distance from emptiness
 
 Proposition 1 is a statement about emptiness, and emptiness is a knife-edge
 property: a set can be non-empty and yet be one percentage point of political
-tolerance away from vanishing. Version 2.0 therefore reports the *distance* as well
+tolerance away from vanishing. The section therefore reports the *distance* as well
 as the sign. Write the admissible set at retirement age 65 as
 $\mathcal{F} = \{\theta : G_0(\theta) \le 0,\ \theta \le \bar\theta,\ \Delta EV \ge -\bar\varepsilon\}$
 and let the margin of a mix be the smaller of its political and its incidence
@@ -1089,15 +1128,15 @@ much as of the shock process.
 
 The oil price is where the conflict process becomes visible. Its median in 2050 is
 78 dollars, its ninety-fifth percentile 115, and the distribution carries a right
-tail beyond 170 in the war years (Figure 8b). Because the duty is specific rather
+tail beyond 170 in the war years (Figure 10b). Because the duty is specific rather
 than ad valorem, a price spike raises the yield of the mineral oil tax in nominal
 terms while depressing the volume through the demand elasticity of $-0.8$; the two
 effects partly offset, which is why the mineral oil instrument is volatile but not
 procyclical.
 
-![Figure 4](../figures/fig4_bc_tau_paths.png)
+![Figure 9](../figures/fig9_bc_tau_paths.png)
 
-**Figure 7.** The contribution rate required under each financing strategy, median path over 4,000 draws. The status quo begins to adjust in 2037; the capital-income levy holds the statutory rate until 2053.
+**Figure 9.** The contribution rate required under each financing strategy, median path over 4,000 draws. The status quo begins to adjust in 2037; the capital-income levy holds the statutory rate until 2053.
 
 ### 7.3 The strategies under uncertainty
 
@@ -1125,7 +1164,7 @@ propensities reaches aggregate demand.
 
 *Second*, the ranking of instruments is unchanged, and the capital-income levy
 remains the only instrument that both delays the adjustment and improves its
-incidence (Figure 7). It holds the statutory rate until 2053 where the status quo gives way in
+incidence (Figure 9). It holds the statutory rate until 2053 where the status quo gives way in
 2037, and it is the only strategy under which the bottom quintile loses less than
 the top. VAT is regressive in the same direction the certainty analysis predicted,
 and is the only strategy that raises the poverty rate.
@@ -1140,9 +1179,9 @@ substitute for public financing. It is not: the household-saving strategy leaves
 fund at the floor and the adjustment probability at 100 per cent, while lowering the
 level of output through the demand channel.
 
-![Figure 5](../figures/fig5_bc_cycle.png)
+![Figure 10](../figures/fig10_bc_cycle.png)
 
-**Figure 8.** (a) Distribution of Swiss real GDP growth over 4,000 paths, 2026–2075. (b) Distribution of the oil price in 2050, with the conflict-driven right tail.
+**Figure 10.** (a) Distribution of Swiss real GDP growth over 4,000 paths, 2026–2075. (b) Distribution of the oil price in 2050, with the conflict-driven right tail.
 
 ### 7.4 The incidence of risk
 
@@ -1176,9 +1215,9 @@ not insure against the second.
 | Baseline | 25.9 % | 0.67 % | 1.46 % | 0.38 % | 29.2 | 76.9 |
 | High | 71.0 % | 2.70 % | 1.27 % | 0.09 % | 27.5 | 80.4 |
 
-![Figure 6](../figures/fig6_bc_war_risk.png)
+![Figure 11](../figures/fig11_bc_war_risk.png)
 
-**Figure 9.** Conflict risk and its transmission: the probability of at least one war year, mean growth, and the AHV fund in 2050, under the three regimes of Table 10.
+**Figure 11.** Conflict risk and its transmission: the probability of at least one war year, mean growth, and the AHV fund in 2050, under the three regimes of Table 10.
 
 ### 7.5 What the extension establishes
 
@@ -1318,7 +1357,7 @@ places it, outside what the model can adjudicate.
 The results of Sections 5 to 7 can now be assembled into a single statement about
 the three constraints: sustainability, non-burdening, and majority-capability.
 
-**Proposition 2 (the trilemma).** *Let $R^{*}(\bar e)$ be the smallest retirement
+**Proposition 5 (the trilemma).** *Let $R^{*}(\bar e)$ be the smallest retirement
 age at which the present-value gap is non-positive, and let $\Lambda$ be the maximum
 admissible yield of the financing instruments at their political ceilings. Under
 A1–A8 and the referendum condition $M(x)$, the set*
@@ -1341,7 +1380,7 @@ inequality is slackened by the lever. The lever is available only if the third t
 of $M(x)$ holds. If it does not, $R = 65$ and the inequality must be met by
 financing, which is condition (i). $\square$
 
-Proposition 2 was stated under the declared ceilings of A8, and Proposition 3
+Proposition 5 was stated under the declared ceilings of A8, and Proposition 2
 removes them. Under endogenous ceilings the maximum admissible yield $\Lambda$ falls
 below $R^{*}(65)$, so **condition (i) is never satisfied**: no financing mix closes
 the gap at the statutory retirement age. The trilemma therefore collapses to a
@@ -1351,10 +1390,10 @@ written to make, and it is the one the evidence supports: there is no financing
 solution, and there is only the retirement-age solution.
 
 The proposition is not a restatement of the obvious. It identifies the exact
-quantity that separates an impasse from a solution, and Corollary 4 adds a
-second: a dividend that makes the work of the 60 to 67 band more attractive
-lowers the threshold the condition is stated against. the employment rate of the
-60 to 67 band. Two configurations are consistent with the 2026 vote and lead in
+quantity that separates an impasse from a solution, the employment rate of the 60 to
+67 band, and Corollary 4 adds a second: a dividend that makes the work of that band more
+attractive lowers the threshold against which the condition is stated. Two
+configurations are consistent with the 2026 vote and lead in
 opposite directions. In the first, the cap on the capital-income levy binds at a
 rate below what financing alone requires and $e_{60\text{–}67}$ stays at 0.42; then
 $\mathcal{F}^{\ast}$ is empty and the impasse is not a failure of political will but
@@ -1363,7 +1402,7 @@ raises $e_{60\text{–}67}$ above $\bar e$, and the lever becomes available at a
 political price that is measurable against the instrument menu rather than in
 addition to it.
 
-Figure 9 places the instruments on that map. Only the capital-income levy and the
+Figure 12 places the instruments on that map. Only the capital-income levy and the
 mineral oil reallocation reach the intersection, and both conditionally: the levy
 because no vote has tested it, the reallocation because Article 86 may require an
 amendment. Everything that is unambiguously efficient is politically blocked, and
@@ -1372,18 +1411,18 @@ retirement-age lever is the only element that changes the shape of the map rathe
 than the position of a point on it, and it does so only through a labour-market
 variable that no financing instrument can move.
 
-![Figure 9](../figures/fig9_political_map.png)
+![Figure 12](../figures/fig12_political_map.png)
 
-**Figure 10.** The two constraints and their intersection. A mark of $\checkmark$ means the condition is met, $\sim$ that it is conditional, and $\times$ that it is not.
+**Figure 12.** The two constraints and their intersection. A mark of $\checkmark$ means the condition is met, $\sim$ that it is conditional, and $\times$ that it is not.
 
 ### 9.3 Legal availability, and how much of the uncertainty it explains
 
 The legal position of each instrument is assessed in Appendix G. Two results from
 it belong here, because they bound the economic analysis from outside.
 
-![Figure 11](../figures/fig11_legal_map.png)
+![Figure 13](../figures/fig13_legal_map.png)
 
-**Figure 11.** The legal position of each instrument: whether an amendment of the
+**Figure 13.** The legal position of each instrument: whether an amendment of the
 Constitution is required, whether a double majority follows, and the feasibility
 score of Appendix G.
 
@@ -1402,11 +1441,11 @@ reading of Article 86 and requires an amendment under the broad one; the
 capital-income levy is ordinary legislation if it sits inside the existing direct
 federal tax and an amendment if it is a separate tax. Under the readings declared in
 Appendix G, the probability that each is available at all is 0.70 and 0.73
-(Figure 12).
+(Figure 14).
 
-![Figure 12](../figures/fig12_legal_availability.png)
+![Figure 14](../figures/fig14_legal_availability.png)
 
-**Figure 12.** The probability that an instrument can be used at all, combining the
+**Figure 14.** The probability that an instrument can be used at all, combining the
 contested readings with the referendum evidence of Appendix F.
 
 The consequence for the rest of the paper is a matter of which uncertainty dominates.
@@ -1441,7 +1480,7 @@ The margin is thin, and it is worth being precise about how thin. Under the rest
 
 We state the limitations plainly, because the credibility of the numbers depends on it.
 
-1. **The wage is exogenous.** The small-open-economy assumption means that the model cannot capture the general-equilibrium effect of a capital-income levy on domestic wages. In a closed economy, part of the levy would be shifted to labour through a lower capital stock (the empirical literature on corporate-tax incidence suggests 40–50 per cent). That channel would *weaken* the case for the capital levy, because part of its burden would land on the active workforce, the very group the constraint protects. Our estimates should therefore be read as an upper bound on the levy's attractiveness.
+1. **The wage is exogenous.** The small-open-economy assumption means that the model cannot capture the general-equilibrium effect of a capital-income levy on domestic wages. In a closed economy, part of the levy would be shifted to labour through a lower capital stock (the empirical literature on corporate-tax incidence suggests 40–50 per cent). That channel would *weaken* the case for the capital levy, because part of its burden would land on the active workforce, the very group the constraint protects. Our estimates should therefore be read as an upper bound on the levy's attractiveness. The AI-attributable variant of Section 6.6 is the exception in which the channel is used rather than excluded: its incidence is imported from that literature as a declared split rather than solved in the model, which is why the burden it places on workers is a scenario and not a simulation output.
 
 2. **The capital and wealth bases are under-predicted.** The OLG's household wealth (CHF 1.8 trn) is well below the national-accounts figure (CHF 4.9 trn), because the model has no funded pensions and no housing. We restore fiscal consistency by choosing effective rates that reproduce the statutory revenue, but the distortions are then measured on a smaller base. The direction of the bias is to *understate* the excess burden of capital and wealth taxes.
 
@@ -1493,31 +1532,36 @@ the one condition the trilemma collapsed to, because work that is less like an
 assembly line is work that the cohorts the retirement-age lever touches are more
 willing to do.
 
-**A variant this paper does not model is the AI-attributable profit tax.** Levying the
-surcharge on the part of profit that can be attributed to automated production, rather
-than on capital income generally, is in principle the most attractive member of the
-family. It reaches only the fraction of the capital base that automation creates, so it
-binds the substantive constraint less strongly than M4; its incidence on pension funds,
-which hold a large share of Swiss corporate equity, is not zero, but it is smaller than
-under a general levy; and it would satisfy the existence condition if the
-AI-attributable share of profit were large enough to carry the required revenue at a
-rate below the ceiling. That last clause is a condition, not a finding. The paper does
-not test it, and the instrument is not in the model.
+**The AI-attributable profit tax improves the incidence of the levy and worsens its
+administration.** Levying the surcharge on the part of profit attributable to automated
+production, rather than on capital income generally, is modelled and priced in Section
+6.6 rather than asserted, and it does what the family of capital instruments was supposed
+to do: it moves the constraint off the pensioner. The retired hold a fifth of the equity
+that receives profit rather than the two fifths of the capital-income base they hold
+under M4, so the burden the pensioner carries falls by a factor of five and
+$\varepsilon^{*}$ falls from 1.7 to 0.3 per cent of lifetime resources (Proposition 4).
 
-Two obstacles are decisive with the data available, and they are the reason it is
-reported as a conjecture. The attribution is not precisely possible: no Swiss
+The relief is real, and it is not an escape from the arithmetic. The burden that leaves
+the pensioner lands on labour and on consumers: the base-case rate of 20 per cent raises
+CHF 3.0 billion of the CHF 5.0 billion that the wider levy raises, the rate that raises
+the whole of it on this base is 33 per cent against 2.2 per cent on the wider one, and
+the household type on which the constraint binds is the worker for any labour-incidence
+share above the calibrated 0.30. The attribution is also the weak point: no Swiss
 statistic separates the part of profit attributable to automated production from the
-part attributable to everything else, and any split will be contested by the firms that
-pay it. And the political attractiveness is an argument about visibility rather than
-about support. A burden that cannot be attributed is also a burden that cannot be
-campaigned against, which is exactly the kind of effect that the vote model of
-Appendix F can neither rule in nor rule out: it predicts support from measured burden,
-and an unmeasurable burden is outside its domain. The AI-attributable profit tax is
-therefore a promising but insufficient building block. It is listed here as a
-conjecture, and it is the one place in this paper where a plausible instrument is
-described without being priced.
+part attributable to everything else, so the base on which the higher rate is levied is a
+declared assumption and not a measurement. And majority capability is not established.
+The vote model of Appendix F predicts support from measured burden, and a burden spread
+over workers, consumers and shareholders is not the burden that model was estimated on;
+whether a tax on the machines commands a majority is therefore a question the paper
+leaves open rather than one it answers in the negative.
 
-**The trilemma is the paper's central result.** Proposition 2 states the condition
+The variant is consequently the most promising building block the paper has identified,
+and not a solution to the problem it set out to solve. It is reported as a conditional
+result, priced on assumptions that are stated, and the condition under which it would
+become the preferred instrument is visible: an attributable share large enough to carry
+the requirement at a rate a referendum would accept.
+
+**The trilemma is the paper's central result.** Proposition 5 states the condition
 under which the three constraints hold together, and it is a condition on one
 observable: the employment rate of the 60 to 67 band, measured at approximately
 0.42 against a threshold of 0.60. The impasse that the 2026 vote is usually read as
@@ -1527,12 +1571,14 @@ electorate cannot.
 
 **And the constraint is not the objective.** The formal non-burdening constraint (no increase in wage contributions, no increase in VAT) is not the same thing as protecting the active workforce and families. A mineral oil surcharge satisfies the letter of the constraint while hitting the same households in their weekly budget. If the substantive objective is to protect families and workers, the admissible set shrinks to the capital-based instruments, and the political problem becomes harder rather than easier.
 
-The reform outline that the Federal Council intends to present in the first quarter of 2027 will be assessed by whether it acknowledges these trade-offs. The space of solutions is non-empty under the declared ceilings of A8. Under the
-ceilings that a simple vote model implies, it is empty. The trilemma is the
-condition under which it could be escaped, and the trilemma has collapsed to a
-single term: the retirement-age lever, and the employment rate of the 60 to 67 band
-that makes the lever politically usable. That is the paper's central result, and it
-is a statement about a labour-market variable rather than about a tax.
+The reform outline that the Federal Council intends to present in the first quarter of
+2027 will be assessed by whether it acknowledges these trade-offs. The space of
+solutions is non-empty under the declared ceilings of A8; under the ceilings that the
+vote model implies it is empty; and the trilemma is the condition under which it could
+be escaped. That condition has collapsed to a single term, the retirement-age lever and
+the employment rate of the 60 to 67 band that makes the lever politically usable. It is
+a statement about a labour-market variable rather than about a tax, which is what the
+paper's answer to the question it was asked amounts to.
 
 ---
 
@@ -1831,6 +1877,6 @@ means no obstacle beyond an ordinary statute, 4 means an ordinary statute with a
 contested competence, 2 means available only under an interpretation that is itself
 contested, and 1 means an amendment that the record has already rejected.
 
-The scores are in Table 12 and Figure 11. They are the weakest numbers in the paper,
+The scores are in Table 12 and Figure 13. They are the weakest numbers in the paper,
 and they are reported because a binary "legal / illegal" would be false and a
 qualitative paragraph would be unfalsifiable.

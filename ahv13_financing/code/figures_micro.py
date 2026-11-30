@@ -15,7 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 # -*- coding: utf-8 -*-
-"""Figure 10: within-cohort incidence by income quintile and household type."""
+"""Figure 6: within-cohort incidence by income quintile and household type."""
 
 import json
 import os
@@ -65,5 +65,5 @@ ax[1].set_ylabel("equivalent variation, % of income")
 ax[1].set_title("(b) Household type: the capital levy mix")
 ax[1].legend(fontsize=7)
 fig.tight_layout()
-fig.savefig(os.path.join(FIG, "fig10_within_cohort.png"))
-print("figure 10 written")
+fig.savefig(os.path.join(FIG, "fig6_within_cohort.png"))
+print("figure 6 written")

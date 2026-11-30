@@ -37,7 +37,7 @@ Household type matters because a family with children spends a larger share of
 its budget on fuel and food and has a lower income per adult.  The adjustment is
 a declared multiplier, not an estimate.
 
-Writes out/micro.json and the data for Figure 10.
+Writes out/micro.json and the data for Figure 6.
 """
 
 import json
