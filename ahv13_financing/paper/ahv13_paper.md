@@ -16,11 +16,11 @@ Four results carry the argument. First, the mineral oil reallocation is **necess
 
 We state a formal existence proposition: under assumptions A1–A8 the set of admissible financing mixes satisfying both the non-burdening and the sustainability constraint is non-empty, and it is characterised by a single inequality relating the required permanent revenue to the maximum yield of the capital-based instruments at their political ceilings; when the mineral oil reallocation is capped at its legal maximum and the capital-income levy is capped at 3 per cent, the set is empty in the automation scenario if the inheritance tax is also politically capped at the 2015 proposal level. The intersection of "economically efficient" and "politically feasible" is therefore non-empty but thin, and it hinges on an instrument, the capital-income levy, that has never been on a Swiss ballot.
 
-The certainty results are then submitted to a stochastic test. A companion Monte Carlo simulation of the Swiss economy (4,000 paths over 2026–2075, driven by a world cycle, an oil price and a three-state conflict process) reproduces the ranking of instruments and the distributional ordering, and isolates the one dimension on which the world dominates: in a high-conflict regime mean growth falls from 1.51 to 1.27 per cent while the median pension fund in 2050 moves by CHF 2 billion, because the reserve buffer absorbs the cycle and the adjustment is timed by demography rather than by the business cycle.
+The certainty results are then submitted to a stochastic test. A Monte Carlo simulation of the Swiss economy (4,000 paths over 2026–2075, driven by a world cycle, an oil price and a three-state conflict process) reproduces the ranking of instruments and the distributional ordering, and isolates the one dimension on which the world dominates: in a high-conflict regime mean growth falls from 1.51 to 1.27 per cent while the median pension fund in 2050 moves by CHF 2 billion, because the reserve buffer absorbs the cycle and the adjustment is timed by demography rather than by the business cycle.
 
 A second lever is then introduced, not as a financing source but as a structural parameter: the statutory retirement age. Each year of age is worth approximately CHF 2.2 billion in 2035 and CHF 70 billion in present value, which moves the break-even age to 66.1 and reduces the instrument scale every admissible mix requires by nine tenths. Because a later retirement age is majority-capable only if the labour market employs the cohort it touches, the three constraints of sustainability, non-burdening and electoral feasibility are assembled into a trilemma: their intersection is non-empty if and only if either the capital-income levy is available at the required rate or the employment rate of the 60 to 67 band reaches the threshold that makes the lever politically usable.
 
-The paper then replaces the formal constraint with a substantive one, stated on the equivalent variation of working-age and retired households, and prices it. The price is between 0.9 and 1.5 per cent of lifetime resources for the household type that bears it, and at a tolerance of one half of one per cent the admissible set is empty. A result that inverts the framing of the debate follows: in five of the six admissible mixes the constraint binds on pensioners rather than on workers, because the instruments chosen to spare the active workforce fall on the capital income that the retired hold.
+A substantive constraint is then imposed alongside the formal one, stated on the equivalent variation of working-age and retired households. Its price is between 0.9 and 1.5 per cent of lifetime resources for the household type that bears it, and at a tolerance of one half of one per cent the admissible set is empty. A result that inverts the framing of the debate follows: in five of the six admissible mixes the constraint binds on pensioners rather than on workers, because the instruments chosen to spare the active workforce fall on the capital income that the retired hold.
 
 The political ceilings are then endogenised: the three
 referendums of 2015, 2022 and 2026 are used to estimate a vote model, which does
@@ -66,7 +66,7 @@ The fiscal consequence is immediate and mechanical. The first thirteenth pension
 
 A financing reform can be built on four families of instruments: wage contributions (*Lohnbeiträge*), consumption taxes (*Mehrwertsteuer*), general federal revenue (the federal contribution, currently 20.2 per cent of expenditure), or new earmarked bases. The first two are the standard repertoire, and they are exactly the two that the political process has just used and lost. The third is an accounting identity, not a source: it reallocates an existing burden.
 
-This paper therefore asks whether a financing architecture exists that (i) closes the AHV gap over a 30–50 year horizon, (ii) does **not** increase the wage contribution rate, (iii) does **not** increase VAT, and (iv) is constitutionally and politically admissible. We call (ii)–(iii) the **non-burdening constraint**. We treat it as a hard constraint imposed by the principal, not as an optimality condition, and we return in Section 8 to what that choice costs and what it presupposes.
+This paper therefore asks whether a financing architecture exists that (i) closes the AHV gap over a 30–50 year horizon, (ii) does **not** increase the wage contribution rate, (iii) does **not** increase VAT, and (iv) is constitutionally and politically admissible. We call (ii)–(iii) the **non-burdening constraint**. We treat it as a constraint that the analysis accepts rather than derives, and we return in Section 8 to what that choice costs and what it presupposes.
 
 The candidate instruments are those that have actually been discussed in Switzerland over the last decade:
 
@@ -342,11 +342,10 @@ $$\frac{\partial \tau_t}{\partial t} \le 0 \quad \forall t, \qquad \theta^{VAT}_
 
 In the implementation, the contribution rate is frozen at its statutory value and the VAT rate is held at its 2024 level. All adjustment is carried by the instrument vector $\theta_t^k$, with a cap $\bar\theta^k$ on each rate reflecting its political ceiling (Section 9).
 
-The constraint in (12) is what the brief specifies, and it is a **formal** constraint:
-it forbids two instruments and says nothing about who ends up paying. Section 8.2
-concedes that it is not equivalent to the objective it is meant to implement. Version
-2.0 therefore reports a **substantive** constraint alongside it, stated on household
-outcomes rather than on the instrument set:
+The constraint in (12) is **formal**: it forbids two instruments and says nothing
+about who ends up paying, and Section 8.2 concedes that it is not equivalent to the
+objective it is meant to implement. A **substantive** constraint is therefore imposed
+alongside it, stated on household outcomes rather than on the instrument set:
 
 $$\Delta EV_h(x) \;\ge\; -\bar\varepsilon \quad \forall h \in \mathcal{H}_{\text{workers}} \cup \mathcal{H}_{\text{families}},$$
 
@@ -571,7 +570,7 @@ that the historical path does *not* contain, and that part is small. The dividen
 does not offset the automation erosion; it is a mitigation of it, and the erosion
 remains the larger quantity by an order of magnitude.
 
-This is the paper's answer to the question the brief poses: the mineral oil tax enters the loop not as an automation-related base but as a rent base, and a rent base *does* break the loop in the narrow sense (revenue from fuel is insensitive to the labour supply response) but it breaks it only for the first two billion francs. Beyond that, only a base that grows with the automation gain can keep the contribution rate flat, and the only such base in the admissible set is capital income.
+The mineral oil tax enters the loop not as an automation-related base but as a rent base, and a rent base *does* break the loop in the narrow sense (revenue from fuel is insensitive to the labour supply response) but it breaks it only for the first two billion francs. Beyond that, only a base that grows with the automation gain can keep the contribution rate flat, and the only such base in the admissible set is capital income.
 
 ### 5.7 The retirement-age sensitivity of the constraint
 
@@ -691,8 +690,8 @@ the pensioner most, which is the substantive version of the trade-off that Secti
 of the ranked mixes is the diversified instrument at 0.88 per cent of lifetime
 resources; the capital levy alone is at 1.18 and the federal contribution at 1.50. A
 tolerance of
-0.5 per cent, which is the value the brief suggests as an illustration, is met by
-the empty set. This is the paper's central answer to the question it was asked: the
+0.5 per cent, taken as the illustrative value, is met by
+the empty set. This is the paper's central answer to its own question: the
 constraint, stated substantively rather than formally, **has a price**, and the
 price is between 0.9 and 1.5 per cent of lifetime resources for the household type
 that bears it. Whether that price is acceptable is not a question the model can
@@ -769,9 +768,9 @@ labelled because a reader must know which of the two they are reading.
 poverty rate is 8.7 per cent and the baseline Gini is 0.330. M3 is not ranked, for
 the reason given in the note to Table 6. The mineral oil reallocation enters with
 zero household incidence: it is a transfer between two parts of the state, so it
-changes who receives the revenue and not who pays the tax. An earlier run of this
-table charged the reallocation to households and produced the opposite ranking, which
-is the kind of error the transfer treatment of Section 3.4 exists to prevent.
+changes who receives the revenue and not who pays the tax. Charging the reallocation
+to households, rather than treating it as the transfer it is, would reverse this
+ranking, which is why Section 3.4 insists on the transfer treatment.
 
 Three results, and the first is the one the political argument needs.
 
@@ -796,7 +795,7 @@ contribution leaves both essentially unchanged.
 
 **Figure 6.** (a) Within-cohort incidence by income quintile for the ranked mixes. (b) The capital-levy mix for households with and without children.
 
-The bias of the exercise, stated as the brief requires. The budget shares that drive
+The bias of the exercise is stated rather than left to the reader. The budget shares that drive
 the fuel and consumption incidence are calibrated at the bottom of the distribution,
 where the survey evidence is strongest, so a mix that relied on a consumption base
 would be *understated* in its regressivity. The concentration of capital income is the
@@ -1254,7 +1253,7 @@ not settled by simulation.
 
 ## 8. Positive and normative analysis: what the model establishes and what it cannot
 
-The brief requires an explicit separation, and it matters more here than in most policy papers, because the entire exercise is conditioned on a constraint that is a *choice*.
+The separation between the positive and the normative matters more here than in most policy papers, because the entire exercise is conditioned on a constraint that is a *choice*.
 
 ### 8.1 Propositions established by the model
 
@@ -1577,8 +1576,8 @@ solutions is non-empty under the declared ceilings of A8; under the ceilings tha
 vote model implies it is empty; and the trilemma is the condition under which it could
 be escaped. That condition has collapsed to a single term, the retirement-age lever and
 the employment rate of the 60 to 67 band that makes the lever politically usable. It is
-a statement about a labour-market variable rather than about a tax, which is what the
-paper's answer to the question it was asked amounts to.
+a statement about a labour-market variable rather than about a tax, and that is the
+form the paper's answer takes.
 
 ---
 

@@ -282,10 +282,55 @@ the target journal imposes a shorter limit, the right cut is Section 1.1, not th
 mechanism.
 
 Two draft artefacts came out of the paper in the same pass, because they belong in this
-log and not in a submission: "Version 2.0 replaces the formal constraint" in the abstract
-and "Version 2.0 therefore reports" in Section 6.7 now read "The paper then replaces" and
-"The section therefore reports", and "the ceilings of the earlier version" is now simply
-the political ceilings.
+log and not in a submission: the two self-references to "Version 2.0" and the phrase
+"the ceilings of the earlier version". The abstract sentence was rewritten again, and
+more substantially, in Version 5.2 below, which also records the seven further references
+of the same kind that this pass did not catch.
+
+## Version 5.2 addendum: the paper stops describing its own revision history
+
+The author's objection was to a sentence that a reader cannot decode, and it was right
+on the principle and narrower than the practice. "Version 2.0" was one instance; a search
+for the same class found eight more, and one of them was a statement about the constraint
+that was not merely obscure but wrong.
+
+**The constraint is added, not substituted.** The abstract said that the formal
+non-burdening constraint is *replaced* by a substantive one. It is not: Section 3.5 keeps
+constraint (12) in force and imposes the equivalent-variation constraint *alongside* it,
+and the admissible set of Section 6.7 is defined by both, $G_0 \le 0$ and
+$\Delta EV \ge -\bar\varepsilon$ together. The sentence now reads: "A substantive
+constraint is then imposed alongside the formal one, stated on the equivalent variation of
+working-age and retired households." So the edit is a correction of fact and not only of
+tone, and the fix is in the direction the author asked for.
+
+**A second "Version 2.0" was still in Section 3.5.** It survived the earlier pass because
+the line break fell between the word and the number, so a line-based search could not see
+it. Section 3.5 now opens "The constraint in (12) is formal: it forbids two instruments
+and says nothing about who ends up paying", and the substantive constraint is "imposed
+alongside it".
+
+**"The brief" was the largest instance, and it appeared five times.** Sections 3.5, 5.2,
+5.6, 5.9 and 8.1 referred to a document the reader has never seen, in a voice that made
+the paper sound like a commissioned report. They are gone: the constraint is now simply
+formal, the tolerance of one half of one per cent is "taken as the illustrative value",
+the bias of the calibration is "stated rather than left to the reader", and Section 8
+opens with the separation between positive and normative claims rather than with the
+instruction to produce it.
+
+**Four more of the same kind.** "A hard constraint imposed by the principal" (Section
+1.2) is now "a constraint that the analysis accepts rather than derives". "A companion
+Monte Carlo simulation" (abstract) is a Monte Carlo simulation; there is no companion
+paper. "An earlier run of this table charged the reallocation to households" (Section
+5.10) is now a conditional: charging it to households would reverse the ranking, which
+is why Section 3.4 insists on the transfer treatment, and the reader is told the argument
+rather than the authors' history. And "the question it was asked" (Sections 5.9 and 11)
+is now "its own question" and "the form the paper's answer takes", because nobody asked
+the paper anything.
+
+What is left is the word "version" in three places where it means a variant of a
+baseline or of an argument rather than a version of the paper, and those are correct
+English.
+
 
 ## Scope note, moved out of the paper
 
