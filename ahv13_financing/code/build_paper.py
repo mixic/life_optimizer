@@ -288,6 +288,9 @@ FIGURES = {
     "Figure 4": ("fig:bc_tau", "fig4_bc_tau_paths.png"),
     "Figure 5": ("fig:bc_cycle", "fig5_bc_cycle.png"),
     "Figure 6": ("fig:bc_war", "fig6_bc_war_risk.png"),
+    "Figure 7": ("fig:retage", "fig7_retirement_age.png"),
+    "Figure 8": ("fig:support", "fig8_support_ratio.png"),
+    "Figure 9": ("fig:polmap", "fig9_political_map.png"),
 }
 
 

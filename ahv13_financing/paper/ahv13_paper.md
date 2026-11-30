@@ -18,6 +18,8 @@ We state a formal existence proposition: under assumptions A1–A8 the set of ad
 
 The certainty results are then submitted to a stochastic test. A companion Monte Carlo simulation of the Swiss economy (4,000 paths over 2026–2075, driven by a world cycle, an oil price and a three-state conflict process) reproduces the ranking of instruments and the distributional ordering, and isolates the one dimension on which the world dominates: in a high-conflict regime mean growth falls from 1.51 to 1.27 per cent while the median pension fund in 2050 moves by CHF 2 billion, because the reserve buffer absorbs the cycle and the adjustment is timed by demography rather than by the business cycle.
 
+A second lever is then introduced, not as a financing source but as a structural parameter: the statutory retirement age. Each year of age is worth approximately CHF 2.2 billion in 2035 and CHF 70 billion in present value, which moves the break-even age to 66.1 and reduces the instrument scale every admissible mix requires by nine tenths. Because a later retirement age is majority-capable only if the labour market employs the cohort it touches, the three constraints of sustainability, non-burdening and electoral feasibility are assembled into a trilemma: their intersection is non-empty if and only if either the capital-income levy is available at the required rate or the employment rate of the 60 to 67 band reaches the threshold that makes the lever politically usable.
+
 The paper is explicit that the non-burdening constraint is a *normative* choice, not a positive result of the analysis. The positive and the normative components are separated throughout, and each of the concluding claims is assigned to one of the two.
 
 **Keywords:** pay-as-you-go pensions, generational accounting, overlapping generations, tax incidence, automation, mineral oil tax, Switzerland
@@ -154,6 +156,12 @@ Carlo of the Swiss economy driven by a world cycle, an oil price and a conflict
 process, which establishes that the ranking of instruments is invariant to aggregate
 uncertainty while the incidence of risk is not.
 
+7. The statutory retirement age as a structural parameter (Sections 3.6 and 5.7):
+the break-even age, the present value of one year of age, the support-ratio
+projection that drives it, and a trilemma proposition (Section 9.2) that states the
+exact condition under which sustainability, non-burdening and electoral feasibility
+are jointly satisfiable.
+
 ---
 
 ## 2. The institutional and legal architecture of AHV financing
@@ -273,6 +281,45 @@ with a terminal perpetuity $\bar s$ based on the last five years of the projecti
 $$\frac{\partial \tau_t}{\partial t} \le 0 \quad \forall t, \qquad \theta^{VAT}_t = 0 \quad \forall t. \qquad (12)$$
 
 In the implementation, the contribution rate is frozen at its statutory value and the VAT rate is held at its 2024 level. All adjustment is carried by the instrument vector $\theta_t^k$, with a cap $\bar\theta^k$ on each rate reflecting its political ceiling (Section 9).
+
+### 3.6 The retirement age as a structural parameter
+
+The analysis so far fixes the statutory retirement age at 65 and treats the
+benefit formula as the only demographic channel. That is a modelling choice, and it
+is the one the political debate contests most directly. Life expectancy at 65 has
+risen from about thirteen years in 1948 to about twenty-two today, while the
+statutory age has not moved, so that each cohort now draws a pension for
+approximately nine more years than the cohort that created the system. This section
+introduces the age as a parameter $R$ alongside the instruments, and states what it
+does to the two sides of the identity in (1).
+
+The lever acts twice. A longer working life raises the wage sum, because the cohort
+between 65 and $R$ continues to contribute; and it shortens the pension period,
+because that cohort draws nothing until $R$. With $e(R)$ the effective employment
+rate of the 65–69 band, $N^{65\text{–}69}_t$ its size, $\kappa = 0.80$ the marginal
+wage relative to the average, $b_t$ the benefit per head and $a = 0.025$ the accrual
+offset per deferred year, the two adjustments are
+
+$$\Delta W_t(R) = \big(e(R)-e(65)\big)\,N^{65\text{–}69}_t\,\kappa\,w_t, \qquad \Delta E_t(R) = \big(e(R)-e(65)\big)\,N^{65\text{–}69}_t\,b_t\big(1-a\,(R-65)\big),$$
+
+and the identity becomes $\tau_t(W_t + \Delta W_t) + \sum_k \theta^k_t B^k_t + F_t
+= E_t - \Delta E_t$. The parameter $R$ is not a financing source: it adds no base.
+It changes the denominator of the system, who pays and for how long, and the
+existence proposition of Section 6 therefore has to be restated with $R$ inside the
+constraint set rather than beside it.
+
+The non-burdening constraint has to be rewritten for the same reason. A later
+retirement age does not raise the contribution rate; it extends the period over
+which the rate is paid and shortens the period over which the pension is drawn. The
+constraint is therefore stated on the equivalent variation of each household type,
+
+$$\Delta EV_h(x, R) \le 0 \quad \forall h \in \mathcal{H}_{\text{workers}} \cup \mathcal{H}_{\text{families}},$$
+
+and the substantive question is whether that temporal shift is a burden. It is, in
+that lifetime leisure falls. It may not be, in that the pension per contribution
+year rises and the deferral is voluntary at the margin for those who remain
+employed. The model resolves the ambiguity by reporting $\Delta EV_h(R)$ separately
+for the two groups, and the answer it gives is in Section 5.7.
 
 ---
 
@@ -422,6 +469,77 @@ The required revenue roughly triples. Mechanically this is the boomerang: a 16.7
 
 This is the paper's answer to the question the brief poses: the mineral oil tax enters the loop not as an automation-related base but as a rent base, and a rent base *does* break the loop in the narrow sense (revenue from fuel is insensitive to the labour supply response) but it breaks it only for the first two billion francs. Beyond that, only a base that grows with the automation gain can keep the contribution rate flat, and the only such base in the admissible set is capital income.
 
+### 5.7 The retirement-age sensitivity of the constraint
+
+Table 5 reports the two objects that matter for the lever separately: the
+current-account deficit in 2035 and the present-value gap $G_0$, each as a function
+of the statutory age, with the instrument vector empty.
+
+**Table 5. The gap as a function of the statutory retirement age**
+
+| $R$ | Current-account gap, 2035 | Present-value gap $G_0$ | Required permanent revenue | Equivalent $\tau$ | Equivalent benefit cut | Additional workers, 2035 |
+|---|---|---|---|---|---|---|
+| 65 | 3.49 | 177.3 | 1.93 | +0.36 pp | 2.7 % | 0 |
+| 66 | 1.31 | 20.4 | 0.22 | +0.04 pp | 0.3 % | 86 000 |
+| 67 | −0.79 | −130.8 | 0 | 0 | 0 | 172 000 |
+| 68 | −2.81 | −276.4 | 0 | 0 | 0 | 258 000 |
+
+*Note*: CHF bn at 2024 prices unless stated. The break-even age for the
+present-value constraint is 66.1.
+
+Each year of statutory age is worth approximately CHF 2.2 billion in 2035 and CHF
+70 billion in present value. At $R = 66$ the required permanent revenue falls from
+CHF 1.93 billion to CHF 0.22 billion, and at $R = 67$ the present-value constraint
+is satisfied with no instrument at all. Figure 4a plots both gaps against the age
+and Figure 4b translates the same information into what the financing mix would have
+to do: the scale $\lambda$ of every admissible mix collapses by roughly nine tenths
+at $R = 66$ and is zero at $R = 67$.
+
+![Figure 7](../figures/fig7_retirement_age.png)
+
+**Figure 4.** (a) The current-account gap in 2035 (right axis) and the present-value gap $G_0$ (left) against the statutory retirement age, with the break-even marked. (b) The instrument scale each admissible mix requires at each age.
+
+This arithmetic is close to, but not the same as, the figure used in the public
+debate. That debate places the 2035 gap at CHF 4.9 billion and concludes that a
+retirement age of 67 closes it. Our projection puts the gap at CHF 3.5 billion,
+because the wage sum implied by the official expenditure ratio is slightly higher
+than the one used there, and our saturation of the lever is correspondingly earlier:
+the break-even age is 66.1 rather than 67. The difference is in the gap, not in the
+elasticity. At *their* gap of 4.9 billion, our per-year effect of 2.2 billion
+implies a break-even of 67.2, which is the same conclusion reached from different
+premises. The reconciliation matters, because a reader who takes the public figure
+and our elasticity would find the lever under-powered by a full year.
+
+The two equivalences in Table 5 are the ones the debate quotes. The required
+revenue of CHF 1.93 billion at $R = 65$ is CHF 380 per worker on the 5.1 million
+contributors the model carries, or CHF 316 if the 6.1 million persons in employment
+are used as the denominator, which is how the public figure of CHF 800 for a
+4.9 billion gap is constructed. And it is 2.7 per cent of the benefit bill, against
+the 9 per cent quoted for the larger gap. Both equivalences are linear in the gap and
+therefore inherit whatever error the gap carries.
+
+### 5.8 The support ratio, 1960–2050
+
+The arithmetic above is the shadow of a slower variable. Contributors per pensioner
+fell from about five in 1960 to three in 2025, and our demography puts the ratio at
+2.55 in 2035 and 2.27 in 2050, with a scenario band of 2.13 to 2.41 in 2050
+(Figure 5). The fall is not a projection risk; it is the arithmetic of the cohorts
+already born.
+
+![Figure 8](../figures/fig8_support_ratio.png)
+
+**Figure 5.** Contributors per pensioner, 1960–2025 (anchors from the public debate) and 2025–2050 under the paper's demography, with a scenario band rather than a probability interval.
+
+Two consequences follow for the instrument analysis. First, the support ratio enters
+the sustainability condition multiplicatively: for a given replacement rate, the
+contribution rate that balances (1) is proportional to $1/S_t$, so a fall from 3.0
+to 2.55 raises the required rate by 18 per cent at constant benefits, which is the
+whole of the observed increase in the expenditure ratio. Second, the instruments of
+Section 5 are indexed to the wage sum, and the wage sum grows with the number of
+contributors; the mineral oil and capital bases do not. The support ratio therefore
+favours capital-based instruments relative to the wage base, and it is the mechanism
+behind the automation result of Section 5.6 rather than a separate channel.
+
 ---
 
 ## 6. Existence of an admissible financing mix
@@ -551,7 +669,7 @@ much as of the shock process.
 
 The oil price is where the conflict process becomes visible. Its median in 2050 is
 78 dollars, its ninety-fifth percentile 115, and the distribution carries a right
-tail beyond 170 in the war years (Figure 5b). Because the duty is specific rather
+tail beyond 170 in the war years (Figure 7b). Because the duty is specific rather
 than ad valorem, a price spike raises the yield of the mineral oil tax in nominal
 terms while depressing the volume through the demand elasticity of $-0.8$; the two
 effects partly offset, which is why the mineral oil instrument is volatile but not
@@ -559,14 +677,14 @@ procyclical.
 
 ![Figure 4](../figures/fig4_bc_tau_paths.png)
 
-**Figure 4.** The contribution rate required under each financing strategy, median path over 4,000 draws. The status quo begins to adjust in 2037; the capital-income levy holds the statutory rate until 2053.
+**Figure 6.** The contribution rate required under each financing strategy, median path over 4,000 draws. The status quo begins to adjust in 2037; the capital-income levy holds the statutory rate until 2053.
 
 ### 7.3 The strategies under uncertainty
 
-Table 7 reports the outcome of the seven strategies. Three results are robust to the
+Table 6 reports the outcome of the seven strategies. Three results are robust to the
 introduction of uncertainty and one is not.
 
-**Table 7. Strategies under a stochastic business cycle (4,000 paths)**
+**Table 6. Strategies under a stochastic business cycle (4,000 paths)**
 
 | Strategy | $\tau$ 2075 | Fund 2075, CHF bn | P(adjustment) | Adjustments in a contraction | Top quintile, 2075 | Bottom quintile, 2075 | Poverty 2075 |
 |---|---|---|---|---|---|---|---|
@@ -587,7 +705,7 @@ propensities reaches aggregate demand.
 
 *Second*, the ranking of instruments is unchanged, and the capital-income levy
 remains the only instrument that both delays the adjustment and improves its
-incidence (Figure 4). It holds the statutory rate until 2053 where the status quo gives way in
+incidence (Figure 6). It holds the statutory rate until 2053 where the status quo gives way in
 2037, and it is the only strategy under which the bottom quintile loses less than
 the top. VAT is regressive in the same direction the certainty analysis predicted,
 and is the only strategy that raises the poverty rate.
@@ -604,7 +722,7 @@ level of output through the demand channel.
 
 ![Figure 5](../figures/fig5_bc_cycle.png)
 
-**Figure 5.** (a) Distribution of Swiss real GDP growth over 4,000 paths, 2026–2075. (b) Distribution of the oil price in 2050, with the conflict-driven right tail.
+**Figure 7.** (a) Distribution of Swiss real GDP growth over 4,000 paths, 2026–2075. (b) Distribution of the oil price in 2050, with the conflict-driven right tail.
 
 ### 7.4 The incidence of risk
 
@@ -623,14 +741,14 @@ pro-cyclicality of the adjustment is therefore a property of the *level* at whic
 the floor binds, and not of the timing of the shock.
 
 Conflict is the dimension on which the world matters most, and on which it matters
-least for the fund (Table 8). A high-conflict world (a war year in 2.7 per cent of
+least for the fund (Table 7). A high-conflict world (a war year in 2.7 per cent of
 years, against 0.18 in the low case) cuts mean growth from 1.51 to 1.27 per cent
 and the fifth percentile from 0.45 to 0.09, while moving the median 2050 fund by
 CHF 2 billion. The asymmetry is the point: the fund is exposed to demography, the
 economy to the world, and a financing architecture that stabilises the first does
 not insure against the second.
 
-**Table 8. The business cycle under three conflict regimes**
+**Table 7. The business cycle under three conflict regimes**
 
 | Regime | P(≥1 war year) | War years | Mean growth | Growth, 5th pct | Fund 2050, CHF bn | Brent 2050 |
 |---|---|---|---|---|---|---|
@@ -640,7 +758,7 @@ not insure against the second.
 
 ![Figure 6](../figures/fig6_bc_war_risk.png)
 
-**Figure 6.** Conflict risk and its transmission: the probability of at least one war year, mean growth, and the AHV fund in 2050, under the three regimes of Table 8.
+**Figure 8.** Conflict risk and its transmission: the probability of at least one war year, mean growth, and the AHV fund in 2050, under the three regimes of Table 7.
 
 ### 7.5 What the extension establishes
 
@@ -699,11 +817,11 @@ The following are *not* results of the analysis, and any claim to the contrary w
 
 **(c) That the political ceilings are exogenous.** The ceilings in A8 are the outcome of a political process that the model does not explain. The 2026 referendum is informative about the *level* of the ceiling on visible household taxes; it says nothing about the ceiling on a capital-income levy, which has never been tested.
 
-**(d) That efficiency is the right ranking criterion.** The paper ranks instruments by marginal excess burden, which is a utilitarian criterion applied to the tax side. A Rawlsian would weight the burden on the worst-off household differently, and a generational-neutrality criterion would weight cohorts differently. Table 5 reports the three rankings, and they do not coincide.
+**(d) That efficiency is the right ranking criterion.** The paper ranks instruments by marginal excess burden, which is a utilitarian criterion applied to the tax side. A Rawlsian would weight the burden on the worst-off household differently, and a generational-neutrality criterion would weight cohorts differently. Table 8 reports the three rankings, and they do not coincide.
 
 ### 8.3 Welfare rankings under alternative social welfare functions
 
-**Table 5. Welfare ranking under alternative social welfare functions**
+**Table 8. Welfare ranking under alternative social welfare functions**
 
 | Mix | Utilitarian (mean EV) | Rawlsian (worst cohort) | Generational-neutral (range) |
 |---|---|---|---|
@@ -719,9 +837,9 @@ The utilitarian and Rawlsian orderings agree; the generational-neutral ordering 
 
 ## 9. The policy-feasibility map: efficient, feasible, and their intersection
 
-Table 6 consolidates the five criteria for every mix.
+Table 9 consolidates the five criteria for every mix.
 
-**Table 6. Comparative matrix (automation scenario unless stated)**
+**Table 9. Comparative matrix (automation scenario unless stated)**
 
 | Mix | Fiscal sustainability | Intergenerational incidence (mean / worst) | Efficiency (MEB) | Legal feasibility | Political feasibility |
 |---|---|---|---|---|---|
@@ -737,6 +855,85 @@ Table 6 consolidates the five criteria for every mix.
 Two remarks on the scoring. The legal column is graduated because the mineral oil instrument is bimodal (cheap under the narrow reading of Article 86, expensive under the broad one) and because the federal competence over a capital-income surcharge is constructible but untested. The political column is calibrated on the historical record rather than on opinion data: a 71 per cent rejection (2015), a 55.2 per cent rejection with 24 of 26 cantons (2026) and an unbroken record of Federal Council opposition are strong evidence, whereas the absence of a vote on the capital-income levy is not evidence of feasibility in either direction : it is the absence of evidence.
 
 Combining the efficiency ranking (Section 5.4) with the political record (Section 2.3), the instruments fall into three regions.
+
+### 9.1 The referendum condition
+
+The political column of Table 9 is a scorecard. It can be given formal content, and
+the formalisation is what turns the map into a test rather than an opinion. A
+measure $x$ is majority-capable when
+
+$$M(x) = \mathbf{1}\big[\text{cantonal majority}(x) \;\wedge\; \text{popular majority}(x) \;\wedge\; e_{60\text{–}67} \ge \bar e\big],$$
+
+where $e_{60\text{–}67}$ is the effective employment rate of the 60 to 67 band. The
+first two terms are institutional and require no modelling beyond the historical
+record. The third is the flanking condition, and it is the term on which the
+retirement-age debate turns. A later statutory age reduces lifetime leisure for the
+cohorts it touches; it is accepted, on the argument the debate makes, only if the
+labour market in fact employs them, so that the reform is a lengthening of working
+life rather than the deferral of a benefit that no employer will finance. The
+threshold $\bar e$ is a normative magnitude and not an estimate. We set it at 0.60,
+two thirds of the 60 to 67 band in employment, and note that the current rate is
+approximately 0.42. The condition is therefore not met today, and a retirement-age
+referendum would fail on this count before any vote were held.
+
+That calibration makes the 2026 result legible rather than anomalous. The electorate
+rejected a financing instrument by 55.2 per cent while accepting the benefit by 58.2
+per cent two years earlier, which is what a public that treats the contribution as a
+cost and the statutory age as an entitlement would do. The condition formalises that
+asymmetry; it does not explain it away, and the explanation is where Section 8.2
+places it, outside what the model can adjudicate.
+
+### 9.2 The trilemma
+
+The results of Sections 5 to 7 can now be assembled into a single statement about
+the three constraints: sustainability, non-burdening, and majority-capability.
+
+**Proposition 2 (the trilemma).** *Let $R^{*}(\bar e)$ be the smallest retirement
+age at which the present-value gap is non-positive, and let $\Lambda$ be the maximum
+admissible yield of the financing instruments at their political ceilings. Under
+A1–A8 and the referendum condition $M(x)$, the set*
+
+$$\mathcal{F}^{\ast} = \big\{x : G_0(x, R) \le 0,\; \Delta\tau \le 0,\; \theta^{VAT}=0,\; M(x)=1\big\}$$
+
+*is non-empty if and only if at least one of the following holds:*
+
+*(i) $R^{*}(65) \le \Lambda$, so that financing alone satisfies the sustainability
+constraint; or*
+
+*(ii) $e_{60\text{–}67} \ge \bar e$, so that the retirement-age lever is politically
+available, and $R \ge \max\{66.1,\; R^{\dagger}\}$ for the age $R^{\dagger}$ at which
+the residual gap falls below the admissible yield.*
+
+*Proof sketch.* By Proposition 1 the financing set is non-empty exactly when the
+required revenue does not exceed $\Lambda$. Raising $R$ lowers the required revenue
+monotonically, from CHF 1.93 billion at 65 to zero at 67 (Table 5), so the financing
+inequality is slackened by the lever. The lever is available only if the third term
+of $M(x)$ holds. If it does not, $R = 65$ and the inequality must be met by
+financing, which is condition (i). $\square$
+
+The proposition is not a restatement of the obvious. It identifies the exact
+quantity that separates an impasse from a solution: the employment rate of the
+60 to 67 band. Two configurations are consistent with the 2026 vote and lead in
+opposite directions. In the first, the cap on the capital-income levy binds at a
+rate below what financing alone requires and $e_{60\text{–}67}$ stays at 0.42; then
+$\mathcal{F}^{\ast}$ is empty and the impasse is not a failure of political will but
+an arithmetic property of the constraint set. In the second, a flanking package
+raises $e_{60\text{–}67}$ above $\bar e$, and the lever becomes available at a
+political price that is measurable against the instrument menu rather than in
+addition to it.
+
+Figure 9 places the instruments on that map. Only the capital-income levy and the
+mineral oil reallocation reach the intersection, and both conditionally: the levy
+because no vote has tested it, the reallocation because Article 86 may require an
+amendment. Everything that is unambiguously efficient is politically blocked, and
+everything that is politically available is either insufficient or regressive. The
+retirement-age lever is the only element that changes the shape of the map rather
+than the position of a point on it, and it does so only through a labour-market
+variable that no financing instrument can move.
+
+![Figure 9](../figures/fig9_political_map.png)
+
+**Figure 9.** The two constraints and their intersection. A mark of $\checkmark$ means the condition is met, $\sim$ that it is conditional, and $\times$ that it is not.
 
 **Economically efficient but politically blocked.**
 
@@ -772,7 +969,9 @@ We state the limitations plainly, because the credibility of the numbers depends
 
 5. **The political ceilings are assumptions.** A8 is not estimated; it is asserted from the historical record. The existence result is conditional on it.
 
-6. **No within-cohort heterogeneity.** The model has one representative household per cohort, so it cannot address the distributional question *within* a generation, which is precisely where a mineral oil tax and a VAT are most damaging. We handle that qualitatively in Section 8.2 and flag it as the most important extension.
+6. **The retirement age is deterministic.** Section 5.7 reports the gap as a function of $R$, and the stochastic extension of Section 7 holds $R$ at 65. The interaction between the two, a lever that is itself subject to a political condition estimated under uncertainty, is characterised formally in Section 9.2 but not simulated.
+
+7. **No within-cohort heterogeneity.** The model has one representative household per cohort, so it cannot address the distributional question *within* a generation, which is precisely where a mineral oil tax and a VAT are most damaging. We handle that qualitatively in Section 8.2 and flag it as the most important extension.
 
 ---
 
