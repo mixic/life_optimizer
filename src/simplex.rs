@@ -64,6 +64,15 @@
 //! Dense, `f64`, no sparsity, no presolve, and an iteration cap so a pathological input
 //! terminates instead of hanging. It is sized for the problems in this repository —
 //! tens of variables — and would be the wrong tool for tens of thousands.
+//!
+//! It also has no integer variables, which matters for one constraint the retirement model
+//! carries: BVG Art. 13a Abs. 2 caps second-pillar capital at **three withdrawal steps**, and
+//! a bound on the number of non-zero years is a cardinality constraint. The feasible set stops
+//! being convex when that is imposed, so it is *not* an LP and this solver must not be handed
+//! a relaxation of it and have the result reported as if it were the answer. The capped
+//! problem is solved exactly in [`crate::early_retirement::optimise_withdrawal_steps`], by the
+//! ordering argument that the optimal support is the years with the lowest committed income;
+//! a mixed-integer formulation would be the alternative and is not what this file is.
 
 use std::fmt;
 

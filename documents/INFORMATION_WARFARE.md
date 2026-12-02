@@ -207,8 +207,21 @@ than derived because each is a modelling choice, and each is a place a critic sh
 | A4 | `π` strictly increasing and concave; damage linear in exposed mass      | Theorem 6 reverses if damage is per-incident rather than per-unit-mass (§3.7)                    |
 | A5 | `ℓ_t` increasing and convex in `E`; `ς_i < 1`                      | Theorem 5's externality gap closes if the aggressor internalises the whole loss                   |
 | A6 | Council votes independent conditional on `b`                             | Pivotality is no longer exactly `∂P/∂q_v`; the ranking result survives, the equality does not |
-| A7 | `Σ ≥ 0`, `A ≥ 0`, cross-contamination nonnegative                   | Theorem 3 needs nonnegative matrices for Perron–Frobenius                                        |
+| A7 | `Σ ≥ 0`, `A ≥ 0` and **`Σ` irreducible**; cross-contamination nonnegative | Theorem 3 needs nonnegative matrices for Perron–Frobenius, and irreducibility for a *strictly* positive Perron vector. A reducible `Σ` still has a Perron root, but `1/(1−ρ)` is then exact only inside a communicating class |
 | A8 | The injection objective is concave in `s`                                | Theorem 5(iv) becomes an inequality on marginal returns only, not on the maximisers               |
+
+**Parameter domains, stated once because two proofs use them implicitly.** (i) Theorem 2a
+needs `0 < r ≤ κ`. The unclipped drift `z(1 − r/κ) + r` has slope `1 − r/κ`, so a
+regeneration rate faster than the ceiling would make it *decreasing* on `[0, κ]` before the
+clip, and monotonicity in the lie mass would fail. The implementation's defaults satisfy
+this with `r = 0.25` against `κ = 1`. (ii) Corollary 2.1's reversion target
+`κ(1 − β(x)/r)` is an interior steady state only while `β(x) < r`; at `β(x) = r` the target
+is the floor, and for `β(x) > r` the unclipped target is negative and the floor is reached
+in finite time — the reserve is spent, not replenished, which is the corollary's point.
+(iii) Theorem 3 assumes `Σ` irreducible, which is what makes `A` irreducible for every
+`λ` (they share their off-diagonal support), and hence the Perron vector strictly positive.
+(iv) The `2σ` spectral radius of the ring used in §8 holds for `n ≥ 3`; at `n = 2` the two
+edge weights are the same matrix entry, and the radius is `σ`.
 
 ---
 
@@ -345,7 +358,7 @@ The first result is exact, pathwise, and needs no distributional assumptions bey
 
 **Theorem 2a (monotone damage).** Fix any realisation of the uniform sequence `(U_t)` and
 define `D_t(x) = 1[ U_t < π(x) ]`. Let `k_t(x)` follow (6) with a constant sustained effort
-`x`. If `0 ≤ x ≤ x′` then
+`x`, and let the parameters satisfy A1 and `0 < r ≤ κ`. If `0 ≤ x ≤ x′` then
 
 ```
 k_t(x) ≥ k_t(x′)      for every t, pointwise in the realisation,
@@ -360,8 +373,9 @@ every monotone functional of the path. Credibility is nonincreasing in sustained
 φ_d(z) = clip[ z·(1 − r/κ) + r − d ].
 ```
 
-`φ` is nondecreasing in `z` (slope `1 − r/κ`, and the clip is monotone) and nonincreasing
-in `d`. The damage `d_t(x) = χ·D_t(x)·x` is nondecreasing in `x`, because both factors are.
+`φ` is nondecreasing in `z` (slope `1 − r/κ`, which is nonnegative exactly on the stated
+domain `r ≤ κ`, and the clip is monotone) and nonincreasing in `d`. The damage
+`d_t(x) = χ·D_t(x)·x` is nondecreasing in `x`, because both factors are.
 Induct: if `k_t(x) ≥ k_t(x′)` then
 `k_{t+1}(x) = φ_{d_t(x)}(k_t(x)) ≥ φ_{d_t(x′)}(k_t(x)) ≥ φ_{d_t(x′)}(k_t(x′)) = k_{t+1}(x′)`,
 using monotonicity in `z` for the first inequality and monotonicity in `d`, together with
@@ -402,15 +416,20 @@ raise `μ`, and `μ` is a property of the *audience's* institutions, not of any 
 
 **Corollary 2.1 (the lie budget buys finitely many wars).** Suppose a war requires a
 belief shift of at least `Δ` per year for `T` years, delivered at effort `x`, so that
-`x·k(t) ≥ Δ` throughout. Since `k` reverts toward `κ(1 − β(x)/r)` and that target is
-strictly decreasing in `x` while `x` itself must rise to meet `Δ`, the sustainable number
-of consecutive legitimated wars is finite for every parameterisation, and it is decreasing
-in `μ` and `χ` and increasing in `r`. *The reserve is spent, not replenished, by success.*
+`x·k(t) ≥ Δ` throughout. Since `k` reverts toward `κ(1 − β(x)/r)` — an interior target in
+`(0, κ)` only while `β(x) < r`, and the floor `0` as soon as `β(x) ≥ r`, which is reached in
+finite time when the inequality is strict — and that target is strictly decreasing in `x`
+while `x` itself must rise to meet `Δ`, the sustainable number of consecutive legitimated
+wars is finite for every parameterisation, and it is decreasing in `μ` and `χ` and
+increasing in `r`. *The reserve is spent, not replenished, by success.*
 
 ### 3.4 Theorem 3 — a lie's reach is a property of the network, and there is a phase transition
 
-**Theorem 3 (network amplification).** Let `A = (1 − λ)I + Σ` with `Σ ≥ 0`, and assume `A`
-is irreducible.
+**Theorem 3 (network amplification).** Let `A = (1 − λ)I + Σ` with `Σ ≥ 0`, and assume `Σ`
+is irreducible — which makes `A` irreducible for every `λ`, since the two matrices have the
+same off-diagonal support. A reducible contamination graph is outside the theorem: its
+Perron vector is only nonnegative, so the amplification below is exact within a
+communicating class rather than across the whole system.
 
 **(i) The stability threshold is exact.**
 
@@ -587,8 +606,9 @@ trade with the target: `C(E) = C₀ + κE`.
 ```
 
 **(ii) The aggressor's private incentive moves with the balance of two elasticities.**
-With belief held at `b`, define the elasticities `η_G = E·G′/G` and
-`η_C = E·κ/C`. Then
+With belief held at `b`, define the elasticities `η_G = E·G′/G` and `η_C = E·κ/C`, where
+`G = G(E) > 0` and `C = C(E) = C₀ + κE > 0` is the **total** cost, not its fixed part and
+not its variable part — `η_C·C = E·κ` is the identity the sign uses. For `E > 0`,
 
 ```
 ∂V/∂E = G′ − κ(1 − Λ(b)),      sign(∂V/∂E) = sign( η_G·G − η_C·C·(1 − Λ(b)) ),   (21)
@@ -627,7 +647,8 @@ gap does not shrink as integration deepens.
 
 *Proof.* (i) Immediate from A5 (`ℓ_t` strictly increasing). (ii) Differentiate (7) with
 `G = G(E)`, `C = C₀ + κE`: `∂V/∂E = G′(E) − κ(1 − Λ(b))`; multiplying by `E > 0` and
-substituting the definitions of the elasticities gives the stated sign. (iii) Evaluate
+substituting the definitions of the elasticities gives the stated sign, using
+`η_C·C = E·κ`. (iii) Evaluate
 `ΔW` at any `E` satisfying the two stated inequalities: `V_i ≥ 0` makes the attack occur,
 and `L_ij > V_i + V_j ≥ V_i` makes `ΔW < V_j + V_i − L_ij < 0`. (iv) The two objectives
 differ by `(1 − ς_i)L_ij` times the probability of the war, whose derivative in `s` is
@@ -650,20 +671,26 @@ window closes, attention moves on).
 **Theorem 6.** Under A4, the expected total credibility damage is
 
 ```
-Φ(T) = χ·M·( 1 − e^(−μM/T) ),                                    (24)
+Φ(T) = χ·M·( 1 − e^(−μM/T) ),                                    (25)
 ```
 
 which is **strictly decreasing and strictly convex in `T`**, with `Φ(∞) = 0`. The bloc
-minimises `J(T) = Φ(T) + δT`. Let `z = μM/T`. Then
+minimises `J(T) = Φ(T) + δT`. Let `z = μM/T`, so `T → 0` is `z → ∞` and `T → ∞` is
+`z → 0`. Then
 
 **(i)** At an interior optimum `z*` satisfies
 
 ```
-χ·z*²·e^(−z*) = δ·μ,                                            (25)
+χ·z*²·e^(−z*) = δ·μ,                                            (26)
 ```
 
-and an interior optimum exists **iff** `δ·μ < 4χ·e^(−2)`; at equality `z* = 2`; if the
-inequality is reversed the optimum is the corner `T* → ∞` — the bloc never stops dribbling.
+and an interior optimum exists **iff** `δ·μ < 4χ·e^(−2)`. The critical case is a
+**tangency, not an extremum**: at `δ·μ = 4χ·e^(−2)` the function
+`H(z) = χz²e^(−z) − δμ` is nonpositive everywhere with `H(2) = H′(2) = 0`, so `J′ ≤ 0` with
+a single contact at `z* = 2` and the infimum is at the same corner as below. Above the
+critical value `H < 0` everywhere, `J` is strictly decreasing in `z`, and the optimum is the
+corner `T* → 0` — the bloc **concentrates** the claim into one delivery. Dribbling forever
+is the *opposite* limit: as `δ → 0` the interior root `z* → 0`, hence `T* → ∞`.
 
 **(ii) Same total mass, more instalments, less damage.** For `T < T′`, `Φ(T) > Φ(T′)`.
 
@@ -673,16 +700,20 @@ damage is charged *per exposed incident* rather than per unit of exposed mass, t
 dribble. Which of the two is right is an empirical question about how scandals actually
 cost their authors, and §6 says what would settle it.
 
-*Proof.* (24): each of the `T` instalments of mass `m = M/T` draws detection with
+*Proof.* (25): each of the `T` instalments of mass `m = M/T` draws detection with
 probability `π(m)` and costs `χm` when exposed, so the expectation is `T·χ·m·π(m) = χM(1 − e^(−μM/T))`. Writing `z = μM/T`, `Φ = χM(1 − e^(−z))` and `δT = δμM/z`, so
 `J = χM(1 − e^(−z)) + δμM/z`. Then `dJ/dz = χMe^(−z) − δμM/z²`, whose sign is that of
 `H(z) = χz²e^(−z) − δμ`. `H` is continuous with `H(0) = −δμ < 0`, rising on `(0,2)` and
 falling on `(2,∞)`, with maximum `H(2) = 4χe^(−2) − δμ`. So a root in `(0,2)` exists iff
 `δμ < 4χe^(−2)`, and it is unique there because `H` is strictly increasing on that interval
-(`H′(z) = χe^(−z)(2z − z²) > 0` for `z ∈ (0,2)`). Otherwise `J′ < 0` for all `z` and the
-infimum is at `z → 0`, i.e. `T → ∞`. (ii) `1 − e^(−μM/T)` is strictly decreasing in `T`.
-(iii) `T·χ(1 − e^(−μM/T))` is strictly increasing in `T` since `π` is concave and
-`π(0) = 0`. ∎
+(`H′(z) = χe^(−z)(2z − z²) > 0` for `z ∈ (0,2)`), and `J` falls before it and rises after
+it. At equality the maximum is exactly zero, so `H ≤ 0` with a single contact at `z = 2`:
+`J′` touches zero from below and never changes sign, which is a tangency at the boundary of
+the parameter region rather than an interior minimum. For `δμ > 4χe^(−2)` one has `H < 0`
+everywhere, hence `J′ < 0` for all `z` and the infimum is at `z → ∞`, i.e. `T → 0`: the
+discrete problem's optimum is the corner `T = 1`. (ii) `1 − e^(−μM/T)` is strictly
+decreasing in `T`. (iii) `T·χ(1 − e^(−μM/T))` is strictly increasing in `T` since `π` is
+concave and `π(0) = 0`. ∎
 
 **Remark (why this is in a paper about war).** Theorem 6 explains an observed regularity in
 how legitimating narratives are built: not as one large claim that can be checked and
@@ -1027,8 +1058,8 @@ cargo run -p multipolar_sim -- --information      # endogenous war onset, and th
 ```
 
 `multipolar_sim/src/information.rs` implements §2 and its test module asserts the theorems
-as invariants rather than as prose. Fifteen tests, one per result and a few for the boundary
-cases, all in that module:
+as invariants rather than as prose. Twenty-one tests, one per result and one per domain
+condition the proofs need, all in that module:
 
 | Theorem                                              | The test that pins it                                                                                                                                                                                 |
 | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1037,14 +1068,20 @@ cases, all in that module:
 | 1(i)–(ii) the threshold and its comparative statics | `the_attack_threshold_falls_in_spoils_and_rises_in_cost`                                                                                                                                            |
 | 1(iii)–(iv), Corollary 1.1                          | `outside_the_band_disinformation_changes_nothing`                                                                                                                                                   |
 | 2a monotone damage                                   | `credibility_is_monotone_in_sustained_lying_pathwise` — a *pathwise coupling* against a shared uniform sequence, which is stronger than a mean comparison and is what the proof actually asserts |
+| 2a the regeneration domain `0 < r ≤ κ`               | `the_coupling_needs_regeneration_no_faster_than_the_ceiling` — duplicates the same uniform sequence at `r > κ` and shows the order reversing, so the hypothesis is load-bearing rather than decorative |
 | 2b the break-even lie                                | `the_break_even_lie_moves_with_verification_and_regeneration`                                                                                                                                       |
+| 2b, Corollary 2.1 interior target vs. the floor      | `the_reversion_target_is_interior_only_below_the_break_even_lie` — the target is inside `(0, κ)` only for `β(x) < r`, and the floor is absorbing once `β(x) > r`                                     |
 | 3(i) the spectral identity                           | `the_spectral_identity_holds_and_names_the_verification_threshold`                                                                                                                                  |
 | 3(iii) the Perron multiplier                         | `the_perron_amplification_is_exactly_one_over_one_minus_rho` — the steady state is solved and read back, not asserted                                                                              |
 | 3(iv), Corollary 3.1 the phase transition            | `below_the_verification_threshold_belief_has_no_equilibrium`                                                                                                                                        |
+| 3, A7 irreducibility                                 | `a_reducible_contamination_graph_is_detected_rather_than_assumed` — a block-triangular `Σ` is detected by `is_irreducible()`, and the class multiplier is shown to sit *below* the Perron one, so the single number is an upper bound rather than a description                 |
+| the ring's `2σ` radius, `n ≥ 3`                       | `the_ring_radius_is_twice_sigma_from_three_nodes_and_sigma_at_two` — the identity is asserted for `n = 3..8` and the `n = 2` exception is asserted *as* an exception                               |
 | 4 the public-good failure                            | `verification_is_under_provided_among_targets_and_aggressors_free_ride` — both signs of the world-welfare comparison                                                                               |
 | 5(i)–(ii) integration                               | `integration_raises_world_exposure_and_can_cut_either_way_privately`                                                                                                                                |
 | 5(iii)–(iv) the externality                         | `the_private_return_to_lying_exceeds_the_social_one_and_the_gap_grows_with_integration`                                                                                                             |
 | 6 the instalment optimum                             | `the_instalment_trade_off_has_an_interior_optimum_below_a_critical_time_cost`                                                                                                                       |
+| 6(i) the critical boundary and the corner            | `the_instalment_boundary_is_a_tangency_and_the_corner_concentrates` — at `δμ = 4χe^(−2)` the stationary point is a contact at `z = 2`, and above it `J` falls toward `T → 0`, not `T → ∞`            |
+| the clipping bounds of (6)                           | `the_credibility_stock_stays_inside_its_clip`                                                                                                                                                       |
 
 Two of these tests found errors during writing, and both are recorded in the document
 rather than quietly fixed: the false step in the original Theorem 4 (§3.5) and a power
@@ -1068,15 +1105,17 @@ python tools/plot_information_warfare.py --verify   # also checks against the bi
 The script re-checks each curve's *defining equation* numerically before it draws anything —
 that the threshold is a root of `V`, that the break-even solves `β(x) = r`, that the
 amplification diverges at the threshold, that the instalment optimum satisfies its
-first-order condition — and refuses to produce a figure from a model that has stopped
-satisfying its own definitions. It caught one error during writing: a check that conflated
-the time cost `δ` with `δμ`.
+first-order condition, that the ring's radius is `2σ` above two nodes and `σ` at two, and
+that the critical instalment case is a tangency — and refuses to produce a figure from a
+model that has stopped satisfying its own definitions. It caught one error during writing:
+a check that conflated the time cost `δ` with `δμ`.
 
 The one quantity the figure and the binary can be compared on **exactly** is the spectral
-radius of the influence ring, which is `2σ` and which `--information` prints; `--verify`
-checks that. Everything else on the figure has a counterpart in the binary that depends on a
-stochastic clipped chain, so comparing them would be comparing an expectation with a single
-realisation — which is worse than not comparing at all, and is why the script does not do it.
+radius of the influence ring, which is `2σ` for `n ≥ 3` (and `σ` at `n = 2`) and which
+`--information` prints; `--verify` checks that. Everything else on the figure has a
+counterpart in the binary that depends on a stochastic clipped chain, so comparing them
+would be comparing an expectation with a single realisation — which is worse than not
+comparing at all, and is why the script does not do it.
 
 **A figure of the empirical material was not drawn, deliberately.** The quantities that
 would fill one are the four objects of §6.1, and they have no data to plot.

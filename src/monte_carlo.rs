@@ -27,7 +27,7 @@
 #![allow(dead_code)]
 
 use crate::economic_regimes::{
-    simulate_regime_path, simulate_stress_path, Regime, TransitionMatrix,
+    deflate, simulate_regime_path, simulate_stress_path, Regime, TransitionMatrix,
 };
 use rand::SeedableRng;
 use rand_distr::{Distribution, Normal};
@@ -97,6 +97,45 @@ pub fn project_conversion_rate(retirement_year: u32) -> f64 {
     rate.max(MIN_PROJECTED_CONVERSION_RATE)
 }
 
+/// Declared: the conversion-rate increment per year of deferral past the reference age.
+///
+/// The statute fixes the rate **at** the reference age (BVG Art. 14 Abs. 2, 6.8%) and leaves
+/// the deferral schedule to each fund's `Vorsorgereglement`. It is a parameter for that
+/// reason, not a constant of nature: `documents/ECONOMIC_SCENARIOS.md` §4.2 states the formula
+/// and `EARLY_RETIREMENT.md` §4.2 makes the same point about the early-draw side.
+pub const DEFERRAL_INCREMENT_PER_YEAR: f64 = 0.002;
+
+/// Declared: the conversion-rate reduction per year of early draw.
+///
+/// The two published funds the document cites differ by roughly a factor of two, at about
+/// 0.13 and 0.29 percentage points a year. `early_retirement::RetirementParameters` uses
+/// 0.002, and this constant is the same number so that the two models in this crate cannot
+/// price the same early retirement differently — they used to, at 0.002 against an implied
+/// 0.006 here.
+pub const EARLY_DRAW_REDUCTION_PER_YEAR: f64 = 0.002;
+
+/// The age the conversion-rate schedule is anchored at (BVG Art. 13 Abs. 1: 65).
+pub const CONVERSION_REFERENCE_AGE: u32 = 65;
+
+/// The conversion rate at a retirement age, from a base rate and the two declared slopes.
+///
+/// Linear in the deferral or the early draw, and floored at zero: an early draw can reduce the
+/// rate toward zero but not below it. This is the function `documents/ECONOMIC_SCENARIOS.md`
+/// §4.2 writes down; the table it replaces could not be reparameterised at all.
+pub fn conversion_rate_at_age(
+    base_rate: f64,
+    retirement_age: u32,
+    deferral_increment: f64,
+    early_reduction: f64,
+) -> f64 {
+    if retirement_age >= CONVERSION_REFERENCE_AGE {
+        base_rate + f64::from(retirement_age - CONVERSION_REFERENCE_AGE) * deferral_increment
+    } else {
+        (base_rate - f64::from(CONVERSION_REFERENCE_AGE - retirement_age) * early_reduction)
+            .max(0.0)
+    }
+}
+
 /// Multiplier applied to the base conversion rate when retirement is deferred
 /// past the statutory age, or taken early.
 ///
@@ -105,19 +144,13 @@ pub fn project_conversion_rate(retirement_year: u32) -> f64 {
 /// which base rate a given fund applies, so it is expressed as a ratio against
 /// the statutory-age rate rather than as a second absolute rate table.
 pub fn deferred_retirement_factor(retirement_age: u32) -> f64 {
-    const AT_65: f64 = 0.068;
-    let absolute = match retirement_age {
-        ..=62 => 0.050,
-        63 => 0.055,
-        64 => 0.062,
-        65 => AT_65,
-        66 => 0.070,
-        67 => 0.072,
-        68 => 0.074,
-        69 => 0.076,
-        _ => 0.078, // 70+
-    };
-    absolute / AT_65
+    let absolute = conversion_rate_at_age(
+        STATUTORY_CONVERSION_RATE,
+        retirement_age,
+        DEFERRAL_INCREMENT_PER_YEAR,
+        EARLY_DRAW_REDUCTION_PER_YEAR,
+    );
+    absolute / STATUTORY_CONVERSION_RATE
 }
 
 /// The effective conversion rate for a retirement age and year under a given
@@ -725,8 +758,11 @@ impl PensionSimulator {
             depletion_ages.push(depletion_age);
 
             // ── Quality of life score ────────────────────────────────────────
-            // Adequacy is judged on total retirement income: AHV counts toward
-            // covering needs just as much as the BVG annuity does.
+            // Adequacy is judged on **real** total retirement income: the real BVG annuity
+            // plus the indexed AHV, both in today's CHF, against today's CHF need
+            // (documents/ECONOMIC_SCENARIOS.md §1.4). The static model already deflates the
+            // BVG annuity and holds the AHV in real terms, so the two halves are in the
+            // same unit here.
             let total_real_monthly = real_monthly + ahv_monthly;
             let coverage = total_real_monthly / self.monthly_retirement_needs;
             let qol = self.quality_of_life_score(coverage, depleted);
@@ -836,6 +872,13 @@ impl PensionSimulator {
                 simulate_regime_path(total_years, None, &transitions, &mut rng);
 
             // ── Accumulation phase ──────────────────────────────────────
+            //
+            // Units (documents/ECONOMIC_SCENARIOS.md §1.4): the household's state is real.
+            // The balances here are nominal only because the returns drawn are nominal;
+            // contributions are held constant in **real** terms, so each year's contribution
+            // is multiplied by the price index at the start of that year. Adding a constant
+            // nominal contribution instead would let the contribution shrink in real terms
+            // over a 35-year career and understate the accumulated capital.
             let mut capital = self.existing_bvg_capital;
             let mut cumulative_inflation = 1.0f64;
             let mut n_recession_years = 0usize;
@@ -845,8 +888,10 @@ impl PensionSimulator {
                 let bvg_rate = Self::bvg_contribution_rate_at_age(age_this_year);
                 let annual_contribution =
                     coordinated_salary(working_income) * bvg_rate + self.pillar3a_annual;
+                let index_at_start_of_year = cumulative_inflation;
 
-                capital = capital * (1.0 + returns[year]) + annual_contribution;
+                capital =
+                    capital * (1.0 + returns[year]) + annual_contribution * index_at_start_of_year;
                 cumulative_inflation *= 1.0 + inflations[year];
 
                 if matches!(regimes[year], Regime::Recession | Regime::Stagflation) {
@@ -859,15 +904,21 @@ impl PensionSimulator {
                 regimes.get(years_working.saturating_sub(1)).copied().unwrap_or(Regime::Normal);
             regime_at_retirement.push(regime_near_retirement);
 
-            // BVG annuity only, matching `run`. AHV is added back explicitly
-            // wherever total income is required.
+            // BVG annuity only, matching `run`. AHV is added back explicitly wherever total
+            // income is required.
+            //
+            // The BVG annuity is fixed in **nominal** terms (a Swiss fund indexes it only if
+            // its regulations say so), so its real value decays with the price level. The AHV
+            // is adjusted to prices and wages, so it is constant in real terms. The two are
+            // therefore deflated differently, and the adequacy check below adds a real BVG
+            // figure to a real AHV figure.
             let bvg_annual_pension = capital * bvg_conversion;
             let monthly_pension = bvg_annual_pension / 12.0;
-            let real_monthly = monthly_pension / cumulative_inflation;
-            let total_monthly_pension = monthly_pension + ahv_monthly;
+            let bvg_real_monthly = deflate(monthly_pension, cumulative_inflation);
+            let ahv_real_monthly = ahv_monthly;
 
             capitals.push(capital);
-            real_pensions.push(real_monthly);
+            real_pensions.push(bvg_real_monthly);
 
             // ── Drawdown phase ──────────────────────────────────────────
             let mut residual = capital * 0.15;
@@ -876,8 +927,12 @@ impl PensionSimulator {
 
             for year in years_working..total_years {
                 infl_accum *= 1.0 + inflations[year];
-                let needs_today_equiv = self.monthly_retirement_needs * (infl_accum);
-                let gap = (needs_today_equiv - total_monthly_pension).max(0.0) * 12.0;
+                // The need is real, so its nominal value grows with the index; the AHV is
+                // indexed too, so its nominal value grows with the same index; the BVG
+                // annuity does not.
+                let needs_nominal = self.monthly_retirement_needs * infl_accum;
+                let ahv_nominal = ahv_real_monthly * infl_accum;
+                let gap = (needs_nominal - (monthly_pension + ahv_nominal)).max(0.0) * 12.0;
 
                 if gap > 0.0 {
                     // residual also earns/loses returns during drawdown
@@ -894,9 +949,11 @@ impl PensionSimulator {
                 depleted_count += 1;
             }
 
-            // Adequacy is judged on total retirement income: AHV counts toward
-            // covering needs just as much as the BVG annuity does.
-            let total_real_monthly = real_monthly + ahv_monthly;
+            // Adequacy is judged on **real** total retirement income: the real BVG annuity
+            // plus the indexed AHV, both in today's CHF, against today's CHF need. Adding a
+            // real BVG figure to a nominal AHV figure -- which this check used to do -- is
+            // the unit error §1.4 of the document names.
+            let total_real_monthly = bvg_real_monthly + ahv_real_monthly;
             let coverage = total_real_monthly / self.monthly_retirement_needs;
             qol_scores.push(self.quality_of_life_score(coverage, depleted));
             if total_real_monthly >= self.monthly_retirement_needs {
@@ -982,6 +1039,8 @@ impl PensionSimulator {
                 &mut rng,
             );
 
+            // Units exactly as in `run_regime_switching`: real contributions, nominal
+            // balances, and the same index at the start of each service year.
             let mut capital = self.existing_bvg_capital;
             let mut cumulative_inflation = 1.0f64;
 
@@ -990,17 +1049,19 @@ impl PensionSimulator {
                 let bvg_rate = Self::bvg_contribution_rate_at_age(age_this_year);
                 let annual_contribution =
                     coordinated_salary(working_income) * bvg_rate + self.pillar3a_annual;
-                capital = capital * (1.0 + returns[year]) + annual_contribution;
+                let index_at_start_of_year = cumulative_inflation;
+                capital =
+                    capital * (1.0 + returns[year]) + annual_contribution * index_at_start_of_year;
                 cumulative_inflation *= 1.0 + inflations[year];
             }
 
             let bvg_annual_pension = capital * bvg_conversion;
             let monthly_pension = bvg_annual_pension / 12.0;
-            let real_monthly = monthly_pension / cumulative_inflation;
-            let total_monthly_pension = monthly_pension + ahv_monthly;
+            let bvg_real_monthly = deflate(monthly_pension, cumulative_inflation);
+            let ahv_real_monthly = ahv_monthly;
 
             capitals.push(capital);
-            real_pensions.push(real_monthly);
+            real_pensions.push(bvg_real_monthly);
 
             let mut residual = capital * 0.15;
             let mut depleted = false;
@@ -1008,8 +1069,9 @@ impl PensionSimulator {
 
             for year in years_working..total_years {
                 infl_accum *= 1.0 + inflations[year];
-                let needs_today_equiv = self.monthly_retirement_needs * infl_accum;
-                let gap = (needs_today_equiv - total_monthly_pension).max(0.0) * 12.0;
+                let needs_nominal = self.monthly_retirement_needs * infl_accum;
+                let ahv_nominal = ahv_real_monthly * infl_accum;
+                let gap = (needs_nominal - (monthly_pension + ahv_nominal)).max(0.0) * 12.0;
 
                 if gap > 0.0 {
                     residual = residual * (1.0 + returns[year]) - gap;
@@ -1025,9 +1087,11 @@ impl PensionSimulator {
                 depleted_count += 1;
             }
 
-            // Adequacy is judged on total retirement income: AHV counts toward
-            // covering needs just as much as the BVG annuity does.
-            let total_real_monthly = real_monthly + ahv_monthly;
+            // Adequacy is judged on **real** total retirement income: the real BVG annuity
+            // plus the indexed AHV, both in today's CHF, against today's CHF need. Adding a
+            // real BVG figure to a nominal AHV figure -- which this check used to do -- is
+            // the unit error §1.4 of the document names.
+            let total_real_monthly = bvg_real_monthly + ahv_real_monthly;
             let coverage = total_real_monthly / self.monthly_retirement_needs;
             qol_scores.push(self.quality_of_life_score(coverage, depleted));
             if total_real_monthly >= self.monthly_retirement_needs {

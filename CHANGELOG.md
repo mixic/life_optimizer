@@ -7,6 +7,58 @@ The project does not issue numbered releases. Dates are the date of the change.
 
 ---
 
+## Unreleased — 2026-12-02
+
+Mathematical and statutory hardening across `INFORMATION_WARFARE.md`,
+`ECONOMIC_SCENARIOS.md` and `EARLY_RETIREMENT.md`. The full delta, with the test that pins
+each item and the caveat that survives it, is in
+[`documents/MATHEMATICAL_HARDENING_CHANGELOG.md`](documents/MATHEMATICAL_HARDENING_CHANGELOG.md).
+
+### Correctness
+
+- **A duplicate equation number (24)** in `INFORMATION_WARFARE.md` — the expected instalment
+  damage and the private return to lying shared it. Renumbered to (25) and (26).
+- **Theorem 6's corner case was backwards.** Above the critical time cost the optimum is
+  `T → 0` (one concentrated claim), not `T → ∞`; the boundary case is a tangency at `z = 2`,
+  not an interior extremum. The document's own proof contradicted its statement.
+- **The four-state Markov chain's quoted stationary distribution was wrong.** The matrix in
+  `ECONOMIC_SCENARIOS.md` implies `[0.1644, 0.5963, 0.1796, 0.0598]`, not `[0.19, 0.62,
+  0.14, 0.05]`. `stationary_distribution` now solves `π = πP` exactly (residual `1.1e-16`),
+  and the document reports the calibration target and the solved frequency side by side.
+- **`src/economic_regimes.rs` used a different matrix** from the one the document specifies;
+  it now uses the document's.
+- **AHVG Art. 10 bridge contributions were computed and never charged**, so every early
+  retirement was cheaper than the plan it was describing. They are charged now.
+- **AHVG Art. 40a Abs. 3's 40% low-income relief was stated and never applied.** Applied.
+- **The second pillar was one tier**, so the statutory 6.8% was applied to salary above the
+  mandatory ceiling. Mandatory and extra-mandatory capital are now separate, and the annuity
+  is the shadow calculation `max(capital · applied, mandatory · 6.8%)`.
+- **Part-time BVG contributions were multiplied by the employment fraction twice.**
+- **Real and nominal CHF were mixed**: the nominal return is now constructed as
+  `(1 + r)(1 + π)` including the cross term, real contributions are indexed, the adequacy
+  check compares real with real, and §1.4 of `ECONOMIC_SCENARIOS.md` states the convention.
+- **The pension-loss formula divided by the adequacy floor** rather than the baseline and
+  changed sign between the text and the tables. One convention now: loss is positive when
+  the stress scenario is worse.
+- **`--conversion-rate` was mapped onto the statutory parameter**, so the CLI printed the
+  fund's applied rate and the statutory floor swapped. It now sets the applied rate.
+
+### Verification
+
+- `multipolar_sim`'s information module: 21 tests, six of them new — the `r ≤ κ` coupling
+  domain, the interior-vs-floor reversion target, irreducibility, the ring radius at `n ≥ 3`
+  and `n = 2`, the instalment tangency and corner, and the credibility clip.
+- `economic_regimes`: 7 new tests, including the exact stationary residual and the
+  deflation identities.
+- `early_retirement`: 33 integration tests, nine of them new — bridge contributions charged,
+  the low-income relief, the BVG tiers and shadow calculation, the part-time double count,
+  the three-step cap (with a brute-force check), same-year aggregation, the 3a window, and
+  the `terminal_wealth_weight` sign.
+- `tools/plot_information_warfare.py --verify` checks the ring radius, the tangency and the
+  corner direction numerically before it draws anything.
+
+---
+
 ## Unreleased — 2026-10-18
 
 A response to an external review of the repository. The review was audited first, in

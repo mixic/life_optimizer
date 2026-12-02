@@ -58,12 +58,8 @@ pub enum RegionId {
 }
 
 impl RegionId {
-    pub const ALL: [RegionId; 4] = [
-        RegionId::West,
-        RegionId::China,
-        RegionId::Emerging,
-        RegionId::Frontier,
-    ];
+    pub const ALL: [RegionId; 4] =
+        [RegionId::West, RegionId::China, RegionId::Emerging, RegionId::Frontier];
 
     pub fn name(self) -> &'static str {
         match self {
@@ -157,9 +153,8 @@ impl SimulationConfig {
                 }
                 "--seed" => {
                     let raw = parse_val("--seed", iter.next())?;
-                    cfg.seed = raw
-                        .parse::<u64>()
-                        .map_err(|_| format!("Invalid --seed value: `{raw}`"))?;
+                    cfg.seed =
+                        raw.parse::<u64>().map_err(|_| format!("Invalid --seed value: `{raw}`"))?;
                 }
                 "--automation-dampening" => {
                     let raw = parse_val("--automation-dampening", iter.next())?;
@@ -169,9 +164,9 @@ impl SimulationConfig {
                 }
                 "--frontier-governance-mean" => {
                     let raw = parse_val("--frontier-governance-mean", iter.next())?;
-                    cfg.frontier_governance_mean = raw
-                        .parse::<f64>()
-                        .map_err(|_| format!("Invalid --frontier-governance-mean value: `{raw}`"))?;
+                    cfg.frontier_governance_mean = raw.parse::<f64>().map_err(|_| {
+                        format!("Invalid --frontier-governance-mean value: `{raw}`")
+                    })?;
                 }
                 "--frontier-governance-sd" => {
                     let raw = parse_val("--frontier-governance-sd", iter.next())?;
@@ -310,11 +305,7 @@ impl RegionState {
     }
 
     pub fn local_share(&self) -> f64 {
-        let bonus = if self.nationalist_active {
-            self.nationalism_boost
-        } else {
-            0.0
-        };
+        let bonus = if self.nationalist_active { self.nationalism_boost } else { 0.0 };
         (self.base_local_share + bonus).clamp(0.0, 0.95)
     }
 }
@@ -344,21 +335,9 @@ pub struct RegionSummary {
 pub fn aggregate_value_capture(report: &SimulationReport) -> (f64, f64, f64) {
     let total: f64 = report.regions.iter().map(|r| r.total_value).sum();
     let total = total.max(f64::EPSILON);
-    let p: f64 = report
-        .regions
-        .iter()
-        .map(|r| r.value_share_producer * r.total_value)
-        .sum();
-    let i: f64 = report
-        .regions
-        .iter()
-        .map(|r| r.value_share_intermediary * r.total_value)
-        .sum();
-    let a: f64 = report
-        .regions
-        .iter()
-        .map(|r| r.value_share_automation * r.total_value)
-        .sum();
+    let p: f64 = report.regions.iter().map(|r| r.value_share_producer * r.total_value).sum();
+    let i: f64 = report.regions.iter().map(|r| r.value_share_intermediary * r.total_value).sum();
+    let a: f64 = report.regions.iter().map(|r| r.value_share_automation * r.total_value).sum();
     (p / total, i / total, a / total)
 }
 
@@ -388,11 +367,7 @@ pub fn step_region(
     // 1. Update resource nationalism state (feedback from lived conflict + optional reversal).
     if region.nationalist_active {
         // High governance and low speculative pressure can ease nationalist export restrictions.
-        let unwind_prob = if phi <= 1.05 && region.governance > 0.65 {
-            0.06
-        } else {
-            0.015
-        };
+        let unwind_prob = if phi <= 1.05 && region.governance > 0.65 { 0.06 } else { 0.015 };
         if rng.next_f64() < unwind_prob {
             region.nationalist_active = false;
         }
@@ -432,8 +407,7 @@ pub fn step_region(
     let governance_factor = 1.0 + 0.3 * region.governance;
     let conflict_wage_multiplier = if in_conflict { -0.35 } else { 1.0 };
 
-    let raw_wage_delta =
-        0.018 * bargaining_factor * governance_factor * conflict_wage_multiplier;
+    let raw_wage_delta = 0.018 * bargaining_factor * governance_factor * conflict_wage_multiplier;
     region.wage = (region.wage + raw_wage_delta).clamp(0.01, 1.0);
 
     if region.wage >= cfg.lewis_threshold {
@@ -524,8 +498,8 @@ pub fn run_simulation(cfg: SimulationConfig) -> SimulationReport {
                 step_region(r, phi, automation_share, &cfg, &mut rng);
             }
 
-            automation_share = (automation_share * (1.0 + cfg.automation_growth_rate))
-                .min(cfg.automation_cap);
+            automation_share =
+                (automation_share * (1.0 + cfg.automation_growth_rate)).min(cfg.automation_cap);
         }
 
         final_automation_acc += automation_share;
@@ -550,8 +524,8 @@ pub fn run_simulation(cfg: SimulationConfig) -> SimulationReport {
         let (c10, c50, c90) = percentiles(&mut conflict_years_hist[idx]);
         let (w10, w50, w90) = percentiles(&mut final_wages_hist[idx]);
 
-        let total_val = (sum_producer[idx] + sum_intermediary[idx] + sum_automation[idx])
-            .max(f64::EPSILON);
+        let total_val =
+            (sum_producer[idx] + sum_intermediary[idx] + sum_automation[idx]).max(f64::EPSILON);
 
         RegionSummary {
             region: RegionId::ALL[idx],
@@ -594,14 +568,7 @@ pub fn render(report: &SimulationReport) -> String {
     ));
     out.push_str(&format!(
         "{:<9}{:>12}{:>12}{:>10}{:>8}{:>10}{:>10}{:>10}\n",
-        "region",
-        "conflict p10",
-        "median",
-        "p90",
-        "lewis",
-        "wage p10",
-        "median",
-        "p90"
+        "region", "conflict p10", "median", "p90", "lewis", "wage p10", "median", "p90"
     ));
     for r in &report.regions {
         out.push_str(&format!(
@@ -680,9 +647,7 @@ pub struct Rng {
 
 impl Rng {
     pub fn new(seed: u64) -> Self {
-        Self {
-            state: if seed == 0 { 0x9E37_79B9_7F4A_7C15 } else { seed },
-        }
+        Self { state: if seed == 0 { 0x9E37_79B9_7F4A_7C15 } else { seed } }
     }
 
     pub fn next_u64(&mut self) -> u64 {
@@ -773,7 +738,8 @@ mod tests {
         });
 
         for r in &report.regions {
-            let sum = r.value_share_producer + r.value_share_intermediary + r.value_share_automation;
+            let sum =
+                r.value_share_producer + r.value_share_intermediary + r.value_share_automation;
             assert!((sum - 1.0).abs() < 1e-9, "shares did not sum to 1.0: {sum}");
         }
     }

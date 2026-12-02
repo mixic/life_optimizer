@@ -599,7 +599,12 @@ fn run_early_retirement(args: &EarlyRetirementArgs) {
         None => RetirementParameters::default().capital_withdrawal_tax,
     };
     let params = RetirementParameters {
-        bvg_conversion_rate: args.conversion_rate,
+        // `--conversion-rate` is the rate the caller's fund *applies*, not the statutory
+        // floor: a fund quoting 5.2% is what a plan has to be priced on, and the floor stays
+        // at 6.8% so the shadow calculation can be reported beside it. The earlier mapping
+        // put the fund's rate into `bvg_conversion_rate`, which is the statutory parameter,
+        // and printed the two rates swapped.
+        bvg_applied_conversion_rate: args.conversion_rate,
         bvg_early_reduction_per_year: args.early_reduction,
         capital_withdrawal_tax: capital_tax,
         ..RetirementParameters::default()
@@ -648,11 +653,22 @@ fn run_early_retirement(args: &EarlyRetirementArgs) {
         entitlements.ahv_early_reduction * 100.0
     );
     println!(
-        "    BVG capital:          {:>12.0}          (conversion rate {:.3}%)",
+        "    BVG capital:          {:>12.0}          (mandatory {:.0} / extra-mandatory {:.0})",
         entitlements.bvg_capital,
-        entitlements.effective_conversion_rate * 100.0
+        entitlements.bvg_mandatory_capital,
+        entitlements.bvg_extra_mandatory_capital
     );
-    println!("    BVG annuity if whole: {:>12.0} a year", entitlements.bvg_annuity_annual);
+    let shadow_floor = if entitlements.bvg_mandatory_capital > 0.0 {
+        entitlements.bvg_shadow_annuity / entitlements.bvg_mandatory_capital
+    } else {
+        0.0
+    };
+    println!(
+        "    BVG annuity if whole: {:>12.0} a year  (fund applies {:.3}%, statutory floor {:.3}%)",
+        entitlements.bvg_annuity_annual,
+        entitlements.bvg_applied_rate * 100.0,
+        shadow_floor * 100.0
+    );
     println!("    Pillar 3a capital:    {:>12.0}", entitlements.pillar3a_capital);
     println!("    Taxable savings:      {:>12.0}", entitlements.bridge_capital);
     println!(
@@ -709,6 +725,12 @@ fn run_early_retirement(args: &EarlyRetirementArgs) {
         println!("    total (AHVG Art. 3 Abs. 1bis, Art. 10). The range is real: the amount is a");
         println!("    table assessed on wealth and rental income, not a rate, so a single figure");
         println!("    would be a claim about your balance sheet.");
+        println!(
+            "    CHARGED in this plan: CHF {:.0} a year, CHF {:.0} in total, at the statutory",
+            entitlements.bridge_ahv_contribution_annual,
+            entitlements.bridge_ahv_contributions_charged
+        );
+        println!("    minimum — so the bridge cost here is a lower bound, not an estimate.");
     }
     if args.conversion_rate
         <= crate::early_retirement::RetirementParameters::default().bvg_conversion_rate + 1e-9
@@ -734,16 +756,23 @@ fn run_early_retirement(args: &EarlyRetirementArgs) {
     let years = args.life_expectancy.saturating_sub(args.retirement_age).max(1) as usize;
 
     // The committed income each year, and therefore the withdrawal each year *requires*.
-    // Before the AHV reference age there is no AHV in it, which is what makes the bridge
-    // years expensive.
+    // Before the AHV draw age there is no AHV in it, which is what makes the bridge years
+    // expensive; and until the **reference** age the non-employed AHV contribution of AHVG
+    // Art. 10 is a charge on the same bridge, so it is subtracted rather than only printed.
     let bridge_income: Vec<f64> = (0..years)
         .map(|offset| {
             let age = args.retirement_age + offset as u32;
-            if age < 65 {
+            let pension = if age < entitlements.ahv_draw_age {
                 annuity_income - entitlements.ahv_annual
             } else {
                 annuity_income
-            }
+            };
+            let contribution = if age < entitlements.ahv_reference_age {
+                entitlements.bridge_ahv_contribution_annual
+            } else {
+                0.0
+            };
+            pension - contribution
         })
         .collect();
     let required = early_retirement::required_withdrawals(&bridge_income, need.lifestyle_annual);
@@ -1108,8 +1137,12 @@ fn run_early_retirement(args: &EarlyRetirementArgs) {
     println!("  {}", "-".repeat(74));
     println!("  It does not forecast returns. The Monte Carlo draws a declared distribution in");
     println!("  real terms; it is not fitted and not a market view. It does not model your");
-    println!("  fund's regulations beyond the two figures you passed. It does not model the");
-    println!("  three-step limit on drawing second-pillar capital. And it takes the");
+    println!("  fund's regulations beyond the two figures you passed. It does not apply the");
+    println!("  three-step limit inside the risk sweep: the cap is enforced on the discretionary");
+    println!(
+        "  schedule by `optimise_withdrawal_steps`, but the sweep funds the consumption floor"
+    );
+    println!("  from the pot directly, because the model has no cash bucket. And it takes the");
     println!("  consumption profile as given: change the profile and the answer changes,");
     println!("  which is the point rather than a defect.");
 

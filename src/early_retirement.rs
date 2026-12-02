@@ -197,6 +197,38 @@ pub struct RetirementParameters {
     pub bvg_entry_threshold: f64,
     /// BVG minimum interest rate credited to the retirement capital.
     pub bvg_min_interest: f64,
+    /// BVG upper limit on the insured salary: the ceiling of the mandatory scheme
+    /// (BVG Art. 8 Abs. 1). Salary above it is *extra-mandatory* and follows the fund.
+    pub bvg_upper_limit: f64,
+    /// The conversion rate the fund actually applies to the whole retirement assets.
+    ///
+    /// The statutory 6.8% is a floor on the **mandatory** part, protected by the shadow
+    /// calculation; the aggregate actually applied across 1,257 Swiss funds was 5.22%
+    /// (EARLY_RETIREMENT.md §4.3). Defaulting to the statutory floor is deliberate -- it is
+    /// what the law guarantees -- and a plan built on it overstates the annuity.
+    pub bvg_applied_conversion_rate: f64,
+    /// Declared increment of the conversion rate per year of deferral past the reference
+    /// age. Reglementary: each fund writes its own schedule (ECONOMIC_SCENARIOS.md §4.2).
+    pub bvg_deferral_increment_per_year: f64,
+    /// Minimum annual AHV old-age pension, single person: 13 x CHF 1,260 from 2026.
+    ///
+    /// Used only for the AHVG Art. 40a Abs. 3 threshold, which is expressed as a multiple of
+    /// the minimum annual pension rather than in francs.
+    pub ahv_min_annual_single: f64,
+    /// The multiple of the minimum annual pension below which AHVG Art. 40a Abs. 3 applies.
+    pub ahv_low_income_threshold_multiple: f64,
+    /// The relief on the early-draw reduction for low incomes (AHVG Art. 40a Abs. 3).
+    pub ahv_low_income_relief: f64,
+    /// Declared annual AHVG Art. 10 contribution charged in each non-employed bridge year.
+    ///
+    /// The statute's amount is a table assessed on wealth and rental income, so it is a
+    /// range and not a rate. The model charges the statutory minimum by default and reports
+    /// the range, which makes the bridge cost a **lower bound**.
+    pub ahv_non_employed_annual_assumed: f64,
+    /// Earliest age at which Pillar 3a capital may be drawn (BVV 3 Art. 3 Abs. 1).
+    pub pillar3a_earliest_age: u32,
+    /// Maximum number of Pillar 2 capital-withdrawal steps (BVG Art. 13a Abs. 2).
+    pub bvg_max_withdrawal_steps: usize,
     /// Maximum annual Pillar 3a contribution for an employee with a pension fund.
     pub pillar3a_max_annual: f64,
     /// Minimum annual AHV contribution for a non-employed person (AHV alone).
@@ -242,6 +274,27 @@ impl Default for RetirementParameters {
             bvg_coordination_deduction: 26_460.0,
             bvg_entry_threshold: 22_680.0,
             bvg_min_interest: 0.0125,
+            // BVG Art. 8 Abs. 1: the upper limit of the insured salary is CHF 90,720, so the
+            // mandatory insured salary is at most 90,720 - 26,460 = 64,260. Salary above the
+            // limit is extra-mandatory and follows the fund's own regulations.
+            bvg_upper_limit: 90_720.0,
+            // Defaults to the statutory floor, which is what the law guarantees on the
+            // mandatory part. The aggregate applied rate is 5.22%, so a plan using the
+            // default overstates the annuity by about a quarter -- see §4.3.
+            bvg_applied_conversion_rate: crate::monte_carlo::STATUTORY_CONVERSION_RATE,
+            // Declared, and identical to `monte_carlo::DEFERRAL_INCREMENT_PER_YEAR` so the
+            // two projection engines cannot disagree about the deferral schedule.
+            bvg_deferral_increment_per_year: crate::monte_carlo::DEFERRAL_INCREMENT_PER_YEAR,
+            // 13 x CHF 1,260 from 2026 (AHVG Art. 34ter). The minimum, not the maximum.
+            ahv_min_annual_single: 16_380.0,
+            ahv_low_income_threshold_multiple: 2.0,
+            ahv_low_income_relief: 0.40,
+            // AHVG Art. 10: a table amount between CHF 530 and CHF 26,500, assessed on
+            // wealth and rental income (AHVV Art. 28). The minimum is charged by default and
+            // the range is reported, so the bridge cost is a lower bound rather than a guess.
+            ahv_non_employed_annual_assumed: 530.0,
+            pillar3a_earliest_age: 60,
+            bvg_max_withdrawal_steps: 3,
             pillar3a_max_annual: 7_258.0,
             // Non-employed AHV contributions are a fixed table amount, not a rate:
             // AHVG Art. 10 Abs. 1 gives a minimum of CHF 435 and a maximum of fifty times
@@ -363,6 +416,77 @@ impl RetirementParameters {
                     source: "BVV 2 Art. 12 lit. k: 1.25% from 1 January 2024, confirmed unchanged \
                              for 2026 by the Federal Council on 5 November 2025",
                     vintage: "2026",
+                },
+            ),
+            (
+                "BVG upper limit of the insured salary",
+                Provenance::Sourced {
+                    source: "BVG Art. 8 Abs. 1: upper limit CHF 90,720, so the mandatory \
+                             insured salary is at most 90,720 - 26,460 = 64,260. Salary above \
+                             the limit is extra-mandatory (Ueberobligatorium) and follows the \
+                             fund's own regulations rather than the statutory minimum",
+                    vintage: "2026",
+                },
+            ),
+            (
+                "BVG applied conversion rate (whole retirement assets)",
+                Provenance::VariesByFundOrCanton {
+                    basis: "the statutory 6.8% is a FLOOR on the mandatory part, protected by \
+                            the shadow calculation: the fund must compare the annuity it would \
+                            pay with the statutory minimum on the mandatory capital and pay the \
+                            higher. The aggregate actually applied across 1,257 funds and CHF \
+                            1,352 bn was 5.22%, against 5.17% planned five years ahead, so a \
+                            plan priced at the statutory floor overstates the annuity by about \
+                            a quarter. The default is the floor because that is what the law \
+                            guarantees; read the fund's own statement to replace it",
+                },
+            ),
+            (
+                "BVG conversion-rate deferral increment",
+                Provenance::VariesByFundOrCanton {
+                    basis: "no statutory schedule: deferral past the reference age is a \
+                            reglementary benefit, like the early-draw reduction. This model \
+                            uses the same declared 0.2 percentage points a year as \
+                            monte_carlo::DEFERRAL_INCREMENT_PER_YEAR so the two engines agree",
+                },
+            ),
+            (
+                "AHV minimum annual pension, single",
+                Provenance::Sourced {
+                    source: "BSV, Betraege gueltig ab dem 1. Januar 2026: minimum old-age \
+                             pension CHF 1,260 a month, 13 payments from 2026 under AHVG Art. \
+                             34ter, giving CHF 16,380. Used only for the AHVG Art. 40a Abs. 3 \
+                             threshold, which is a multiple of the minimum pension",
+                    vintage: "2026",
+                },
+            ),
+            (
+                "AHV low-income relief on the early-draw reduction",
+                Provenance::Sourced {
+                    source: "AHVG Art. 40a Abs. 3: where the average annual income is below \
+                             twice the minimum annual pension, the reduction under Abs. 1 is \
+                             itself reduced by 40%, so the cut becomes 4.08% a year rather \
+                             than 6.8%. The threshold is declared as twice the single minimum \
+                             pension for both filing statuses",
+                    vintage: "2025",
+                },
+            ),
+            (
+                "Pillar 3a earliest draw",
+                Provenance::Sourced {
+                    source: "BVV 3 Art. 3 Abs. 1: third-pillar capital may ordinarily be drawn \
+                             five years before the reference age, i.e. from 60, and the person \
+                             does not have to stop working",
+                    vintage: "2025",
+                },
+            ),
+            (
+                "Pillar 2 maximum withdrawal steps",
+                Provenance::Sourced {
+                    source: "BVG Art. 13a Abs. 2: retirement capital may be drawn in at most \
+                             three steps, subject to the fund's regulations and to the \
+                             same-year aggregation of DBG Art. 38",
+                    vintage: "2025",
                 },
             ),
             (
@@ -526,12 +650,30 @@ pub struct Entitlements {
     pub ahv_draw_age: u32,
     /// The reduction actually applied, as a fraction.
     pub ahv_early_reduction: f64,
+    /// Whether the AHVG Art. 40a Abs. 3 relief on that reduction was applied, because the
+    /// person's average income falls below twice the minimum annual pension.
+    pub ahv_low_income_relief_applied: bool,
+    /// The reference age AHV is drawn at when the pension is not deferred, which is also the
+    /// age to which non-employed contributions are owed (AHVG Art. 3 Abs. 1bis).
+    pub ahv_reference_age: u32,
     pub bvg_capital: f64,
+    /// The mandatory (Obligatorium) part of that capital: it earns the statutory minimum
+    /// interest and is protected by the conversion-rate shadow calculation.
+    pub bvg_mandatory_capital: f64,
+    /// The extra-mandatory (Ueberobligatorium) part, which follows the fund's regulations.
+    pub bvg_extra_mandatory_capital: f64,
+    /// The rate the fund applies, after the early-draw reduction and any deferral increment.
+    pub bvg_applied_rate: f64,
+    /// The statutory shadow annuity: `mandatory_capital * statutory_rate`. The fund must pay
+    /// at least this, whatever rate it applies to the whole assets.
+    pub bvg_shadow_annuity: f64,
     /// The conversion rate applied to that capital, after early-withdrawal reduction.
     pub effective_conversion_rate: f64,
     /// Annual BVG pension if the whole capital is annuitised.
     pub bvg_annuity_annual: f64,
     pub pillar3a_capital: f64,
+    /// Earliest age at which the third-pillar capital may be drawn (BVV 3 Art. 3 Abs. 1).
+    pub pillar3a_earliest_draw_age: u32,
     /// Capital available to fund the years between retirement and the AHV/annuity start.
     pub bridge_capital: f64,
     /// Years between retirement and the AHV reference age in which a non-employed person
@@ -543,6 +685,12 @@ pub struct Entitlements {
     /// does not know.
     pub bridge_ahv_contributions_min: f64,
     pub bridge_ahv_contributions_max: f64,
+    /// The annual amount actually **charged** in each bridge year, from the declared
+    /// assumption. This is the number the withdrawal plan and the shortfall test use; the
+    /// range above is what the plan would cost at the table's two ends.
+    pub bridge_ahv_contribution_annual: f64,
+    /// `bridge_ahv_contribution_annual * non_employed_years`: the whole bridge charge.
+    pub bridge_ahv_contributions_charged: f64,
 }
 
 /// Project entitlements for a retirement age and employment level.
@@ -590,38 +738,88 @@ pub fn project(
         .ahv_reference_age
         .saturating_sub(ahv_draw_age)
         .min(params.ahv_reference_age.saturating_sub(params.ahv_earliest_age));
-    let ahv_early_reduction = f64::from(early_years) * params.ahv_reduction_per_early_year;
+
+    // AHVG Art. 40a Abs. 3: where the average annual income is below twice the minimum
+    // annual pension, the actuarial reduction itself is cut by 40%. The average income over
+    // the career is not observed by the model, so the declared proxy is the insured income
+    // at retirement -- the same salary the rest of the projection uses. The proxy is stated
+    // rather than hidden because it decides whether a low earner gets the relief.
+    let average_income_proxy = household.full_time_salary * work_fraction;
+    let low_income_threshold =
+        params.ahv_min_annual_single * params.ahv_low_income_threshold_multiple;
+    let ahv_low_income_relief_applied =
+        average_income_proxy < low_income_threshold && early_years > 0;
+    let reduction_per_early_year = if ahv_low_income_relief_applied {
+        params.ahv_reduction_per_early_year * (1.0 - params.ahv_low_income_relief)
+    } else {
+        params.ahv_reduction_per_early_year
+    };
+    let ahv_early_reduction = f64::from(early_years) * reduction_per_early_year;
     let ahv_annual = full_pension * record_fraction * (1.0 - ahv_early_reduction).max(0.0);
 
-    // ---- BVG ---------------------------------------------------------------
-    let insured_salary =
-        (household.full_time_salary * work_fraction - params.bvg_coordination_deduction).max(0.0);
-    let insured = if household.full_time_salary * work_fraction >= params.bvg_entry_threshold {
-        insured_salary
+    // ---- BVG, split into mandatory and extra-mandatory ---------------------
+    //
+    // The mandatory scheme insures salary between the entry threshold and the upper limit;
+    // everything above the upper limit is extra-mandatory and follows the fund. The split
+    // matters twice: the statutory minimum interest and the 6.8% shadow conversion rate
+    // protect only the mandatory part, and a plan that applies 6.8% to a salary of
+    // CHF 200,000 overstates the guaranteed pension.
+    let insured_full = household.full_time_salary * work_fraction;
+    let entry_ok = insured_full >= params.bvg_entry_threshold;
+    let mandatory_insured = if entry_ok {
+        (insured_full.min(params.bvg_upper_limit) - params.bvg_coordination_deduction).max(0.0)
     } else {
         0.0
     };
+    let extra_mandatory_insured =
+        if entry_ok { (insured_full - params.bvg_upper_limit).max(0.0) } else { 0.0 };
+    let total_insured = mandatory_insured + extra_mandatory_insured;
+    let mandatory_share = if total_insured > 0.0 { mandatory_insured / total_insured } else { 1.0 };
+    let mut mandatory_capital = household.bvg_capital_now * mandatory_share;
+    let mut extra_capital = household.bvg_capital_now * (1.0 - mandatory_share);
+
     // The statutory age-banded savings rates, applied by the age at each year of service.
     // Flat-rate would misstate the accumulation of anyone retiring in their fifties,
     // because the bands step up sharply at 45 and again at 55.
-    let mut capital = household.bvg_capital_now;
+    //
+    // `mandatory_insured` already carries the employment fraction: it is built from
+    // `salary * work_fraction`. Multiplying the contribution by `work_fraction` again -- as
+    // the first version did -- charged a 60% employee 36% of the contribution and understated
+    // every part-time plan's second pillar.
     for year in 0..years_to_retirement {
         let age = household.current_age + year;
         let rate = bvg_savings_rate(age);
-        let contribution = insured * rate * work_fraction;
-        capital = capital * (1.0 + params.bvg_min_interest) + contribution;
+        mandatory_capital =
+            mandatory_capital * (1.0 + params.bvg_min_interest) + mandatory_insured * rate;
+        extra_capital =
+            extra_capital * (1.0 + params.bvg_min_interest) + extra_mandatory_insured * rate;
     }
-    let bvg_capital = capital;
+    let bvg_capital = mandatory_capital + extra_capital;
 
-    // Every year of early withdrawal cuts the conversion rate, so the annuity bought with
-    // a given capital is smaller as well as the capital itself being smaller. The first
+    // Every year of early withdrawal cuts the conversion rate, so the annuity bought with a
+    // given capital is smaller as well as the capital itself being smaller. The first
     // version of this formula compared the retirement age against the *earliest permitted*
     // age, which is always zero years of reduction and silently made early retirement
     // free in Pillar 2. The test below caught it.
     let bvg_early_years = params.bvg_reference_age.saturating_sub(retirement_age);
-    let effective_conversion_rate = (params.bvg_conversion_rate
-        - f64::from(bvg_early_years) * params.bvg_early_reduction_per_year)
-        .max(0.0);
+    let bvg_deferral_years = retirement_age.saturating_sub(params.bvg_reference_age);
+    let schedule = |base: f64| -> f64 {
+        (base - f64::from(bvg_early_years) * params.bvg_early_reduction_per_year
+            + f64::from(bvg_deferral_years) * params.bvg_deferral_increment_per_year)
+            .max(0.0)
+    };
+    let applied_rate = schedule(params.bvg_applied_conversion_rate);
+    let statutory_rate = schedule(params.bvg_conversion_rate);
+
+    // The shadow calculation: the fund may apply less than the statutory rate to the whole
+    // assets, but it must pay at least the statutory rate on the *mandatory* part. The
+    // annuity is therefore the larger of the two, which is exactly how a 5.22% aggregate can
+    // be lawful against a 6.8% floor.
+    let applied_annuity = bvg_capital * applied_rate;
+    let shadow_annuity = mandatory_capital * statutory_rate;
+    let bvg_annuity_annual = applied_annuity.max(shadow_annuity);
+    let effective_conversion_rate =
+        if bvg_capital > 0.0 { bvg_annuity_annual / bvg_capital } else { 0.0 };
 
     // ---- Pillar 3a ---------------------------------------------------------
     let mut pillar3a = household.pillar3a_capital_now;
@@ -630,24 +828,44 @@ pub fn project(
             pillar3a * (1.0 + params.bvg_min_interest) + params.pillar3a_max_annual * work_fraction;
     }
 
+    // ---- The bridge --------------------------------------------------------
+    //
+    // AHVG Art. 10: a person who stops working before the reference age keeps paying AHV
+    // contributions on a table amount until that age. They are charged here rather than only
+    // reported, because a bridge that omits them is cheaper than the bridge the person
+    // actually pays for.
+    let non_employed_years = params.ahv_reference_age.saturating_sub(retirement_age);
+    let bridge_ahv_contribution_annual =
+        if non_employed_years > 0 { params.ahv_non_employed_annual_assumed } else { 0.0 };
+
     Entitlements {
         retirement_age,
         years_to_retirement,
         ahv_annual,
         ahv_draw_age,
         ahv_early_reduction,
+        ahv_low_income_relief_applied,
+        ahv_reference_age: params.ahv_reference_age,
         bvg_capital,
+        bvg_mandatory_capital: mandatory_capital,
+        bvg_extra_mandatory_capital: extra_capital,
+        bvg_applied_rate: applied_rate,
+        bvg_shadow_annuity: shadow_annuity,
         effective_conversion_rate,
-        bvg_annuity_annual: bvg_capital * effective_conversion_rate,
+        bvg_annuity_annual,
         pillar3a_capital: pillar3a,
+        pillar3a_earliest_draw_age: params.pillar3a_earliest_age,
         bridge_capital: household.taxable_savings,
         // Contributions run to the *reference* age, not to the draw age: the statute ties
         // the liability to the reference age, so deferring the pension does not remove it.
-        non_employed_years: params.ahv_reference_age.saturating_sub(retirement_age),
+        non_employed_years,
         bridge_ahv_contributions_min: params.ahv_non_employed_annual_min
-            * f64::from(params.ahv_reference_age.saturating_sub(retirement_age)),
+            * f64::from(non_employed_years),
         bridge_ahv_contributions_max: params.ahv_non_employed_annual_max
-            * f64::from(params.ahv_reference_age.saturating_sub(retirement_age)),
+            * f64::from(non_employed_years),
+        bridge_ahv_contribution_annual,
+        bridge_ahv_contributions_charged: bridge_ahv_contribution_annual
+            * f64::from(non_employed_years),
     }
 }
 
@@ -683,6 +901,18 @@ pub struct WithdrawalPlan {
     /// The marginal tax rate of the last franc withdrawn, from the LP dual. This is the
     /// number that says whether the plan is spread thinly enough.
     pub marginal_rate_at_optimum: f64,
+    /// The number of years in which a capital benefit is actually paid.
+    ///
+    /// BVG Art. 13a Abs. 2 caps second-pillar capital at three steps, so this is a
+    /// constraint the plan has to be checked against rather than a description of it. The
+    /// step-capped solver is `optimise_withdrawal_steps`; a plan produced by the uncapped LP
+    /// or water-fill reports the count it happens to use.
+    pub capital_benefit_steps: usize,
+}
+
+/// The number of years in which a positive capital benefit is paid.
+fn count_benefit_steps(withdrawn: &[f64]) -> usize {
+    withdrawn.iter().filter(|value| **value > 1e-9).count()
 }
 
 /// The bands actually applied, with the allowance promoted to a real zero-rate band.
@@ -744,6 +974,7 @@ pub fn optimise_withdrawals(
             total_tax: base_income.iter().map(|b| schedule.tax_on(*b)).sum(),
             total_capital: 0.0,
             marginal_rate_at_optimum: 0.0,
+            capital_benefit_steps: 0,
         });
     }
     if base_income.is_empty() {
@@ -856,6 +1087,7 @@ pub fn optimise_withdrawals(
     // has to be, or the LP figure and the greedy figure would measure different things.
     let base_tax: f64 = base_income.iter().map(|value| schedule.tax_on(*value)).sum();
     let extra_tax: f64 = (0..columns).map(|c| objective[c] * solution.x[c]).sum();
+    let capital_benefit_steps = count_benefit_steps(&capital_withdrawn);
 
     AllocationOutcome::Optimal(WithdrawalPlan {
         capital_withdrawn,
@@ -864,6 +1096,7 @@ pub fn optimise_withdrawals(
         // The dual of the placement constraint is the marginal rate of the last franc
         // placed. Positive, because placing another franc costs tax.
         marginal_rate_at_optimum: solution.dual_eq[0],
+        capital_benefit_steps,
     })
 }
 
@@ -942,10 +1175,11 @@ pub fn greedy_withdrawals(
     }
 
     let total_tax = income.iter().map(|value| schedule.tax_on(*value)).sum();
+    let capital_withdrawn: Vec<f64> =
+        (0..years).map(|year| (income[year] - base_income[year]).max(0.0)).collect();
     WithdrawalPlan {
-        capital_withdrawn: (0..years)
-            .map(|year| (income[year] - base_income[year]).max(0.0))
-            .collect(),
+        capital_benefit_steps: count_benefit_steps(&capital_withdrawn),
+        capital_withdrawn,
         total_tax,
         total_capital: capital,
         marginal_rate_at_optimum: income
@@ -968,6 +1202,150 @@ fn band_end_income(bands: &[TaxBand], rate: f64) -> f64 {
         }
     }
     f64::INFINITY
+}
+
+/// The rules a withdrawal schedule has to satisfy beyond the tax code.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct WithdrawalRules {
+    /// Maximum number of years in which a second-pillar capital benefit may be paid
+    /// (BVG Art. 13a Abs. 2: at most three steps).
+    pub max_bvg_steps: usize,
+    /// Earliest age at which third-pillar capital may be drawn (BVV 3 Art. 3 Abs. 1: 60).
+    pub pillar3a_earliest_age: u32,
+    /// Whether same-year capital benefits from different pillars and from spouses are taxed
+    /// on their **sum** (DBG Art. 38, StHG Art. 11 Abs. 3).
+    pub aggregate_same_year: bool,
+}
+
+impl Default for WithdrawalRules {
+    fn default() -> Self {
+        WithdrawalRules { max_bvg_steps: 3, pillar3a_earliest_age: 60, aggregate_same_year: true }
+    }
+}
+
+impl WithdrawalRules {
+    /// No step cap: the unconstrained tax problem, which is what the LP and the water fill
+    /// solve and what the earlier version of the model assumed.
+    pub fn unlimited() -> Self {
+        WithdrawalRules { max_bvg_steps: usize::MAX, ..WithdrawalRules::default() }
+    }
+
+    /// Whether third-pillar capital may be drawn at this age.
+    ///
+    /// Independent of whether the person is still working: BVV 3 Art. 3 Abs. 1 lets the
+    /// third pillar be drawn from 60 even in employment, which is exactly the window an
+    /// early-retirement bridge needs before the second pillar opens at 63.
+    pub fn pillar3a_available(&self, age: u32) -> bool {
+        age >= self.pillar3a_earliest_age
+    }
+}
+
+/// The tax-optimal allocation when a capital may be paid out in **at most `max_steps`
+/// years**.
+///
+/// # Why this is not an LP
+///
+/// The cap is a cardinality constraint on the support of the solution, and a cardinality
+/// constraint is not expressible in a linear program: the feasible set stops being convex
+/// the moment the number of non-zero years is bounded. Adding a binary variable per year
+/// makes it a mixed-integer program, which `src/simplex.rs` does not solve and should not
+/// pretend to.
+///
+/// # Why the answer is nevertheless exact
+///
+/// For a fixed set of years the problem is the same separable convex allocation as before.
+/// The cost of placing a franc in year `y` is `T'(base_y + x)`, and `T'` is nondecreasing by
+/// convexity, so a year with a lower committed income has a weakly lower marginal cost at
+/// every amount. The optimal support is therefore the `max_steps` years with the **lowest**
+/// committed income, and water-filling over exactly that set is optimal. No search is
+/// needed and none is done; `a_step_capped_plan_matches_a_brute_force_search` checks the
+/// argument against an exhaustive search on a small instance.
+pub fn optimise_withdrawal_steps(
+    capital: f64,
+    base_income: &[f64],
+    schedule: &BandedTax,
+    max_steps: usize,
+) -> AllocationOutcome {
+    if capital <= 0.0 || base_income.is_empty() || max_steps >= base_income.len() {
+        return optimise_withdrawals(capital, base_income, schedule);
+    }
+    if max_steps == 0 {
+        return AllocationOutcome::Infeasible(
+            "a withdrawal schedule with no permitted step cannot place any capital".to_string(),
+        );
+    }
+    let mut order: Vec<usize> = (0..base_income.len()).collect();
+    order.sort_by(|a, b| {
+        base_income[*a]
+            .partial_cmp(&base_income[*b])
+            .unwrap_or(std::cmp::Ordering::Equal)
+            .then(a.cmp(b))
+    });
+    let chosen: Vec<usize> = order.into_iter().take(max_steps).collect();
+
+    let reduced: Vec<f64> = chosen.iter().map(|index| base_income[*index]).collect();
+    let inner = greedy_withdrawals(capital, &reduced, schedule);
+    let mut capital_withdrawn = vec![0.0; base_income.len()];
+    for (slot, index) in chosen.iter().enumerate() {
+        capital_withdrawn[*index] = inner.capital_withdrawn[slot];
+    }
+    let total_tax = (0..base_income.len())
+        .map(|year| schedule.tax_on(base_income[year] + capital_withdrawn[year]))
+        .sum();
+    AllocationOutcome::Optimal(WithdrawalPlan {
+        capital_benefit_steps: count_benefit_steps(&capital_withdrawn),
+        capital_withdrawn,
+        total_tax,
+        total_capital: capital,
+        marginal_rate_at_optimum: inner.marginal_rate_at_optimum,
+    })
+}
+
+/// The plan with the statutory step cap applied to the **discretionary** part.
+///
+/// The required tranches are not capped: the model has one pot and no cash bucket, so a
+/// plan that had to spread a consumption floor over twenty years would be made infeasible
+/// by a cap that in life is met by taking one lump sum and spending it down. That
+/// simplification is stated rather than hidden, and it is why the cap is applied to the
+/// surplus the plan chooses to spread rather than to the floor it must fund.
+pub fn plan_withdrawals_with_rules(
+    capital: f64,
+    bridge_income: &[f64],
+    annual_need: f64,
+    schedule: &BandedTax,
+    rules: &WithdrawalRules,
+) -> (WithdrawalPlan, f64) {
+    let (base_plan, surplus) = plan_withdrawals(capital, bridge_income, annual_need, schedule);
+    if rules.max_bvg_steps >= bridge_income.len() || surplus <= 0.0 {
+        return (base_plan, surplus);
+    }
+    let required = required_withdrawals(bridge_income, annual_need);
+    let capped = match optimise_withdrawal_steps(surplus, &required, schedule, rules.max_bvg_steps)
+    {
+        AllocationOutcome::Optimal(plan) => plan,
+        AllocationOutcome::Infeasible(_) => return (base_plan, surplus),
+    };
+    let mut combined = capped.capital_withdrawn.clone();
+    for (year, need) in required.iter().enumerate() {
+        if let Some(value) = combined.get_mut(year) {
+            *value += need;
+        }
+    }
+    let total_tax = required
+        .iter()
+        .zip(capped.capital_withdrawn.iter())
+        .map(|(need, extra)| schedule.tax_on(need + extra))
+        .sum();
+    (
+        WithdrawalPlan {
+            capital_benefit_steps: count_benefit_steps(&combined),
+            capital_withdrawn: combined,
+            total_tax,
+            total_capital: capital,
+            marginal_rate_at_optimum: capped.marginal_rate_at_optimum,
+        },
+        surplus,
+    )
 }
 
 /// The withdrawal each year **must** make for the consumption floor to be met, given the
@@ -1007,6 +1385,7 @@ pub fn plan_withdrawals(
         return (
             WithdrawalPlan {
                 total_tax: scaled.iter().map(|value| schedule.tax_on(*value)).sum(),
+                capital_benefit_steps: count_benefit_steps(&scaled),
                 capital_withdrawn: scaled,
                 total_capital: capital,
                 marginal_rate_at_optimum: 0.0,
@@ -1026,6 +1405,7 @@ pub fn plan_withdrawals(
     }
     (
         WithdrawalPlan {
+            capital_benefit_steps: count_benefit_steps(&combined),
             capital_withdrawn: combined,
             total_tax: required
                 .iter()
@@ -1082,6 +1462,23 @@ impl RiskProfile {
     /// Whether the plan funds the lifestyle target with the required confidence.
     pub fn meets(self_confidence: f64, profile: &RiskProfile) -> bool {
         profile.probability_of_shortfall <= 1.0 - self_confidence
+    }
+
+    /// The preference-weighted objective for this profile.
+    ///
+    /// The terminal-wealth figure is an **argument**, not a field, so the caller has to say
+    /// which statistic it values. That is deliberate: `mean_terminal_wealth` is the
+    /// over-saving tail measure and `median_terminal_wealth` is the robust one, and a
+    /// ranking that silently used the mean would rank strategies by their luckiest paths.
+    /// The direction is `Preferences::objective`'s: a higher `terminal_wealth_weight` rewards
+    /// leaving money, and the penalty on leaving it is `over_saving_penalty`.
+    pub fn objective(
+        &self,
+        funded_consumption: f64,
+        terminal_wealth: f64,
+        preferences: &Preferences,
+    ) -> f64 {
+        preferences.objective(funded_consumption, terminal_wealth)
     }
 }
 
@@ -1145,6 +1542,30 @@ impl TaxTreatment {
     pub fn new(capital: BandedTax, annual_ordinary_tax_on_annuity: f64) -> Self {
         TaxTreatment { capital, annual_ordinary_tax_on_annuity }
     }
+
+    /// The tax on one year's capital benefits, with **same-year aggregation**.
+    ///
+    /// A capital benefit is taxed separately from ordinary income, but every capital benefit
+    /// paid in the same year is aggregated into one annual benefit: second and third pillar
+    /// together, and across spouses (DBG Art. 38; StHG Art. 11 Abs. 3). Because the tariff
+    /// is progressive, taxing the same money pillar by pillar understates the bill, and the
+    /// understatement grows with the number of pillars drawn in that year.
+    pub fn capital_benefit_tax(&self, second_pillar: f64, third_pillar: f64, spouse: f64) -> f64 {
+        self.capital.tax_on((second_pillar + third_pillar + spouse).max(0.0))
+    }
+
+    /// The same benefits taxed pillar by pillar, which is **not** the rule and is here so
+    /// the difference can be shown rather than asserted.
+    pub fn separately_taxed_capital_benefit(
+        &self,
+        second_pillar: f64,
+        third_pillar: f64,
+        spouse: f64,
+    ) -> f64 {
+        self.capital.tax_on(second_pillar.max(0.0))
+            + self.capital.tax_on(third_pillar.max(0.0))
+            + self.capital.tax_on(spouse.max(0.0))
+    }
 }
 /// Evaluate one strategy over a set of simulated paths.
 ///
@@ -1187,17 +1608,28 @@ pub fn evaluate_strategy(
     // The bridge income each year: before the reference age there is no AHV, so only a
     // bought BVG annuity is available. This is what makes early retirement expensive and
     // it is used for the *shortfall* test, not for the capital tax.
+    //
+    // Two charges are subtracted. The first is the AHV itself, which is not paid before the
+    // draw age. The second is the non-employed AHV contribution of AHVG Art. 10, which is
+    // owed from the retirement age to the **reference** age whether or not the pension is
+    // drawn; a bridge that omits it is cheaper than the bridge the person pays for.
     let bridge_income: Vec<f64> = (0..years)
         .map(|offset| {
             let age = retirement_age + offset as u32;
             // No AHV before the draw age. Using the reference age here instead of the draw
             // age was the second half of the double-penalty bug: a plan retiring at 63 was
             // given a reduced AHV *and* denied it until 65.
-            if age < entitlements.ahv_draw_age {
+            let pension = if age < entitlements.ahv_draw_age {
                 annuity - entitlements.ahv_annual
             } else {
                 annuity
-            }
+            };
+            let contribution = if age < entitlements.ahv_reference_age {
+                entitlements.bridge_ahv_contribution_annual
+            } else {
+                0.0
+            };
+            pension - contribution
         })
         .collect();
 
@@ -1294,6 +1726,59 @@ pub struct Preferences {
 impl Default for Preferences {
     fn default() -> Self {
         Preferences { terminal_wealth_weight: 0.25, lifestyle_weight: 1.0 }
+    }
+}
+
+impl Preferences {
+    /// The objective, with its sign convention stated in one place and tested.
+    ///
+    /// A franc consumed is worth one. A franc left unconsumed at death is worth
+    /// `terminal_wealth_weight`, so
+    ///
+    /// ```text
+    /// U = consumption + w * terminal_wealth,      0 <= w <= 1.
+    /// ```
+    ///
+    /// The direction is the trap, so it is spelled out:
+    ///
+    /// * `w = 1` — indifferent between consuming a franc and leaving it. The terminal pot
+    ///   has **no** effect on `U`, and a model with this weight cannot prefer a smaller pot.
+    /// * `w = 0` — the terminal pot is worth nothing: over-saving is pure waste, and `U` is
+    ///   the consumption the plan funds.
+    /// * `0 < w < 1` — **raising `w` raises the value of the terminal pot and therefore
+    ///   *lowers* the penalty on over-saving.** A higher weight is a *reward* on bequest,
+    ///   not a penalty. The penalty is [`Preferences::over_saving_penalty`], which falls as
+    ///   `w` rises.
+    ///
+    /// `w > 1` would value a franc left more than a franc consumed — a bequest premium the
+    /// model will compute but does not recommend. Nothing here clamps it, because clamping a
+    /// declared preference would hide the choice; `w` is exposed for that reason.
+    pub fn objective(&self, lifetime_consumption: f64, terminal_wealth: f64) -> f64 {
+        lifetime_consumption + self.terminal_wealth_weight * terminal_wealth.max(0.0)
+    }
+
+    /// The cost of over-saving, measured against indifference: `(1 - w) * W`.
+    ///
+    /// Nonnegative for every `w <= 1` and **increasing in `W`**, which is the property that
+    /// makes "a large terminal pot is a cost" a statement about this function rather than a
+    /// slogan. The mean terminal wealth is the statistic a report should treat as a cost;
+    /// the median is the robust version of it, because the mean is dominated by the lucky
+    /// paths where a fixed real withdrawal compounds for decades.
+    pub fn over_saving_penalty(&self, terminal_wealth: f64) -> f64 {
+        (1.0 - self.terminal_wealth_weight) * terminal_wealth.max(0.0)
+    }
+
+    /// The marginal value the objective puts on a franc of terminal wealth, which is `w`.
+    ///
+    /// Exposed because it makes the direction impossible to misread: it is the coefficient
+    /// on `W`, not the coefficient on the penalty, and they sum to one.
+    pub fn marginal_value_of_terminal_wealth(&self) -> f64 {
+        self.terminal_wealth_weight
+    }
+
+    /// Whether this preference penalises over-saving at all.
+    pub fn penalises_over_saving(&self) -> bool {
+        self.terminal_wealth_weight < 1.0
     }
 }
 

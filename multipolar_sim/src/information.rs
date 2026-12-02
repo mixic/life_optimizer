@@ -97,10 +97,32 @@ impl CredibilityParams {
     /// The clip is not decoration: credibility is bounded above by what an audience
     /// can extend and below by zero, and the floor is what makes the reference
     /// process a bounded chain rather than a process that goes negative forever.
+    ///
+    /// Theorem 2a's monotonicity needs `0 < r <= kappa`, which
+    /// [`CredibilityParams::domains_are_valid`] reports. The drift `r(1 - k/kappa)` has
+    /// slope `-r/kappa` in `k`, so a regeneration rate above the ceiling makes the
+    /// pre-clip map decreasing and the pathwise coupling can reverse; the test
+    /// `the_coupling_needs_regeneration_no_faster_than_the_ceiling` shows the reversal
+    /// rather than assuming it away. The clip does not restore monotonicity in that
+    /// regime, because it is applied after the sign has already flipped.
     pub fn step(&self, k: f64, effort: f64, detected: bool) -> f64 {
+        if self.ceiling <= 0.0 {
+            return 0.0;
+        }
         let drift = self.regeneration * (1.0 - k / self.ceiling);
         let hit = if detected { self.damage * effort } else { 0.0 };
         (k + drift - hit).clamp(0.0, self.ceiling)
+    }
+
+    /// The parameter domain Theorem 2a's proof uses: `0 < r <= kappa`, `chi >= 0`,
+    /// `mu > 0`, `kappa > 0`. Reported rather than asserted so a caller that wants an
+    /// out-of-domain parameterisation has to say so.
+    pub fn domains_are_valid(&self) -> bool {
+        self.hazard > 0.0
+            && self.damage >= 0.0
+            && self.regeneration > 0.0
+            && self.regeneration <= self.ceiling
+            && self.ceiling > 0.0
     }
 
     /// `x-dagger`: the effort at which expected damage exactly equals regeneration.
@@ -136,13 +158,28 @@ impl CredibilityParams {
     }
 
     /// The credibility the stock reverts toward at sustained effort `x`, from
-    /// `r(1 - kappa_bar/kappa) = beta(x)`. May be negative, which is the model's way
-    /// of saying that at that effort the stock is being spent faster than it refills.
+    /// `r(1 - kappa_bar/kappa) = beta(x)`. This is the **unclipped** target and it may be
+    /// negative, which is the model's way of saying that at that effort the stock is being
+    /// spent faster than it refills.
+    ///
+    /// Corollary 2.1's reading is narrower than "the stock reverts toward this": the
+    /// target is an interior steady state of the clipped chain only while
+    /// `0 < beta(x) < r` (see [`CredibilityParams::has_interior_reversion_target`]). At
+    /// `beta(x) = r` the target is the floor `0`, and for `beta(x) > r` the unclipped
+    /// target is negative, so the floor is reached in finite time and the reference
+    /// process is absorbed there.
     pub fn stationary_credibility(&self, effort: f64) -> f64 {
         if self.regeneration <= 0.0 {
             return 0.0;
         }
         self.ceiling * (1.0 - self.detection_burden(effort) / self.regeneration)
+    }
+
+    /// Whether the reversion target is an interior point of `(0, kappa)`, i.e. whether
+    /// `beta(x) < r`. Below the break-even lie it is; at and above it the clipped chain's
+    /// long-run level is the floor rather than a positive target.
+    pub fn has_interior_reversion_target(&self, effort: f64) -> bool {
+        self.regeneration > 0.0 && self.detection_burden(effort) < self.regeneration
     }
 }
 
@@ -259,6 +296,13 @@ impl Influence {
     /// A ring of mutual reinforcement of the given strength. Not a measurement of any
     /// real media system: a shape whose spectral radius can be dialled, so that the
     /// threshold of Theorem 3 can be approached from both sides.
+    ///
+    /// For `n >= 3` each node has two incident edges of weight `strength`, so the
+    /// perimeter row sum is `2 * strength` and the spectral radius is `2 * strength`
+    /// (the eigenvalues are `2 * strength * cos(2 pi k / n)`). At `n = 2` the two
+    /// "directions" are the same matrix entry, so the radius is `strength`, not `2 *
+    /// strength`; the identity is asserted separately at that size in
+    /// `the_ring_radius_is_twice_sigma_from_three_nodes_and_sigma_at_two`.
     pub fn ring(n: usize, strength: f64) -> Self {
         let mut contamination = vec![vec![0.0; n]; n];
         for i in 0..n {
@@ -311,9 +355,56 @@ impl Influence {
         self.spectral_radius()
     }
 
+    /// Whether the contamination graph is strongly connected, which is what A7 and
+    /// Theorem 3 assume and what a block-triangular `Sigma` violates.
+    ///
+    /// Irreducibility of a nonnegative matrix is a property of its **off-diagonal**
+    /// support: self-loops do not help one node communicate with another, so they are
+    /// ignored here. Strong connectivity needs reachability in both directions, so the
+    /// walk is run on the graph and on its transpose; reachability from node 0 alone is
+    /// not enough, and believing it was is the mistake the
+    /// `a_reducible_contamination_graph_is_detected_rather_than_assumed` test exists to
+    /// catch.
+    pub fn is_irreducible(&self) -> bool {
+        let n = self.contamination.len();
+        if n <= 1 {
+            return true;
+        }
+        let reachable = |transpose: bool| -> Vec<bool> {
+            let mut seen = vec![false; n];
+            let mut stack = vec![0usize];
+            seen[0] = true;
+            while let Some(from) = stack.pop() {
+                for (to, reached) in seen.iter_mut().enumerate() {
+                    if to == from || *reached {
+                        continue;
+                    }
+                    let weight = if transpose {
+                        self.contamination[to][from]
+                    } else {
+                        self.contamination[from][to]
+                    };
+                    if weight > 0.0 {
+                        *reached = true;
+                        stack.push(to);
+                    }
+                }
+            }
+            seen
+        };
+        reachable(false).into_iter().all(|value| value)
+            && reachable(true).into_iter().all(|value| value)
+    }
+
     /// The long-run multiplier on a sustained injection, `1 / (1 - rho(A))` with
     /// `A = (1 - lambda) I + Sigma`. `None` when the system is unstable, because the
     /// honest answer there is that there is no multiplier -- belief does not settle.
+    ///
+    /// The multiplier is that of the **Perron direction**, and it is uniform across blocs
+    /// only when `Sigma` is irreducible (A7). A reducible graph still has the same
+    /// spectral radius, but a node in a closed class amplifies less than
+    /// `1/(1-rho)`, so the single number is an upper bound rather than a description.
+    /// [`Influence::is_irreducible`] reports which case the caller is in.
     pub fn amplification(&self, verification: f64) -> Option<f64> {
         let rho = (1.0 - verification) + self.spectral_radius();
         if rho >= 1.0 {
@@ -408,8 +499,26 @@ pub fn instalment_damage(params: &CredibilityParams, mass: f64, instalments: f64
     params.damage * mass * (1.0 - (-params.hazard * mass / instalments).exp())
 }
 
-/// The optimum number of instalments, or `None` when the optimum is unbounded --
-/// `delta * mu >= 4 * chi * exp(-2)`, above which the bloc dribbles forever.
+/// The critical time cost of Theorem 6(i): `delta* = 4 chi exp(-2) / mu`.
+///
+/// At `delta = delta*` the stationary condition `chi z^2 exp(-z) = delta mu` has its
+/// tangency at `z = 2`; above it there is no stationary point at all.
+pub fn instalment_critical_time_cost(params: &CredibilityParams) -> f64 {
+    if params.hazard <= 0.0 {
+        return f64::INFINITY;
+    }
+    4.0 * params.damage * (-2.0_f64).exp() / params.hazard
+}
+
+/// The optimum number of instalments, or `None` when no interior optimum exists.
+///
+/// The interior optimum sits on the increasing branch `z in (0, 2)`, so it requires
+/// `delta * mu < 4 chi exp(-2)` (see [`instalment_critical_time_cost`]). At equality the
+/// stationary point is the tangency `z = 2`, and above it `J` is strictly decreasing in
+/// `z`, i.e. increasing in `T`: the optimum is the **corner `T -> 0`**, one concentrated
+/// claim, and in the discrete problem `T = 1`. `None` therefore means "the corner", not
+/// "spread forever". The opposite limit is `delta -> 0`, where `z* -> 0` and `T* -> inf`:
+/// dribbling forever is the *cheap-time* corner, not the expensive one.
 pub fn instalment_optimum(params: &CredibilityParams, mass: f64, time_cost: f64) -> Option<f64> {
     if mass <= 0.0 || time_cost <= 0.0 || params.hazard <= 0.0 || params.damage <= 0.0 {
         return None;
@@ -1226,7 +1335,7 @@ mod tests {
         assert!(below.is_finite() && below > 1.0, "expected an interior T, got {below}");
         assert!(
             instalment_optimum(&params, mass, 1.5 * critical).is_none(),
-            "above the critical time cost the optimum must be unbounded"
+            "above the critical time cost there is no interior optimum: the corner is T -> 0"
         );
 
         // The first-order condition is actually satisfied at the reported optimum.
@@ -1254,6 +1363,207 @@ mod tests {
         assert_eq!(council.size(), 15);
         assert_eq!(council.quota, 9);
         assert_eq!(council.permanent, 5);
+    }
+
+    /// Theorem 2a's parameter domain `0 < r <= kappa` is load-bearing, not decorative:
+    /// with regeneration faster than the ceiling the pre-clip map is decreasing and the
+    /// pathwise order reverses within one step. The test constructs the reversal.
+    #[test]
+    fn the_coupling_needs_regeneration_no_faster_than_the_ceiling() {
+        let fast = CredibilityParams {
+            ceiling: 1.0,
+            damage: 1.0,
+            regeneration: 3.0, // above the ceiling
+            ..CredibilityParams::default()
+        };
+        assert!(
+            !fast.domains_are_valid(),
+            "r > kappa must be reported as outside Theorem 2a's domain"
+        );
+
+        let (x, x_prime) = (0.30, 0.31);
+        let k0 = 0.9;
+        let k1 = fast.step(k0, x, true);
+        let k1_prime = fast.step(k0, x_prime, true);
+        assert!(k1 >= k1_prime, "one step still orders correctly: {k1} vs {k1_prime}");
+        let k2 = fast.step(k1, x, true);
+        let k2_prime = fast.step(k1_prime, x_prime, true);
+        assert!(
+            k2 < k2_prime,
+            "with r > kappa the coupling reverses: {k2} at {x} vs {k2_prime} at {x_prime}"
+        );
+
+        // Inside the domain the same pair of efforts stays ordered, step after step.
+        let good = CredibilityParams { ceiling: 1.0, ..CredibilityParams::default() };
+        assert!(good.domains_are_valid());
+        let (mut a, mut b) = (k0, k0);
+        for _ in 0..40 {
+            let next_a = good.step(a, x, true);
+            let next_b = good.step(b, x_prime, true);
+            assert!(next_a >= next_b, "r <= kappa must preserve the order: {next_a} vs {next_b}");
+            a = next_a;
+            b = next_b;
+        }
+    }
+
+    /// Corollary 2.1: the reversion target is an *interior* steady state only below the
+    /// break-even lie. At and above it the clipped chain's long-run level is the floor,
+    /// and above it the floor is reached in finite time rather than asymptotically.
+    #[test]
+    fn the_reversion_target_is_interior_only_below_the_break_even_lie() {
+        let params = CredibilityParams::default();
+        let break_even = params.break_even_lie().expect("the default has a break-even lie");
+
+        let interior = params.stationary_credibility(0.5 * break_even);
+        assert!(
+            params.has_interior_reversion_target(0.5 * break_even)
+                && interior > 0.0
+                && interior < params.ceiling,
+            "below the break-even the target must sit inside (0, kappa), got {interior}"
+        );
+        assert!(!params.has_interior_reversion_target(break_even));
+        assert!(
+            close(params.stationary_credibility(break_even), 0.0, 1e-9),
+            "at the break-even the target is the floor"
+        );
+        assert!(!params.has_interior_reversion_target(1.5 * break_even));
+        assert!(
+            params.stationary_credibility(1.5 * break_even) < 0.0,
+            "above it the unclipped target is negative -- the reserve is being spent"
+        );
+
+        // Absorption at the floor: an effort whose burden exceeds regeneration but whose
+        // per-period hit is smaller than the ceiling still empties the stock in finitely
+        // many detected periods.
+        let effort = 0.65;
+        assert!(params.detection_burden(effort) > params.regeneration);
+        assert!(params.damage * effort < params.ceiling);
+        let mut k = params.ceiling;
+        let mut periods = 0;
+        while k > 0.0 && periods < 10 {
+            k = params.step(k, effort, true);
+            periods += 1;
+        }
+        assert_eq!(k, 0.0, "the floor must be absorbing");
+        assert!(periods < 10, "and reached in finite time, took {periods}");
+    }
+
+    /// A7 needs `Sigma` irreducible. A block-triangular graph is still nonnegative, still
+    /// has a Perron root, and still yields a multiplier -- but the multiplier describes
+    /// the Perron direction, and a bloc in a closed class amplifies less.
+    #[test]
+    fn a_reducible_contamination_graph_is_detected_rather_than_assumed() {
+        let reducible = Influence {
+            // Bloc 1 is influenced by bloc 0, and bloc 0 by nobody.
+            contamination: vec![vec![0.15, 0.0], vec![0.15, 0.05]],
+        };
+        assert!(!reducible.is_irreducible(), "a block-triangular graph is reducible");
+        assert!(Influence::ring(4, 0.1).is_irreducible());
+        assert!(Influence::ring(2, 0.1).is_irreducible());
+
+        let verification = 0.30;
+        let multiplier = reducible.amplification(verification).expect("stable");
+        let rho = reducible.spectral_radius();
+        assert!(close(multiplier, 1.0 / (1.0 - ((1.0 - verification) + rho)), 1e-9));
+
+        // An injection aimed at the closed class amplifies by that class's own factor,
+        // which is below the Perron multiplier. The single number is an upper bound.
+        let steady =
+            reducible.steady_belief(verification, &[0.0, 0.0], &[0.0, 1.0]).expect("stable");
+        assert!(
+            steady[1] < multiplier - 1e-9,
+            "class multiplier {} should sit below the Perron multiplier {multiplier}",
+            steady[1]
+        );
+        assert!(
+            steady[0] <= multiplier + 1e-9,
+            "no bloc can exceed the Perron bound: {}",
+            steady[0]
+        );
+    }
+
+    /// The ring's spectral radius is `2 sigma` from three nodes upward and `sigma` at two,
+    /// where the two edge weights are the same matrix entry. Asserting the exception as an
+    /// exception is the point: `2 sigma` quoted without the domain is wrong at `n = 2`.
+    #[test]
+    fn the_ring_radius_is_twice_sigma_from_three_nodes_and_sigma_at_two() {
+        for n in 3..=8 {
+            for strength in [0.05, 0.12, 0.20] {
+                let rho = Influence::ring(n, strength).spectral_radius();
+                assert!(
+                    close(rho, 2.0 * strength, 1e-9),
+                    "n = {n}, sigma = {strength}: rho = {rho}, expected {}",
+                    2.0 * strength
+                );
+            }
+        }
+        let two = Influence::ring(2, 0.20).spectral_radius();
+        assert!(close(two, 0.20, 1e-9), "at n = 2 the radius is sigma, got {two}");
+    }
+
+    /// Theorem 6(i)'s critical case is a tangency, and above it the optimum is the corner
+    /// `T -> 0`, not `T -> inf`. The first version of the theorem said the opposite, which
+    /// is the error this test pins.
+    #[test]
+    fn the_instalment_boundary_is_a_tangency_and_the_corner_concentrates() {
+        let params = CredibilityParams::default();
+        let mass = 4.0;
+        let critical = instalment_critical_time_cost(&params);
+        assert!(critical.is_finite() && critical > 0.0);
+
+        // At the critical time cost the stationary condition holds at z = 2 and only
+        // there: H(2) = 0 and H'(2) = 0.
+        let z = 2.0;
+        let h = |z: f64| params.damage * z * z * (-z).exp();
+        assert!(close(h(z), critical * params.hazard, 1e-12), "the tangency is at z = 2");
+        let slope = (h(z + 1e-6) - h(z - 1e-6)) / 2e-6;
+        assert!(slope.abs() < 1e-6, "and H' vanishes there, got {slope}");
+        assert!(
+            instalment_optimum(&params, mass, critical).is_none(),
+            "at equality there is no interior optimum below z = 2"
+        );
+
+        // Above it the total is increasing in T, so the discrete optimum is T = 1: the
+        // bloc concentrates the claim instead of dribbling.
+        let total = |t: f64| instalment_damage(&params, mass, t) + 1.5 * critical * t;
+        let mut previous = total(1.0);
+        for t in [2.0, 4.0, 8.0, 16.0] {
+            let value = total(t);
+            assert!(value > previous, "T = {t}: {value} should exceed {previous}");
+            previous = value;
+        }
+
+        // The opposite corner is the cheap-time one: as delta -> 0 the optimum runs to
+        // T -> infinity. That is the case the old statement described, and it is the
+        // small-delta limit rather than the large-delta one.
+        let cheap = instalment_optimum(&params, mass, 1e-6).expect("an interior optimum");
+        assert!(cheap > 100.0, "cheap time should spread the claim, got T* = {cheap}");
+    }
+
+    /// The clip of (6) is what makes the reference process a bounded chain, and it has to
+    /// bind at both ends rather than at one.
+    #[test]
+    fn the_credibility_stock_stays_inside_its_clip() {
+        let params = CredibilityParams::default();
+        for k in [-1.0, 0.0, 0.3, 0.999, 1.0, 2.0] {
+            for effort in [0.0, 0.1, 1.0, 10.0] {
+                for detected in [false, true] {
+                    let next = params.step(k, effort, detected);
+                    assert!(
+                        next.is_finite() && (0.0..=params.ceiling).contains(&next),
+                        "step({k}, {effort}, {detected}) = {next} left [0, {}]",
+                        params.ceiling
+                    );
+                }
+            }
+        }
+        assert_eq!(params.step(params.ceiling, 0.0, false), params.ceiling);
+        assert_eq!(params.step(params.ceiling, 1.0, true), 0.0);
+
+        // A degenerate ceiling is reported as out of domain and does not divide by zero.
+        let flat = CredibilityParams { ceiling: 0.0, ..CredibilityParams::default() };
+        assert!(!flat.domains_are_valid());
+        assert_eq!(flat.step(0.5, 0.2, true), 0.0);
     }
 
     /// Spectral radius of a dense matrix, by the same power iteration, for tests that

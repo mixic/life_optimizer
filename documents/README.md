@@ -63,6 +63,7 @@ Nothing in this directory is needed to run the tool. If you are here to compute 
 | Document | The argument |
 |---|---|
 | [`VERIFYING_THE_CLAIMS.md`](VERIFYING_THE_CLAIMS.md) | Two passages — an industry one and the author's own — checked claim by claim against what can be sourced and what the models can settle. Where the model overrules the prose, it is recorded there. |
+| [`MATHEMATICAL_HARDENING_CHANGELOG.md`](MATHEMATICAL_HARDENING_CHANGELOG.md) | The delta, not the argument: every equation-numbering, domain, unit, statutory-charge and sign correction applied to `INFORMATION_WARFARE.md`, `ECONOMIC_SCENARIOS.md` and `EARLY_RETIREMENT.md`, with the test that pins each and the caveat that survives it. |
 
 ---
 

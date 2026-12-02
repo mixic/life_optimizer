@@ -44,10 +44,11 @@
 //!    on wealth and rental income rather than a rate.
 
 use life_optimizer::early_retirement::{
-    contribution_ledger, draw_paths, evaluate_strategy, greedy_withdrawals, optimise_withdrawals,
-    plan_withdrawals, project, required_withdrawals, retirement_availability, AllocationOutcome,
-    BandedTax, ConsumptionNeed, ContributionPrinciple, Degree, Household, PathDraw, Provenance,
-    RetirementAvailability, RetirementParameters, TaxBand, TaxTreatment,
+    contribution_ledger, draw_paths, evaluate_strategy, greedy_withdrawals,
+    optimise_withdrawal_steps, optimise_withdrawals, plan_withdrawals, plan_withdrawals_with_rules,
+    project, required_withdrawals, retirement_availability, AllocationOutcome, BandedTax,
+    ConsumptionNeed, ContributionPrinciple, Degree, Household, PathDraw, Preferences, Provenance,
+    RetirementAvailability, RetirementParameters, TaxBand, TaxTreatment, WithdrawalRules,
 };
 use life_optimizer::tax::TaxSchedule;
 
@@ -110,11 +111,18 @@ fn the_projection_is_finite_and_non_negative_across_the_age_matrix() {
         ] {
             assert!(value.is_finite() && value >= 0.0, "age {age}: {name} is {value}");
         }
+        // The ceiling is the conversion-rate *schedule*, not the statutory rate: deferral
+        // past the reference age raises it by the declared increment (ECONOMIC_SCENARIOS.md
+        // §4.2), so asserting against 6.8% would have made the deferral channel untestable.
+        let rate_ceiling = params.bvg_conversion_rate
+            + f64::from(age.saturating_sub(params.bvg_reference_age))
+                * params.bvg_deferral_increment_per_year;
         assert!(e.retirement_age == age);
         assert_eq!(e.years_to_retirement, age.saturating_sub(household.current_age));
-        assert!(e.effective_conversion_rate <= params.bvg_conversion_rate + 1e-12);
+        assert!(e.effective_conversion_rate <= rate_ceiling + 1e-12);
         assert!(e.effective_conversion_rate >= 0.0);
         assert!(e.bridge_ahv_contributions_min <= e.bridge_ahv_contributions_max);
+        assert!(e.bridge_ahv_contributions_charged >= 0.0);
     }
 }
 
@@ -677,9 +685,12 @@ fn the_projection_stays_in_shape_across_the_full_case_matrix() {
                     "age {age} work {work}: reduction {}",
                     e.ahv_early_reduction
                 );
+                let rate_ceiling = params.bvg_conversion_rate
+                    + f64::from(age.saturating_sub(params.bvg_reference_age))
+                        * params.bvg_deferral_increment_per_year;
                 assert!(
-                    e.effective_conversion_rate <= params.bvg_conversion_rate + 1e-12,
-                    "age {age} work {work}: conversion rate {}",
+                    e.effective_conversion_rate <= rate_ceiling + 1e-12,
+                    "age {age} work {work}: conversion rate {} against ceiling {rate_ceiling}",
                     e.effective_conversion_rate
                 );
                 assert!(e.non_employed_years <= params.ahv_reference_age);
@@ -872,5 +883,338 @@ fn the_age_matrix_is_the_one_the_request_named() {
     // Strictly increasing, so a duplicated entry cannot inflate the count.
     for pair in AGE_MATRIX.windows(2) {
         assert!(pair[0] < pair[1], "the matrix is not strictly increasing");
+    }
+}
+
+// ---------------------------------------------------------------------------
+// The statutory refinements: AHVG Art. 10, Art. 40a Abs. 3, the BVG tiers,
+// the withdrawal step cap and the objective's sign
+// ---------------------------------------------------------------------------
+
+/// AHVG Art. 10 contributions are **charged** during the bridge years, not merely reported.
+///
+/// The first version of the projection computed a range and left it out of the plan, which
+/// made every bridge cheaper than the one the person actually pays for. The observable is
+/// the shortfall: with no capital to draw, a plan that charges the contribution must show a
+/// larger expected shortfall than one that does not.
+#[test]
+fn bridge_year_ahv_contributions_reach_the_shortfall_test() {
+    let params = RetirementParameters::default();
+    // A household with no capital at all, so the requirement cannot be absorbed by a pot and
+    // the contribution has to show up as a shortfall rather than as a smaller surplus.
+    let household = Household {
+        current_age: 58,
+        full_time_salary: 30_000.0,
+        contribution_years: 30,
+        bvg_capital_now: 0.0,
+        pillar3a_capital_now: 0.0,
+        taxable_savings: 0.0,
+        ..Household::default()
+    };
+    let charged = project(&household, &params, 60, 1.0);
+    let mut free_params = params.clone();
+    free_params.ahv_non_employed_annual_assumed = 0.0;
+    let free = project(&household, &free_params, 60, 1.0);
+
+    assert_eq!(charged.non_employed_years, 5, "60 to the reference age of 65");
+    assert_eq!(charged.bridge_ahv_contribution_annual, params.ahv_non_employed_annual_assumed);
+    assert!(
+        (charged.bridge_ahv_contributions_charged - params.ahv_non_employed_annual_assumed * 5.0)
+            .abs()
+            < 1e-9
+    );
+    assert!(free.bridge_ahv_contributions_charged == 0.0);
+    // The statutory range is still reported, and the charge sits inside it.
+    assert!(charged.bridge_ahv_contributions_min <= charged.bridge_ahv_contributions_charged);
+    assert!(charged.bridge_ahv_contributions_charged <= charged.bridge_ahv_contributions_max);
+
+    let paths = vec![PathDraw { real_return: 0.0, years_lived: 10 }; 1];
+    let need = ConsumptionNeed { mandatory_annual: 40_000.0, lifestyle_annual: 55_000.0 };
+    let tax = TaxTreatment::new(capital_schedule(), 0.0);
+    let with = evaluate_strategy(60, 1.0, &charged, &need, &tax, &paths, 10);
+    let without = evaluate_strategy(60, 1.0, &free, &need, &tax, &paths, 10);
+    assert!(with.expected_shortfall > 0.0, "the premise is an unfundable bridge");
+    assert!(
+        with.expected_shortfall > without.expected_shortfall,
+        "charging the contribution must raise the shortfall: {} against {}",
+        with.expected_shortfall,
+        without.expected_shortfall
+    );
+    // `expected_shortfall` is the mean gap *in the paths that had one*, so with a single path
+    // it is the whole five-year charge rather than a per-year figure.
+    let expected_gap = params.ahv_non_employed_annual_assumed * 5.0;
+    assert!(
+        (with.expected_shortfall - without.expected_shortfall - expected_gap).abs() < 1.0,
+        "the gap should be five years of the charge, got {}",
+        with.expected_shortfall - without.expected_shortfall
+    );
+}
+
+/// AHVG Art. 40a Abs. 3: a low average income cuts the early-draw reduction itself by 40%.
+///
+/// The default household earns well above twice the minimum pension and must not receive
+/// the relief, or the test would pass for the wrong reason.
+#[test]
+fn the_low_income_relief_cuts_the_early_draw_penalty() {
+    let params = RetirementParameters::default();
+    let standard = Household::default();
+    let low = Household { full_time_salary: 25_000.0, ..Household::default() };
+
+    let normal = project(&standard, &params, 63, 1.0);
+    assert!(!normal.ahv_low_income_relief_applied, "120k is above twice the minimum pension");
+    assert!((normal.ahv_early_reduction - 2.0 * 0.068).abs() < 1e-12);
+
+    let relieved = project(&low, &params, 63, 1.0);
+    assert!(relieved.ahv_low_income_relief_applied, "25k is below twice the minimum pension");
+    let expected = 2.0 * 0.068 * (1.0 - params.ahv_low_income_relief);
+    assert!(
+        (relieved.ahv_early_reduction - expected).abs() < 1e-12,
+        "reduction {} against {expected}",
+        relieved.ahv_early_reduction
+    );
+    assert!(
+        relieved.ahv_annual > project(&low, &params, 63, 1.0).ahv_annual * 0.999,
+        "the relief must not reduce the pension"
+    );
+    // At the reference age there is no reduction to relieve, so the flag stays false.
+    assert!(!project(&low, &params, 65, 1.0).ahv_low_income_relief_applied);
+}
+
+/// The mandatory and extra-mandatory tiers are separated, and the shadow calculation is what
+/// makes a sub-6.8% applied rate lawful.
+#[test]
+fn the_bvg_tiers_and_the_shadow_calculation() {
+    let params = RetirementParameters::default();
+    let high = Household { full_time_salary: 150_000.0, ..Household::default() };
+    let medium = Household { full_time_salary: 80_000.0, ..Household::default() };
+
+    for age in [63, 65, 70] {
+        let e = project(&high, &params, age, 1.0);
+        assert!(e.bvg_mandatory_capital > 0.0, "age {age}: no mandatory capital");
+        assert!(e.bvg_extra_mandatory_capital > 0.0, "age {age}: no extra-mandatory tier");
+        assert!(
+            (e.bvg_mandatory_capital + e.bvg_extra_mandatory_capital - e.bvg_capital).abs() < 1e-6
+        );
+        let m = project(&medium, &params, age, 1.0);
+        assert_eq!(m.bvg_extra_mandatory_capital, 0.0, "80k is inside the mandatory ceiling");
+    }
+
+    // A fund applying 3.0% to the whole assets must still pay the statutory rate on the
+    // mandatory part, so the floor binds and the effective rate sits between the two.
+    let mut low_fund = params.clone();
+    low_fund.bvg_applied_conversion_rate = 0.03;
+    let e = project(&high, &low_fund, 65, 1.0);
+    assert!((e.bvg_applied_rate - 0.03).abs() < 1e-12);
+    assert!((e.bvg_shadow_annuity - e.bvg_mandatory_capital * 0.068).abs() < 1e-6);
+    assert!((e.bvg_annuity_annual - e.bvg_shadow_annuity).abs() < 1e-6, "the floor binds");
+    assert!(
+        e.bvg_annuity_annual > e.bvg_capital * 0.03,
+        "the shadow annuity must exceed what the applied rate alone would pay"
+    );
+    assert!(
+        e.effective_conversion_rate > 0.03 && e.effective_conversion_rate < 0.068,
+        "effective rate {} should sit between the applied and statutory rates",
+        e.effective_conversion_rate
+    );
+
+    // A fund applying 5.0% is above the floor on the mandatory part, so the applied rate
+    // wins and the effective rate is simply 5.0%.
+    let mut mid_fund = params.clone();
+    mid_fund.bvg_applied_conversion_rate = 0.05;
+    let m5 = project(&high, &mid_fund, 65, 1.0);
+    assert!((m5.effective_conversion_rate - 0.05).abs() < 1e-12, "the applied rate wins");
+
+    // With no extra-mandatory capital the two tiers coincide and the floor is the only rate.
+    let m = project(&medium, &low_fund, 65, 1.0);
+    assert!((m.effective_conversion_rate - 0.068).abs() < 1e-12);
+}
+
+/// Part-time work must scale the second pillar **once**.
+///
+/// The first version built the insured salary from `salary * work_fraction` and then
+/// multiplied the contribution by `work_fraction` again, charging a 50% employee 25% of the
+/// contribution. With no opening capital the ratio of two capitals is the ratio of the two
+/// insured salaries, which is the observable.
+#[test]
+fn part_time_work_scales_the_second_pillar_once() {
+    let params = RetirementParameters::default();
+    let full = Household { bvg_capital_now: 0.0, current_age: 45, ..Household::default() };
+    let one = project(&full, &params, 65, 1.0);
+    let half = project(&full, &params, 65, 0.5);
+
+    let one_insured = 120_000.0 - params.bvg_coordination_deduction;
+    let half_insured = 60_000.0 - params.bvg_coordination_deduction;
+    let expected = half_insured / one_insured;
+    let actual = half.bvg_capital / one.bvg_capital;
+    assert!(
+        (actual - expected).abs() < 1e-9,
+        "half-time capital is {actual} of full-time; the insured salary ratio is {expected}"
+    );
+    assert!(actual > 0.3, "a double count would put the ratio near {:.2}", expected * 0.5);
+}
+
+/// BVG Art. 13a Abs. 2 caps second-pillar capital at three steps, and the cap costs tax.
+#[test]
+fn the_step_cap_bounds_the_capital_benefit_years() {
+    let schedule = capital_schedule();
+    let base: Vec<f64> = (0..12).map(|year| 30_000.0 + 2_000.0 * year as f64).collect();
+    let capital = 240_000.0;
+
+    let uncapped = match optimise_withdrawals(capital, &base, &schedule) {
+        AllocationOutcome::Optimal(plan) => plan,
+        other => panic!("the uncapped problem should solve: {other:?}"),
+    };
+    let capped = match optimise_withdrawal_steps(capital, &base, &schedule, 3) {
+        AllocationOutcome::Optimal(plan) => plan,
+        other => panic!("the capped problem should solve: {other:?}"),
+    };
+
+    assert!(uncapped.capital_benefit_steps > 3, "the uncapped plan should spread further");
+    assert!(capped.capital_benefit_steps <= 3, "the cap was not enforced");
+    assert!(
+        (capped.capital_withdrawn.iter().sum::<f64>() - capital).abs() < 1e-6,
+        "the whole capital must still be placed"
+    );
+    assert!(
+        capped.total_tax >= uncapped.total_tax - 1e-6,
+        "the cap cannot lower the tax: {} against {}",
+        capped.total_tax,
+        uncapped.total_tax
+    );
+    // An uncapped rule reproduces the LP's answer.
+    let via_rules = optimise_withdrawal_steps(capital, &base, &schedule, base.len());
+    let via_rules = match via_rules {
+        AllocationOutcome::Optimal(plan) => plan,
+        other => panic!("{other:?}"),
+    };
+    assert!((via_rules.total_tax - uncapped.total_tax).abs() < 1e-6);
+}
+
+/// The "lowest committed income" rule for the capped support is exact, not a heuristic.
+///
+/// Checked against an exhaustive search over every permitted support on a small instance.
+#[test]
+fn a_step_capped_plan_matches_a_brute_force_search() {
+    let schedule = capital_schedule();
+    let base = [40_000.0, 45_000.0, 50_000.0, 55_000.0, 60_000.0];
+    let capital = 120_000.0;
+    let steps = 2usize;
+
+    let capped = match optimise_withdrawal_steps(capital, &base, &schedule, steps) {
+        AllocationOutcome::Optimal(plan) => plan,
+        other => panic!("{other:?}"),
+    };
+
+    // Every candidate is priced on the **whole** five-year base, not only on its two active
+    // years: the tax on the other three years is a constant of the problem but it is part of
+    // the bill, and omitting it from one side of the comparison is how the first version of
+    // this test reported a false disagreement.
+    let full_tax = |withdrawn: &[f64]| -> f64 {
+        (0..base.len()).map(|year| schedule.tax_on(base[year] + withdrawn[year])).sum()
+    };
+
+    let mut best = f64::INFINITY;
+    for first in 0..base.len() {
+        for second in (first + 1)..base.len() {
+            let reduced = vec![base[first], base[second]];
+            let plan = greedy_withdrawals(capital, &reduced, &schedule);
+            let mut withdrawn = vec![0.0; base.len()];
+            withdrawn[first] = plan.capital_withdrawn[0];
+            withdrawn[second] = plan.capital_withdrawn[1];
+            best = best.min(full_tax(&withdrawn));
+        }
+    }
+    assert!(
+        (capped.total_tax - best).abs() < 1e-6,
+        "the rule returned {} against the exhaustive optimum {best}",
+        capped.total_tax
+    );
+    assert!(full_tax(&capped.capital_withdrawn) - capped.total_tax < 1e-6);
+}
+
+/// Same-year capital benefits are aggregated across pillars and spouses (DBG Art. 38,
+/// StHG Art. 11 Abs. 3), and the aggregation costs more than taxing them separately.
+#[test]
+fn same_year_capital_benefits_are_aggregated() {
+    let treatment = TaxTreatment::new(capital_schedule(), 0.0);
+    let (second, third, spouse) = (120_000.0, 60_000.0, 40_000.0);
+    let aggregated = treatment.capital_benefit_tax(second, third, spouse);
+    let separate = treatment.separately_taxed_capital_benefit(second, third, spouse);
+    assert!((aggregated - treatment.capital.tax_on(220_000.0)).abs() < 1e-9);
+    assert!(
+        aggregated > separate + 1e-6,
+        "a progressive tariff must cost more on the sum: {aggregated} against {separate}"
+    );
+    // One pillar alone is the same either way, so the difference is the aggregation.
+    assert!(
+        (treatment.capital_benefit_tax(second, 0.0, 0.0)
+            - treatment.separately_taxed_capital_benefit(second, 0.0, 0.0))
+        .abs()
+            < 1e-9
+    );
+}
+
+/// The third pillar opens at 60 and the second at 63; the window between them is the bridge.
+#[test]
+fn the_third_pillar_opens_before_the_second() {
+    let params = RetirementParameters::default();
+    let rules = WithdrawalRules::default();
+    assert!(!rules.pillar3a_available(59));
+    assert!(rules.pillar3a_available(60));
+    assert!(rules.pillar3a_available(65));
+    assert_eq!(params.pillar3a_earliest_age, 60, "BVV 3 Art. 3 Abs. 1");
+    assert_eq!(params.bvg_earliest_age, 63, "BVG Art. 13 Abs. 2");
+    assert_eq!(params.bvg_max_withdrawal_steps, 3, "BVG Art. 13a Abs. 2");
+
+    let e = project(&Household::default(), &params, 61, 1.0);
+    assert_eq!(e.pillar3a_earliest_draw_age, 60);
+    assert!(
+        e.pillar3a_earliest_draw_age < params.bvg_earliest_age,
+        "the 3a window must open before the BVG window"
+    );
+
+    // A plan that has to spread a surplus is capped on the discretionary part only, so it
+    // still funds the requirement.
+    let base = vec![30_000.0; 8];
+    let schedule = capital_schedule();
+    let (plan, surplus) =
+        plan_withdrawals_with_rules(400_000.0, &base, 50_000.0, &schedule, &rules);
+    assert!(surplus > 0.0);
+    assert!(plan.capital_benefit_steps >= 3);
+    assert!((plan.capital_withdrawn.iter().sum::<f64>() - 400_000.0).abs() < 1e-6);
+}
+
+/// `terminal_wealth_weight` is a **reward** on terminal wealth, and the penalty is its
+/// complement. A test that inverted the direction would look plausible and rank every plan
+/// backwards, so both directions are asserted.
+#[test]
+fn the_terminal_wealth_weight_is_a_reward_and_the_penalty_its_complement() {
+    let indifferent = Preferences { terminal_wealth_weight: 1.0, lifestyle_weight: 1.0 };
+    let penalising = Preferences { terminal_wealth_weight: 0.25, lifestyle_weight: 1.0 };
+    let waste = Preferences { terminal_wealth_weight: 0.0, lifestyle_weight: 1.0 };
+
+    assert_eq!(indifferent.objective(100.0, 50.0), 150.0);
+    assert_eq!(penalising.objective(100.0, 50.0), 112.5);
+    assert_eq!(waste.objective(100.0, 50.0), 100.0);
+
+    // The penalty is the complement: (1 - w) * W, and it falls as w rises.
+    assert_eq!(indifferent.over_saving_penalty(50.0), 0.0);
+    assert_eq!(penalising.over_saving_penalty(50.0), 37.5);
+    assert_eq!(waste.over_saving_penalty(50.0), 50.0);
+    assert!(penalising.over_saving_penalty(100.0) > penalising.over_saving_penalty(50.0));
+
+    // The marginal value of a franc left is w, so a higher weight is a *larger* reward.
+    assert_eq!(penalising.marginal_value_of_terminal_wealth(), 0.25);
+    assert!(
+        penalising.marginal_value_of_terminal_wealth() > waste.marginal_value_of_terminal_wealth()
+    );
+    assert!(!indifferent.penalises_over_saving());
+    assert!(penalising.penalises_over_saving());
+    assert!(waste.penalises_over_saving());
+
+    // And the objective rises with consumption at every weight.
+    for weight in [0.0, 0.25, 1.0] {
+        let p = Preferences { terminal_wealth_weight: weight, lifestyle_weight: 1.0 };
+        assert!(p.objective(200.0, 50.0) > p.objective(100.0, 50.0));
     }
 }

@@ -14,9 +14,12 @@ Two kinds of content, and the distinction is the point of the file:
    cost of misinformation and the counterfactual have no estimate of any quality.
 
 Each curve's defining equation is re-checked numerically before anything is drawn, so
-a figure cannot be produced from a model that no longer satisfies its own theorems.
-`--verify` additionally runs the optimizer-side binary and checks the one quantity
-that is exactly comparable: the spectral radius of the influence ring.
+a figure cannot be produced from a model that no longer satisfies its own theorems. The
+checks include the domain conditions the proofs need -- the ring's `2 sigma` radius above
+two nodes and `sigma` at two, and the tangency at the critical instalment cost -- because
+a formula quoted outside its domain is the quiet way a figure goes wrong. `--verify`
+additionally runs the optimizer-side binary and checks the one quantity that is exactly
+comparable: the spectral radius of the influence ring.
 
 Usage:
     python tools/plot_information_warfare.py [--out figures]
@@ -149,6 +152,40 @@ def instalment_damage(mass, instalments, hazard=HAZARD, damage=DAMAGE):
 INSTALMENT_CRITICAL = 4.0 * DAMAGE * math.exp(-2.0)
 
 
+def credibility_step(k, effort, detected, hazard=HAZARD, damage=DAMAGE,
+                     regeneration=REGENERATION, ceiling=CEILING):
+    """`clip[k + r(1 - k/ceiling) - chi*D*x]`, equation (6)."""
+    if ceiling <= 0.0:
+        return 0.0
+    drift = regeneration * (1.0 - k / ceiling)
+    hit = damage * effort if detected else 0.0
+    return min(max(k + drift - hit, 0.0), ceiling)
+
+
+def ring_radius(n, strength):
+    """Spectral radius of the nearest-neighbour ring, by power iteration.
+
+    `2*strength` for `n >= 3`; at `n = 2` the two directions are one matrix entry, so
+    the radius is `strength`. Both are returned by the same routine, so the identity is
+    checked rather than assumed.
+    """
+    v = [1.0] * n
+    eigenvalue = 0.0
+    for _ in range(5000):
+        nxt = [0.0] * n
+        for i in range(n):
+            # Distinct neighbours: at n = 2 the two "ends" are the same matrix entry.
+            neighbours = {(i - 1) % n, (i + 1) % n}
+            nxt[i] = strength * sum(v[j] for j in neighbours)
+        norm = math.sqrt(sum(x * x for x in nxt))
+        if norm <= 1e-15:
+            return 0.0
+        eigenvalue = sum(a * b for a, b in zip(v, nxt))
+        v = [x / norm for x in nxt]
+    return eigenvalue
+
+
+
 def verify_definitions():
     """Re-check each curve's defining equation before drawing it.
 
@@ -227,6 +264,54 @@ def verify_definitions():
         "T6 the optimum is interior, not the corner",
         interior > 1.0,
         f"T* = {interior:.2f} instalments for a mass of {mass}",
+    ))
+
+    # T6(i) boundary: at the critical time cost the stationary point is a tangency at
+    # z = 2, and above it the optimum is the corner T -> 0 -- not T -> infinity.
+    z_boundary = 2.0
+    h_at_two = DAMAGE * z_boundary * z_boundary * math.exp(-z_boundary)
+    results.append((
+        "T6 the critical case is a tangency at z = 2",
+        abs(h_at_two - INSTALMENT_CRITICAL) < 1e-12,
+        f"chi z^2 e^-z = {h_at_two:.9f} = 4 chi e^-2",
+    ))
+    steep = 1.5 * INSTALMENT_CRITICAL / HAZARD
+
+    def total_instalments(t):
+        return instalment_damage(mass, t) + steep * t
+
+    results.append((
+        "T6 above the critical time cost the corner is T -> 0",
+        total_instalments(1.0) < total_instalments(2.0) < total_instalments(8.0),
+        "the total rises with T, so the optimum concentrates the claim",
+    ))
+
+    # The ring's spectral radius: 2*sigma from three nodes, sigma at two. Quoting
+    # 2*sigma without the domain is wrong at n = 2 and this is where it is caught.
+    radii = [(n, ring_radius(n, 0.10)) for n in (3, 4, 5, 8)]
+    results.append((
+        "T3 the ring radius is 2*sigma for n >= 3",
+        all(abs(r - 0.20) < 1e-9 for _, r in radii),
+        ", ".join(f"n={n}: {r:.6f}" for n, r in radii),
+    ))
+    two_nodes = ring_radius(2, 0.10)
+    results.append((
+        "T3 the ring radius is sigma at n = 2",
+        abs(two_nodes - 0.10) < 1e-9,
+        f"the two edges are one entry, so rho = {two_nodes:.6f}",
+    ))
+
+    # Equation (6)'s clip, at both ends.
+    clipped = all(
+        0.0 <= credibility_step(k, effort, detected) <= CEILING
+        for k in (-1.0, 0.0, 0.4, 1.0, 2.0)
+        for effort in (0.0, 0.1, 1.0, 10.0)
+        for detected in (False, True)
+    )
+    results.append((
+        "eq (6) the credibility stock stays inside its clip",
+        clipped,
+        f"checked on a grid against [0, {CEILING}]",
     ))
 
     # Theorem 4: a net aggressor invests nothing and the targets under-invest.

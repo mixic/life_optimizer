@@ -422,9 +422,22 @@ pub fn print_regime_switching_result(result: &RegimeSwitchingResult, monthly_nee
     println!("{}", "  instead of assuming constant returns — recessions and inflation".dimmed());
     println!("{}", "  shocks happen in connected multi-year runs, as they do in reality.".dimmed());
 
-    println!("\n{}", "─── Regime Frequencies (long-run) ────────────────────────────".bold());
-    println!("  Boom: ~19%   Normal: ~62%   Recession: ~14%   Stagflation: ~5%");
-    println!("  (calibrated to post-WWII developed-market business cycles)");
+    // The frequencies are solved from the transition matrix, not typed in. Hard-coding
+    // 19/62/14/5 here is how a display drifts away from the model it is displaying: the
+    // calibrated matrix actually implies 16.4/59.6/18.0/6.0, and the two columns are
+    // reported side by side in documents/ECONOMIC_SCENARIOS.md §1.2.
+    let stationary =
+        crate::economic_regimes::TransitionMatrix::calibrated().stationary_distribution();
+    println!("\n{}", "─── Regime Frequencies (long-run, solved from P) ─────────────".bold());
+    println!(
+        "  Boom: {:.1}%   Normal: {:.1}%   Recession: {:.1}%   Stagflation: {:.1}%",
+        stationary[0] * 100.0,
+        stationary[1] * 100.0,
+        stationary[2] * 100.0,
+        stationary[3] * 100.0
+    );
+    println!("  (calibrated to post-WWII developed-market business cycles; the");
+    println!("   calibration targets were 19 / 62 / 14 / 5, and the gap is reported)");
 
     println!("\n{}", "─── BVG Capital at Retirement ─────────────────────────────────".bold());
     println!("  P10 (bad luck):   CHF {:.0}", result.p10_capital);
@@ -484,11 +497,17 @@ pub fn print_stress_test_result(
     println!("{}", "  before retirement through 1 year after — worst-case timing.".dimmed());
 
     println!("\n{}", "─── Impact vs Normal (Regime-Switching Median) ─────────────────".bold());
+    // One sign convention, everywhere: loss = (baseline - stress) / baseline, so a positive
+    // number is worse. documents/ECONOMIC_SCENARIOS.md §3.2 states it once.
     let pension_drop = (1.0 - result.median_real_pension / base_median_pension) * 100.0;
     println!("  Normal median pension:    CHF {:.0}/month", base_median_pension);
     println!(
         "  Stress-test pension:      {}",
-        format!("CHF {:.0}/month  ({:.0}% lower)", result.median_real_pension, pension_drop).red()
+        format!(
+            "CHF {:.0}/month  (loss {:.1}% of baseline, positive = worse)",
+            result.median_real_pension, pension_drop
+        )
+        .red()
     );
     println!("  Stress-test P10 (worst):  CHF {:.0}/month", result.p10_real_pension);
 

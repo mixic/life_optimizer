@@ -22,8 +22,9 @@
 //! optimizer and the Monte Carlo projection agree on which rate they assume.
 
 use life_optimizer::monte_carlo::{
-    calculate_pension_range, effective_conversion_rate, project_conversion_rate,
-    retirement_year_from, ConversionRateScenario, PensionSimulator, MIN_PROJECTED_CONVERSION_RATE,
+    calculate_pension_range, conversion_rate_at_age, effective_conversion_rate,
+    project_conversion_rate, retirement_year_from, ConversionRateScenario, PensionSimulator,
+    DEFERRAL_INCREMENT_PER_YEAR, EARLY_DRAW_REDUCTION_PER_YEAR, MIN_PROJECTED_CONVERSION_RATE,
     STATUTORY_CONVERSION_RATE, TYPICAL_FUND_CONVERSION_RATE,
 };
 
@@ -71,6 +72,44 @@ fn deferral_scales_the_base_rate() {
     assert!(
         (deferred_low_base - 0.050 * (0.078 / 0.068)).abs() < 1e-9,
         "deferral must scale the caller's base rate, got {deferred_low_base}"
+    );
+}
+
+/// The deferral and early-draw increments are **parameters**, not a hard-coded table.
+///
+/// `documents/ECONOMIC_SCENARIOS.md` §4.2 states the schedule as
+/// `r0 + i*(age-65)` above the reference age and `max(0, r0 - d*(65-age))` below it. The
+/// point of the test is that changing `i` or `d` changes the schedule linearly, which a
+/// literal table cannot do.
+#[test]
+fn the_conversion_schedule_is_parameterised_not_tabulated() {
+    let at = |age: u32| {
+        conversion_rate_at_age(
+            STATUTORY_CONVERSION_RATE,
+            age,
+            DEFERRAL_INCREMENT_PER_YEAR,
+            EARLY_DRAW_REDUCTION_PER_YEAR,
+        )
+    };
+    // The familiar schedule the table used to hard-code, at the default slopes.
+    assert!((at(65) - 0.068).abs() < 1e-12);
+    assert!((at(66) - 0.070).abs() < 1e-12);
+    assert!((at(67) - 0.072).abs() < 1e-12);
+    assert!((at(70) - 0.078).abs() < 1e-12);
+    assert!((at(63) - 0.064).abs() < 1e-12);
+    assert!((at(62) - 0.062).abs() < 1e-12);
+    // Linear in the deferral increment, and floored at zero rather than going negative.
+    let steeper = |age: u32| conversion_rate_at_age(STATUTORY_CONVERSION_RATE, age, 0.004, 0.002);
+    assert!((steeper(70) - 0.088).abs() < 1e-12);
+    assert!((steeper(67) - 0.076).abs() < 1e-12);
+    assert_eq!(conversion_rate_at_age(0.068, 20, 0.002, 0.05), 0.0);
+    // And the two models in the crate agree on the early-draw slope.
+    let early = life_optimizer::early_retirement::RetirementParameters::default();
+    assert!(
+        (early.bvg_early_reduction_per_year - EARLY_DRAW_REDUCTION_PER_YEAR).abs() < 1e-12,
+        "early_retirement uses {} against monte_carlo's {}",
+        early.bvg_early_reduction_per_year,
+        EARLY_DRAW_REDUCTION_PER_YEAR
     );
 }
 
