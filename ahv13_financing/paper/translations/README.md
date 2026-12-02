@@ -126,18 +126,24 @@ Two things are specific to the translations and are checked rather than assumed:
 | §9.1–§9.2 The referendum condition and Proposition 5 (Table 12, Figure 12) | done | done |
 | §9.3 Legal availability (Figures 13–14) | done | done |
 | §10 Limitations of the quantitative framework (eleven items) | done | done |
-| §11 Conclusions | pending | pending |
-| References heading | pending | pending |
-| Appendix A–O | pending | pending |
+| §11 Conclusions, and the political-sources note | done | done |
+| References (heading only; the bibliography is shared) | done | done |
+| Appendix A Equations (A1–A9) | done | done |
+| Appendix B–O | pending | pending |
 
-Current size: German 23,556 words / 51 pages, Serbian 22,047 words / 48 pages; both
+Current size: German 25,303 words / 54 pages, Serbian 23,658 words / 51 pages; both
 report zero overfull boxes. The English source is 37,538 words of body text, so
-roughly 11,000 words per language remain. Batches are translated in order, and
-each batch is rebuilt and checked against the English source before the next one
-starts.
+roughly 8,500 words per language remain, all of it in appendices B to O. Batches
+are translated in order, and each batch is rebuilt and checked against the English
+source before the next one starts.
 
-Sections 1 to 10 are complete. What remains is §11 (conclusions), the references
-heading, and the fifteen appendices.
+**The main text is complete.** What remains is appendices B–O: the calibration
+table, the solution algorithm, generational accounts, discounting sensitivity,
+the vote model (F), the doctrinal assessment of the instruments (G, the longest
+appendix at 2,373 words), the synthetic population, the shifted levy, the July
+2026 baseline revision, the hybrid frontier, Pillars 2 and 3a, the two
+residence-based instruments net of avoidance, the municipality-level vote
+estimator, and the automation channel by sector.
 
 **One defect of the English edition is reproduced rather than fixed.** In §9.3
 the parenthetical after "M4 is the theoretically cleanest" is never closed before
