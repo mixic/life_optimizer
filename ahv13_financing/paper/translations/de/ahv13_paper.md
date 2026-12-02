@@ -1205,3 +1205,89 @@ Die Grössenordnungen sind erklärt, nicht geschätzt: Die Last der Medianwähle
 Korollar 1 schliesst, dass die zulässige Menge bei den behaupteten Obergrenzen nicht leer ist, mit einer Marge von 13 Prozent unter einer restriktiven Kombination. Diese Schlussfolgerung übersteht die Endogenisierung nicht. Die Obergrenzen, welche die Menge nicht leer machen, liegen über dem Niveau, auf dem die Massnahmen eine Mehrheit finden, und die Menge, welche die Nachhaltigkeitsrestriktion übersteht, ist daher politisch leer.
 
 Das ist das unbequemste Ergebnis des Papiers und das, an dem es gemessen werden sollte. Es nennt auch, was es entscheiden würde: Das Modell ist durch drei Referenden unteridentifiziert, und ein Conjoint- oder Informationsexperiment zur Kapitaleinkommensabgabe würde die Obergrenze direkt identifizieren. Bis dahin ist das konstruktive Ergebnis von Abschnitt 6 bedingt auf Obergrenzen, welche keine Abstimmung getestet hat und welche ein einfaches Wahlmodell unter den erforderlichen Satz setzt.
+
+## Appendix G. Rechtliche Stellung der Instrumente: eine dogmatische Beurteilung
+
+Dieser Anhang ist eine **Beurteilung von Ökonomen in dogmatischer Form, kein Rechtsgutachten**. Er trennt die drei Fragen, die eine Juristin stellen würde, nennt für jedes Instrument die Lesarten, welche die Praxis offenlässt, und verknüpft die Antwort mit dem Referendumserfordernis und mit den in Abschnitt 9.3 verwendeten Wahrscheinlichkeiten. Er ersetzt kein Rechtsgutachten. Die Verfassungsbestimmungen sind paraphrasiert und müssen am Text in SR 101 geprüft werden; die Praxis des Bundesrates und die Prüfung der Eidgenössischen Finanzkontrolle werden dort verwendet, wo sie dokumentiert sind, und es wird keine Rechtsprechung angeführt, die nicht gelesen wurde. Was der Anhang leisten kann, ist, jeden Schritt des rechtlichen Arguments so explizit zu machen, dass eine Juristin ihn bestätigen oder verwerfen kann, und dass die Zahlen des Papiers von diesem Schritt abhängen und nicht von der Schlussfolgerung.
+
+### G.1 Die Fragen und warum sie auseinanderfallen
+
+Drei Fragen, für jedes Instrument gesondert gestellt.
+
+1. *Zuständigkeit.* Hat der Bund überhaupt die Befugnis, das Instrument zu erheben, oder gehört die Befugnis den Kantonen? Art. 3 behält den Kantonen alles vor, was die Verfassung nicht dem Bund zuweist, und die Zuweisung ist enumerativ: Art. 128 bis 131 für die Steuern, Art. 86 für die Treibstoffabgabe und ihre Bestimmung.
+
+2. *Normstufe.* Wenn die Befugnis besteht, kann das Instrument durch ein ordentliches Bundesgesetz eingeführt werden, oder verlangt es eine Änderung der Verfassung? Die Antwort entscheidet das Referendumserfordernis und mit ihm den politischen Preis: Ein Gesetz ist dem fakultativen Referendum ausgesetzt und braucht eine Mehrheit des Volkes, eine Verfassungsänderung untersteht dem obligatorischen Referendum und braucht eine Mehrheit des Volkes und der Kantone.
+
+3. *Die bestehende Bestimmung.* Ist bei der Mineralölsteuer der Anteil der Erträge, der heute den allgemeinen Bundeshaushalt erreicht, der Verfügung des Gesetzgebers anheimgestellt, oder ist er verfassungsrechtlich den Strassenaufgaben gewidmet?
+
+Die drei Fragen sind unabhängig, und ihre Unabhängigkeit ist der Grund, weshalb sich der Instrumentenkatalog nicht entlang einer einzigen rechtlichen Achse sortiert. Eine Bundesvermögensteuer liegt im weiteren Sinne in der Steuerbefugnis des Bundes, aber ausserhalb der Enumeration, sodass sie eine Verfassungsänderung verlangt; ein Bundesbeitrag braucht überhaupt keine neue Rechtsgrundlage und wird vom Budget und nicht vom Recht blockiert; die Umwidmung der Mineralölsteuer braucht keine neue Steuer und wird, wenn sie blockiert wird, durch die Bestimmung eines bereits bestehenden Ertrags blockiert.
+
+### G.2 Art. 86 und die Bestimmung der Mineralölerträge
+
+Die Befugnis, eine Verbrauchssteuer auf Treibstoffen zu erheben, ist unbestritten: Der Bund tut es seit Jahrzehnten, die Abgabe ist eine Sonderverbrauchssteuer der Art, die Art. 131 vorsieht, und niemand in der laufenden Debatte stellt die Abgabe selbst in Frage. Umstritten ist Art. 86, der die *Verwendung* der Erträge an Aufgaben im Zusammenhang mit dem motorisierten Strassenverkehr bindet. Die Zweckbindung ist eine *Verwendungsbindung*, eine Bindung der Bestimmung der Erträge und keine Beschränkung des Gegenstands der Steuer. Diese Unterscheidung ist es, welche die rechtliche Frage zu einer Frage über das Gesetz und die Praxis macht und nicht über die Zuständigkeit.
+
+**Das Gesetz.** Die Bindung ist auf Gesetzesstufe umgesetzt, namentlich im Bundesgesetz über die Verwendung der zweckgebundenen Mineralölsteuer (SR 725.116.2) und in den Sonderfinanzierungen für den Strassen- und Luftverkehr, die es umgeben. Innerhalb dieser Gesetzgebung erreicht ein erheblicher Anteil der Erträge, in der Debatte üblicherweise mit rund 40 Prozent beziffert, die Strassenfonds nicht und fliesst in den allgemeinen Bundeshaushalt.
+
+**Die zwei Lesarten.** Unter der **engen** Lesart bindet Art. 86 den Anteil, den das Gesetz den Strassenaufgaben widmet, und der Rest ist ordentlicher Bundesertrag zur Verfügung des Gesetzgebers; ihn an die AHV umzuleiten wäre dann eine Änderung des Gesetzes, dem fakultativen Referendum unterworfen. Unter der **weiten** Lesart widmet Art. 86 die Erträge als solche, sodass jede Umleitung eine Verfassungsänderung und ein doppeltes Mehr verlangt, und die heutige Weiterleitung eines Teils des Ertrags an den allgemeinen Haushalt selbst einer verfassungsrechtlichen Grundlage bedürfte. Das Papier wählt nicht zwischen den beiden Lesarten. Es behandelt das Instrument als bimodal, berichtet die Konsequenz und nennt, welche Lesart es für den gesetzlichen Fall verwendet.
+
+**Was es entscheiden würde.** Drei Dinge, von denen keines im öffentlichen Bestand entschieden ist, der Ökonomen zur Verfügung steht: die gesetzliche Grundlage, auf der die 40 Prozent an den allgemeinen Haushalt statt an einen Strassenfonds geleitet werden; die Reichweite der Wendung „Aufgaben im Zusammenhang mit dem motorisierten Strassenverkehr“, welche die Praxis grosszügig gelesen hat, etwa hin zu Massnahmen des Umwelt- und Landschaftsschutzes; und die Prüfung der Eidgenössischen Finanzkontrolle von 2016, welche die Verwendung der Erträge dokumentiert, die Verfassungsfrage aber nicht löst. Ein Rechtsgutachten würde mit dem Gesetz und der Praxis beginnen, und seine Antwort würde entscheiden, ob das in Abschnitt 5.2 bepreiste Instrument eine Brücke oder ein Projekt ist.
+
+### G.3 Art. 128 und die Kapitaleinkommensabgabe
+
+Art. 128 gibt dem Bund die direkte Steuer auf das Einkommen natürlicher Personen und auf den Gewinn juristischer Personen, und er tut das enumerativ: Gegenstand sind Einkommen und Gewinn, die Sätze werden durch Gesetz festgelegt, und die Kantone behalten ihre eigenen direkten Steuern.
+
+**Innerhalb der bestehenden Steuer.** Kapitaleinkommen ist Einkommen im Sinne der direkten Bundessteuer, und die Abgabe, welche das Papier bewertet, ist ein Zuschlag auf eine Basis, welche die Steuer bereits erreicht. So formuliert ändert das Instrument einen Satz und eine Struktur innerhalb des bestehenden Gesetzes; es verlangt keine Verfassungsänderung und ist dem fakultativen Referendum unterworfen. Umstritten ist nicht der Gegenstand, sondern ob ein der AHV zweckgebundener Zuschlag zu einer anderen Steuer mit anderer Bestimmung geworden ist.
+
+**Ausserhalb.** Eine eigene Bundessteuer auf Kapitaleinkommen und erst recht eine Bundessteuer auf Vermögen oder auf Erbschaften ist von der Enumeration nicht gedeckt. Der Bund hat nie eine Bundesvermögensteuer gehabt; die Kantone erheben eine, und Art. 3 behält ihnen vor, was die Verfassung nicht zuweist. Die Initiative von 2015 für eine Bundeserbschaftsteuer ist der Befund dafür, was eine Verfassungsänderung kostet: Sie wurde von 71 Prozent der Stimmberechtigten abgelehnt. Beide Instrumente verlangen daher eine Änderung von Art. 128 oder einen neuen Artikel, mit dem obligatorischen Referendum.
+
+**Die kantonale Dimension.** Eine Bundessteuer auf Vermögen oder auf Erbschaften würde kantonale Erträge verdrängen statt sie zu ergänzen, und Art. 129 harmonisiert die kantonalen Steuern, ohne dem Bund die Befugnis zu geben, eine einzige einzuführen. Die Folgen für den Finanzausgleich zwischen Bund und Kantonen sind eine rechtliche Frage zweiten Ranges mit politischen Folgen ersten Ranges, und ein Rechtsgutachten müsste sie zusammen behandeln.
+
+### G.4 Art. 112, 126 und 130: Bestimmung, Haushaltsregel und die Mehrwertsteuer
+
+**Art. 112** weist dem Bund die Aufgabe zu, für eine ausreichende Altersvorsorge zu sorgen, und ist die Grundlage des Bundesbeitrags. Er ist keine Steuerbefugnis: Die Befugnis, eine Bundesabgabe der AHV zuzuweisen, folgt aus der Befugnis, sie zu erheben, und nicht aus Art. 112. Der Artikel zählt daher für die Bestimmung eines Instruments und nicht für seine Zulässigkeit.
+
+**Art. 126** verlangt vom Bund, seine Finanzen im Gleichgewicht zu halten, und enthält die Schuldenbremse. Eine dauerhafte zweckgebundene Abgabe ist Ertrag und verletzt die Regel nicht von sich aus; eine dauerhafte Erhöhung des Bundesbeitrags ist Ausgabe und tut es, sofern sie nicht gegenfinanziert wird. Das Papier behandelt den Bundesbeitrag als Opportunitätskosten und nicht als rechtliche Unmöglichkeit, und die Haushaltsregel ist der Grund.
+
+**Art. 130** trägt die Mehrwertsteuer. Eine Satzänderung ist ein ordentliches Gesetz, dem fakultativen Referendum unterworfen, und die Ablehnung vom 29. November 2026 ist ein politisches Hindernis und kein rechtliches: Die Vorlage war zulässig, wurde zur Abstimmung gestellt und verlor. Die Nicht-Belastungs-Restriktion des Papiers schliesst die Mehrwertsteuer durch Annahme aus und nicht durch das Recht, und die Unterscheidung zählt dafür, wie der Ausschluss gelesen wird.
+
+### G.5 Das Referendumserfordernis
+
+Eine Änderung der Verfassung untersteht dem obligatorischen Referendum: Sie ist nur mit einer Mehrheit des Volkes und einer Mehrheit der Kantone angenommen. Ein ordentliches Bundesgesetz untersteht dem fakultativen Referendum: 50.000 Unterschriften oder acht Kantone innerhalb der gesetzlichen Frist bringen es zur Abstimmung, wo eine Mehrheit des Volkes genügt. Die beiden Regime unterscheiden sich in der Koalition, die zusammengebracht werden muss, und nicht nur in der Schwelle, und deshalb ist die Normstufe die politisch entscheidende Frage im Katalog.
+
+Auf die Instrumente angewandt, sortieren die Regime wie folgt. Der Bundesbeitrag braucht überhaupt keine neue Norm. Die Umwidmung der Mineralölsteuer braucht ein Gesetz unter der engen Lesart von Art. 86 und eine Verfassungsänderung unter der weiten. Die Kapitaleinkommensabgabe braucht ein Gesetz, wenn sie innerhalb der direkten Bundessteuer formuliert ist, und eine Verfassungsänderung, wenn sie eine eigene Steuer ist. Die Bundesvermögen- und die Bundeserbschaftsteuer brauchen eine Verfassungsänderung. Die Unterscheidung ist der Grund, weshalb die Mineralöl- und die Kapitaleinkommensinstrumente trotz geringerer rechtlicher Sicherheit besser abschneiden als die Vermögen- und die Erbschaftsteuer: Ihr Scheiterungsmodus ist ein Gesetz, das angefochten wird, und nicht eine Verfassung, die geändert werden muss.
+
+### G.6 Die 40-Prozent-Frage und warum das Papier konservativ ist
+
+Die öffentliche Debatte schreibt rund 40 Prozent der Mineralölerträge dem allgemeinen Bundeshaushalt zu, während der Verfassungstext einen kleineren, definierten Anteil der Reserve und den Strassenaufgaben vorbehalten soll. Beide Aussagen können zugleich wahr sein, wenn die 40 Prozent der Teil sind, den das Gesetz unzuweist, und nicht der Teil, den die Verfassung widmet, und die Versöhnung verlangt das Gesetz und die Praxis.
+
+Die Richtung der Unsicherheit für das Ergebnis des Papiers ist eindeutig. Ist der für eine Umwidmung verfügbare Anteil kleiner als die in Abschnitt 5.2 verwendeten 2,0 Mrd. CHF, so ist das Mineralölinstrument schwächer, seine Erosion im Verhältnis zu seiner Basis schneller, und die kapitalbasierten Instrumente tragen mehr des Bedarfs. Jede dieser Änderungen stärkt die Schlussfolgerung des Papiers, dass die Umwidmung der Mineralölsteuer eine Brücke und kein Fundament ist. Das Papier ist daher konservativ gegenüber dem Instrument, das es am günstigsten behandelt, und die Verzerrung läuft gegen sein eigenes Ergebnis.
+
+### G.7 Die Bewertung und woher die Wahrscheinlichkeiten kommen
+
+Die Bewertung von 0 bis 5 in Tabelle 12 verbindet vier Kriterien, jedes in diesem Anhang beurteilt und keines gewichtet: ob das Instrument in eine bestehende Bundeskompetenz passt; ob eine Verfassungsänderung erforderlich ist; ob ein doppeltes Mehr folgt; und ob die Verfassung bereits eine Praxis enthält, welche das Instrument beschränkt. Eine Bewertung von 5 bedeutet kein Hindernis über ein ordentliches Gesetz hinaus, 4 bedeutet ein ordentliches Gesetz mit bestrittener Kompetenz, 2 bedeutet nur unter einer selbst bestrittenen Auslegung verfügbar, und 1 bedeutet eine Verfassungsänderung, welche der Befund bereits verworfen hat.
+
+Die Wahrscheinlichkeiten von Abschnitt 9.3 sind ein anderer Gegenstand und sollten nicht mit der Bewertung verwechselt werden. Sie sind die Wahrscheinlichkeit, dass ein **rechtlicher Weg** zum Instrument existiert, nicht die Wahrscheinlichkeit, dass das Instrument politisch erfolgreich ist, welches der Gegenstand von Anhang F ist. Die Zerlegung ist ein Produkt zweier subjektiver Wahrscheinlichkeiten, angewandt mit zwei Lesarten, wo das Recht tatsächlich offen ist, und mit einer, wo es das nicht ist.
+
+- *Umwidmung der Mineralölsteuer*, 0,70. Die beiden Lesarten werden gleich gewichtet, je 0,5. Unter der engen Lesart wird ein Gesetz seinen Weg wahrscheinlich vollenden, 0,85, weil eine Umwidmung keine neue Last schafft und keine natürliche Klagepartei hat; unter der weiten Lesart ist eine Verfassungsänderung ein Münzwurf mit kleiner Marge dagegen, 0,55.
+- *Kapitaleinkommensabgabe*, 0,73. Eine Lesart, der Zuschlag innerhalb der direkten Bundessteuer, zu 0,85, mal der Chance, dass eine bestrittene Kompetenz den Weg übersteht, 0,86.
+- *Bundesvermögensteuer*, 0,36. Eine Lesart, die Verfassungsänderung, mit dem Befund der Bundesversuche dagegen.
+- *Bundeserbschaftsteuer*, 0,34. Derselbe Weg, und die Ablehnung von 2015 ist ein stärkerer Prior als die Abwesenheit einer Abstimmung.
+- *Bundesbeitrag*, 1,00. Keine neue Norm und überhaupt keine rechtliche Frage.
+
+Die Zahlen sind subjektiv, und das Papier sagt es. Was für das Ergebnis zählt, ist nicht ihr Niveau, sondern ihre Rangfolge, welche eine Eigenschaft der Dogmatik ist und nicht der Werte: Das Instrument, das keine Norm braucht, ist sicher, das im Inneren einer bestehenden Steuer gelegene ist wahrscheinlich, das mit bestrittener Bestimmung ist ein Münzwurf, und die beiden, welche eine Verfassungsänderung brauchen, sind unwahrscheinlicher als wahrscheinlich.
+
+### G.8 Was ein formales Gutachten noch klären müsste
+
+Fünf Fragen, in der Reihenfolge, in der ein Rechtsgutachten sie behandeln würde.
+
+1. Die gesetzliche Grundlage der heutigen Weiterleitung von rund 40 Prozent der Mineralölerträge an den allgemeinen Haushalt, und ob diese Weiterleitung unter einer der beiden Lesarten mit Art. 86 vereinbar ist.
+
+2. Die Reichweite des Strassenverkehrszwecks in Art. 86, einschliesslich der Massnahmen des Umweltschutzes, welche die Praxis ihm angehängt hat, und damit, was für eine Umleitung verfügbar bleibt.
+
+3. Die Zulässigkeit eines der AHV zweckgebundenen Zuschlags auf Kapitaleinkommen innerhalb der direkten Bundessteuer: ob er eine Änderung von Satz und Struktur oder eine neue Steuer unter neuer Bestimmung ist.
+
+4. Das Zusammenspiel einer dauerhaften zweckgebundenen Abgabe mit Art. 126 und mit dem Finanzausgleich zwischen Bund und Kantonen.
+
+5. Die Referendumsfestigkeit des gewählten Entwurfs, welche eine rechtliche Frage über den Text und eine politische über die Koalition ist, und die beiden müssen zusammen beantwortet werden.
+
+Keine dieser Fragen berührt die quantitativen Ergebnisse der Abschnitte 5 bis 7. Sie gehen in Abschnitt 9.3 als Parameter ein, und der Abschnitt berichtet, dass die rechtliche Unsicherheit gegenüber der politischen zweitrangig ist. Das ist die ehrliche Arbeitsteilung: Die Ökonomie des Papiers braucht die rechtliche Frage nicht gelöst, und die rechtliche Frage ist keine, welche die Ökonomie lösen kann.

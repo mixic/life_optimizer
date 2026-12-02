@@ -132,21 +132,28 @@ Two things are specific to the translations and are checked rather than assumed:
 | Appendix B Calibration table, C Solution algorithm | done | done |
 | Appendix D Generational accounts, E Discounting sensitivity (Table 13) | done | done |
 | Appendix F Endogenous political ceilings (Table 14) | done | done |
-| Appendix G–O | pending | pending |
+| Appendix G Doctrinal assessment of the instruments | done | done |
+| Appendix H–O | pending | pending |
 
-Current size: German 26,583 words / 58 pages, Serbian 24,925 words / 55 pages; both
+Current size: German 28,714 words / 62 pages, Serbian 26,828 words / 58 pages; both
 report zero overfull boxes. The English source is 37,538 words of body text, so
-roughly 6,900 words per language remain. Batches are translated in order, and each
-batch is rebuilt and checked against the English source before the next one starts.
-
-**The main text and appendices A–F are complete.** What remains is G (the
-doctrinal assessment, 2,373 words), H and I, J and K, L and M, and N and O — five
-more batches.
+roughly 4,500 words per language remain, in H and I, J and K, L and M, and N and O.
 
 Some of the appendices carry tables without a caption in the English edition (B,
 D, and the two in F), so they consume no table number; that is why Table 13 opens
 appendix E and Table 14 sits in F.3, and the numbering matches the English
 edition rather than being renumbered by the translation.
+
+**Statute citations change form, deliberately.** The English edition writes
+`Article 86 BV` in running prose and `Art. 86` only where it quotes the German
+convention; the translations use `Art. 86` throughout, twenty-two times each,
+because that is the citation form in German and Serbian legal writing. The
+articles and the SR numbers are identical across the three editions — `Art. 3`,
+`Art. 86`, `Art. 112`, `Art. 126`, `Art. 128`–`131`, `SR 101`,
+`SR 725.116.2` — and this was checked by counting them in the three Markdown
+sources, not by eye. A reviewer diffing the texts will see many more `Art.`
+strings in the translations than in the English; that is the convention, not a
+new citation.
 
 **One defect of the English edition is reproduced rather than fixed.** In §9.3
 the parenthetical after "M4 is the theoretically cleanest" is never closed before
