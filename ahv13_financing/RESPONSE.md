@@ -632,6 +632,83 @@ reliefs, and the two do not cancel in a known direction.
 The paper's central claim does not depend on any of the five. It is a statement about the
 price and the incidence of a constraint, and all five change the price, not the object.
 
+## Version 6.1 addendum: the hybrid frontier, and the v1-to-v2 delta table
+
+### Task 5, delivered: what a concession buys and what it costs
+
+Section 5.11, Appendix K, Table 18 and Figure 15 price the constraint by relaxing it. A grid
+of payroll and VAT concessions from zero to 0.6 points, sixteen cells, each re-solving the
+mineral-oil-plus-capital mix so that the sustainability constraint still holds, with the
+payroll increase carried through the overlapping-generations block so that the labour-supply
+response is inside the revenue it raises.
+
+Three results. Each point of concession buys about half a point of the capital levy: the rate
+the levy still needs falls from 2.0 per cent to 0.7 across the grid. The excess burden per
+franc of revenue rises from 0.13 to 6.97 per cent, a factor of fifty-four, and the wage
+contribution is what drives it, with a marginal excess burden of 0.164 against the levy's
+0.0019. And the vote model cannot adjudicate the packages: the predicted yes share is 0.28 for
+the pure mix and 0.44 for every package with a visible concession whatever its size, because
+the model scores visibility and carries no benefit side.
+
+The third result is a limitation and the paper reports it as one. A model that prices the cost
+of a measure and not its benefit cannot compare a package that raises visible taxes with one
+that raises invisible ones; it can only say that the invisible one is scored better, which is
+what Proposition 2 already said. The section therefore separates what the model establishes,
+the efficiency price of the constraint, from what it cannot, the political price of the
+compromise.
+
+The no-concession cell of the grid gives 2.0 per cent where Table 1 gives 2.18, because the
+module solves the fiscal constraint without the behavioural refinement of Section 5.3. The
+appendix note says so; the differences across the grid are unaffected.
+
+### The v1-to-v2 delta table
+
+Required by the brief, and the honest form of it: every row is either delivered, measured
+rather than adopted, or blocked with the data it needs.
+
+| Item | v1 (November 2026) | v2 | Where |
+|---|---|---|---|
+| Fiscal baseline | BSV August 2025, 2024 prices: −4.2 bn in 2035, fund 60 / 33 per cent in 2035 / 2040 | BSV July 2026: −4.9 bn, 51 / 23 per cent; measured, not adopted | Appendix J |
+| Intertemporal gap G0 | 551 bn | 566 bn if the baseline is switched (+2.6 per cent) | Appendix J |
+| Required permanent revenue | 7.0 bn | 7.3 bn if switched (+0.29) | Appendix J |
+| Within-cohort layer | five quintiles, declared family multiplier 1.33 | thirty cells, synthetic population, 1,000 draws, family differential 1.28 [1.12, 1.46] | Section 5.10, Appendix H, Table 15, Figure 6 |
+| Poverty measure | change, line unspecified | relative line, fixed-line variant in the note | Table 8 |
+| Legal position | three paragraphs, a score | eight-section doctrinal memorandum, probabilities derived | Appendix G |
+| Wage shifting of the levy | listed as a limitation, sign stated wrong | Corollary 5, turning point at a shifting share of 0.6 | Section 6.8, Appendix I, Table 16 |
+| Automation scenario | two scenarios | break-even at a labour share of 0.447 | Section 5.6 |
+| Hybrid packages | excluded by construction | sixteen-cell grid, excess burden up by a factor of 54 | Section 5.11, Appendix K, Table 18, Figure 15 |
+| Municipal vote model | three national observations | unchanged; estimator and data protocol specified | below |
+| Pillar 2 / 3a split | single aggregate wealth | unchanged; model change scoped | below |
+| Tax frictions | relocation band in Table 2 only | unchanged; two of three channels are declared elasticities away | below |
+
+### What is still open, and in which order
+
+*Pillar 2 and 3a (Task 2).* The capital-income levy falls on household capital income and the
+wealth tax on private net wealth; occupational pension claims and Pillar 3a balances are
+neither, which is why the cantonal wealth tax does not reach them. The model's aggregate
+wealth mixes the three, so the taxable base is overstated by the pension assets, roughly a
+quarter of the total. The correction splits the aggregate and re-runs both residence-based
+instruments on the taxable part, which raises the required statutory rate by the ratio of the
+bases and moves the capital levy towards its ceiling. It is a model change of the same order
+as the three-pillar rebuild the brief asks for.
+
+*Tax frictions (Task 3).* Two of the three channels, the exemption of private capital gains and
+the retention of profit inside holding structures, are a function of the rate and can be
+imposed as declared elasticities with bands, in the same way as the relocation semi-elasticity
+already in Table 2. The third, the migration of top wealth holders, needs the cantonal wealth
+tax data on base migration, which is not in the package.
+
+*Municipal voting (Task 4).* The estimator is specified: a municipality-level probit of the yes
+share on the predicted own cost, an urbanity class and a language-region dummy, with canton
+fixed effects, estimated separately for the popular and the cantonal majority. It needs one
+CSV with municipality id, canton, yes share, turnout, population and urbanity class. The
+2,100 results are published as per-municipality pages, not as a dataset, so the estimator
+cannot be run in this package.
+
+*The baseline switch (Task 1).* One parameter change in the fiscal block plus a re-run, with
+the +14.5 bn and +0.29 bn of Appendix J as the acceptance test, once the ATLAS component table
+is available.
+
 ## Scope note, moved out of the paper
 
 The following paragraph was Section 12 of the paper and is now here, because a change

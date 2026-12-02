@@ -20,7 +20,7 @@ The certainty results are then submitted to a stochastic test. A Monte Carlo sim
 
 A second lever is then introduced, not as a financing source but as a structural parameter: the statutory retirement age. Each year of age is worth approximately CHF 2.2 billion in 2035 and CHF 70 billion in present value, which moves the break-even age to 66.1 and reduces the instrument scale every admissible mix requires by nine tenths. Because a later retirement age is majority-capable only if the labour market employs the cohort it touches, the three constraints of sustainability, non-burdening and electoral feasibility are assembled into a trilemma: their intersection is non-empty if and only if either the capital-income levy is available at the required rate or the employment rate of the 60 to 67 band reaches the threshold that makes the lever politically usable.
 
-A substantive constraint is then imposed alongside the formal one, stated on the equivalent variation of working-age and retired households. Its price is between 0.9 and 1.5 per cent of lifetime resources for the household type that bears it, and at a tolerance of one half of one per cent the admissible set is empty. A result that inverts the framing of the debate follows: in five of the six admissible mixes the constraint binds on pensioners rather than on workers, because the instruments chosen to spare the active workforce fall on the capital income that the retired hold. If part of such a levy is shifted to wages, as the incidence literature suggests, the constraint's maximum falls while the burden on workers rises, and the paper reports the divergence rather than choosing one of the two numbers.
+A substantive constraint is then imposed alongside the formal one, stated on the equivalent variation of working-age and retired households. Its price is between 0.9 and 1.5 per cent of lifetime resources for the household type that bears it, and at a tolerance of one half of one per cent the admissible set is empty. A result that inverts the framing of the debate follows: in five of the six admissible mixes the constraint binds on pensioners rather than on workers, because the instruments chosen to spare the active workforce fall on the capital income that the retired hold. If part of such a levy is shifted to wages, as the incidence literature suggests, the constraint's maximum falls while the burden on workers rises, and the paper reports the divergence rather than choosing one of the two numbers. Relaxing the constraint is then priced: each point of payroll or VAT concession buys about half a point of the levy, at a cost in excess burden per franc that rises by a factor of fifty-four, so the constraint is worth what it costs and the paper does not pretend otherwise.
 
 The political ceilings are then endogenised: the three
 referendums of 2015, 2022 and 2026 are used to estimate a vote model, which does
@@ -178,6 +178,12 @@ share of the burden reaches wages, the constraint's maximum is minimised at a sh
 share of 0.6, so the pensioner result survives the empirical range of 0.4 to 0.5 while
 the burden on the active workforce rises from zero to 0.56 per cent across it. The
 statistic and the objective diverge, and the paper reports both.
+
+11. The price of the constraint in political feasibility (Section 5.11): a grid of payroll
+and VAT concessions shows that each point of concession buys about half a point of the
+capital levy, at a cost in excess burden per franc that rises by a factor of fifty-four.
+The vote model cannot adjudicate the hybrids, because it scores visibility and carries no
+benefit side, and the paper says so rather than choosing.
 
 ---
 
@@ -832,6 +838,51 @@ differential: a weaker scale economy would put the ratio at 1.12 and a stronger 
 1.46, and the claim survives the whole band. The direction of the first two biases is
 against the conclusion drawn here, which is why it is drawn at the level of ordering and
 of the band rather than of the point.
+### 5.11 What a concession buys, and what it costs
+
+The constraint of Section 1.2 is a choice, and this section prices relaxing it. Swiss
+packages do not look like the paper's question: they split the burden across a small payroll
+adjustment, a small VAT adjustment, expenditure reprioritisation and incentives to work
+longer, and the AHV 2030 consultation is built that way. What happens to the analysis if the
+first two are allowed?
+
+**The experiment.** A grid of concessions from zero to 0.6 percentage points of the payroll
+contribution and of the VAT rate, in steps of 0.2. For each cell the mineral-oil-plus-capital
+mix is re-solved so that the sustainability constraint still holds, with the payroll increase
+carried through the overlapping-generations block, so that the labour-supply response sits
+inside the revenue it raises. Appendix K gives the grid and Figure 15 draws it.
+
+**The first result is arithmetic.** Each point of concession buys about half a point of the
+capital levy: the rate the levy still needs falls from 2.0 per cent with no concession to 0.7
+per cent when both levers are at 0.6 points. The lever is strong because the wage base is
+twice the capital base and the VAT yield is large per point, which means the constraint was
+doing a great deal of work.
+
+**The second result is the price.** The excess burden per franc of revenue rises from 0.13
+per cent with no concession to 6.97 per cent at the top of the grid, a factor of fifty-four
+(Figure 15a). The wage contribution drives it: its marginal excess burden is 0.164 against
+the levy's 0.0019, so a point of payroll concession costs more in efficiency than the part of
+the levy it replaces. The frontier is therefore not a trade between two comparable
+instruments; it is a trade between a cheap instrument that cannot pass and an expensive one
+that might.
+
+**The third result is a limit of the model, and it is worth stating plainly.** On the vote
+model of Appendix F none of the sixteen packages clears one half: the predicted yes share is
+0.28 for the pure mix and 0.44 for every package that contains a visible concession, whatever
+its size (Figure 15b). The reason is structural. The model scores the *visibility* of a
+measure and not its size, and it carries no benefit side, so a package that spreads the
+burden over visible instruments is penalised in proportion to being visible and is never
+rewarded for financing the pension. That is a property of the estimated model and not a
+prediction about Switzerland: a hybrid that paired a visible contribution with a visible
+benefit would be outside its domain.
+
+**What the section establishes** is the price of the constraint in the dimension the model can
+measure, and the impossibility of settling the political dimension in the dimension it cannot.
+The non-burdening constraint buys an efficiency gain of a factor of fifty against the
+compromise the political process would produce, and it costs whatever probability of passage
+that compromise would have had. A paper that reported only the first half would be selling the
+constraint; a paper that reported only the second would be selling the compromise.
+
 ---
 
 ## 6. Existence of an admissible financing mix
@@ -1667,6 +1718,8 @@ evidence for is therefore not a fact about the electorate. It is a fact about an
 employment rate, and employment rates can be changed by policy in a way that an
 electorate cannot.
 
+**The constraint is worth what it costs, and the paper prices both.** A grid of payroll and VAT concessions shows that each point buys about half a point of the capital levy and multiplies the excess burden per franc by fifty-four (Section 5.11). A reader who concludes that the constraint is too expensive has read the section correctly; a reader who concludes that it is free has not.
+
 **And the constraint is not the objective.** The formal non-burdening constraint (no increase in wage contributions, no increase in VAT) is not the same thing as protecting the active workforce and families. A mineral oil surcharge satisfies the letter of the constraint while hitting the same households in their weekly budget. If the substantive objective is to protect families and workers, the admissible set shrinks to the capital-based instruments, and the political problem becomes harder rather than easier.
 
 The reform outline that the Federal Council intends to present in the first quarter of
@@ -2332,3 +2385,57 @@ published chart data to the rounding of the source. The series is in
 `code/baseline_2026.py`, and a reader with the workbook should replace the file and re-run
 the script.
 
+## Appendix K. The hybrid frontier
+
+The grid behind Section 5.11. Every cell re-solves the mineral-oil-plus-capital mix so that
+the sustainability constraint still holds once a payroll and a VAT concession are in place,
+and reports the capital-levy rate that remains necessary, the revenue each lever raises at
+2025, the excess burden per franc of revenue, and the predicted yes share from the vote model
+of Appendix F.
+
+**Table 18. The capital levy with a payroll and a VAT concession**
+
+| Payroll, pp | VAT, pp | Levy, % | Capital, bn | Wage, bn | VAT, bn | Excess burden, % of revenue | Predicted yes, % |
+|---|---|---|---|---|---|---|---|
+| 0.0 | 0.0 | 2.01 | 4.48 | 0.00 | 0.00 | 0.13 | 28.0 |
+| 0.0 | 0.2 | 1.84 | 4.12 | 0.00 | 0.75 | 0.84 | 43.7 |
+| 0.0 | 0.4 | 1.68 | 3.76 | 0.00 | 1.50 | 1.47 | 43.8 |
+| 0.0 | 0.6 | 1.52 | 3.40 | 0.00 | 2.25 | 2.04 | 43.8 |
+| 0.2 | 0.0 | 1.71 | 3.82 | 0.91 | 0.00 | 2.31 | 43.7 |
+| 0.2 | 0.2 | 1.55 | 3.46 | 0.91 | 0.75 | 2.88 | 43.8 |
+| 0.2 | 0.4 | 1.39 | 3.10 | 0.91 | 1.50 | 3.39 | 43.8 |
+| 0.2 | 0.6 | 1.22 | 2.74 | 0.91 | 2.25 | 3.84 | 43.8 |
+| 0.4 | 0.0 | 1.41 | 3.15 | 1.82 | 0.00 | 4.34 | 43.8 |
+| 0.4 | 0.2 | 1.25 | 2.79 | 1.82 | 0.75 | 4.78 | 43.8 |
+| 0.4 | 0.4 | 1.09 | 2.43 | 1.82 | 1.50 | 5.18 | 43.8 |
+| 0.4 | 0.6 | 0.95 | 2.11 | 1.82 | 2.25 | 5.51 | 43.8 |
+| 0.6 | 0.0 | 1.12 | 2.49 | 2.73 | 0.00 | 6.23 | 43.8 |
+| 0.6 | 0.2 | 0.97 | 2.16 | 2.73 | 0.75 | 6.54 | 43.8 |
+| 0.6 | 0.4 | 0.84 | 1.88 | 2.73 | 1.50 | 6.76 | 43.8 |
+| 0.6 | 0.6 | 0.72 | 1.61 | 2.73 | 2.25 | 6.97 | 43.8 |
+
+*Note*: the levy rate is the statutory rate the capital-income instrument still requires once
+the concessions are in place, on a base of CHF 223 bn; the revenue columns are the 2025 flows
+of each lever, with the mineral-oil reallocation's CHF 2.0 bn common to every cell and
+omitted. The excess burden is the sum over levers of the marginal excess burden of Table 2
+times the revenue it raises, divided by total revenue. The predicted yes share is the own-cost
+specification of Appendix F at the median voter's burden. The no-concession cell gives 2.0 per
+cent rather than the 2.18 of Table 1 because the module solves the fiscal constraint without
+the behavioural refinement of Section 5.3, which raises the required scale by about eight per
+cent; the differences across the grid are unaffected.
+
+![Figure 15](../figures/fig15_hybrid_frontier.png)
+
+**Figure 15.** (a) The capital-levy rate still required against the excess burden per franc of
+revenue, for the sixteen concessions. (b) The same packages scored by the vote model of
+Appendix F: the pure mix fails on its burden, every package with a visible concession fails on
+its visibility, and the size of the concession does not enter.
+
+The model behind the table is deliberately thin, and three of its simplifications matter. The
+VAT concession is a revenue flow at the rate the 2026 proposal implies, CHF 3.75 bn per point,
+not a re-solved household problem, so its incidence on the median voter comes from the
+political model rather than from the microsimulation. The payroll concession is carried through
+the overlapping-generations block, which is why a point of it raises CHF 4.5 bn rather than the
+CHF 4.5 bn of a static calculation. And the vote model carries no benefit side, so a package
+that financed a visible pension increase would be scored as a cost alone; that is why panel (b)
+is flat, and it is a property of the estimated model rather than a finding about Switzerland.

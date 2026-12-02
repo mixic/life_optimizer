@@ -313,6 +313,7 @@ FIGURES = {
     "Figure 12": ("fig:polmap", "fig12_political_map.png"),
     "Figure 13": ("fig:legalmap", "fig13_legal_map.png"),
     "Figure 14": ("fig:legalavail", "fig14_legal_availability.png"),
+    "Figure 15": ("fig:hybrid", "fig15_hybrid_frontier.png"),
 }
 
 # Alt-text keys of the figures, in the order they were emitted.
