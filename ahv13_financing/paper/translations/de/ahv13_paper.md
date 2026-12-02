@@ -477,3 +477,104 @@ Die obige Arithmetik ist der Schatten einer langsameren Variablen. Die Beitragsz
 **Figure 5.** Beitragszahlende pro Rentner, 1960–2025 (Ankerpunkte aus der öffentlichen Debatte) und 2025–2050 unter der Demografie des Papiers, mit einem Szenarioband und nicht einem Wahrscheinlichkeitsintervall.
 
 Zwei Konsequenzen folgen für die Instrumentenanalyse. Erstens geht das Support-Verhältnis multiplikativ in die Nachhaltigkeitsbedingung ein: Bei gegebener Ersatzquote ist der Beitragssatz, der (A1) ausgleicht, proportional zu $1/S_t$, sodass ein Rückgang von 3,0 auf 2,55 den erforderlichen Satz bei konstanten Leistungen um 18 Prozent erhöht, was den gesamten beobachteten Anstieg der Ausgabenquote ausmacht. Zweitens sind die Instrumente von Abschnitt 5 an die Lohnsumme indexiert, und die Lohnsumme wächst mit der Zahl der Beitragszahlenden; die Mineralöl- und Kapitalbasen nicht. Das Support-Verhältnis begünstigt daher kapitalbasierte Instrumente gegenüber der Lohnbasis, und es ist der Mechanismus hinter dem Automatisierungsergebnis von Abschnitt 5.6 und kein separater Kanal.
+
+### 5.9 Der Preis der substanziellen Restriktion
+
+Abschnitt 3.5 formuliert die Restriktion auf Haushaltsergebnisse; dieser Abschnitt bepreist sie. Tabelle 6 berichtet für jede zulässige Mischung die äquivalente Variation der beiden Haushaltstypen und die Toleranz, bei der die Mischung zulässig wird.
+
+**Table 6. Die substanzielle Restriktion: wer die Last trägt und wie viel**
+
+| Mischung | Erwerbstätige | Rentner | Schlechtester Typ | $\varepsilon^{*}$ | Bindendes Instrument | Abstand zur Obergrenze |
+|---|---|---|---|---|---|---|
+| M2 Mineralöl + Vermögen | −0,94 % | −1,34 % | Rentner | 1,38 % | Vermögen | 90 % |
+| M3 Mineralöl + Erbschaft | nicht rangiert | nicht rangiert | n. a. | n. a. | Erbschaft | 86 % |
+| M4 Mineralöl + Kapitalabgabe | −0,80 % | −1,15 % | Rentner | 1,18 % | Kapital | 73 % |
+| M6 Mineralöl + Bund | −1,42 % | −1,29 % | Erwerbstätige | 1,50 % | n. a. | n. a. |
+| M7 Mineralöl + gemischt | −0,60 % | −0,86 % | Rentner | 0,88 % | Vermögen | 37 % |
+| M8 nur Kapital | −0,94 % | −1,34 % | Rentner | 1,38 % | Kapital | 85 % |
+
+*Anmerkung*: äquivalente Variation gegenüber dem geschlossenen Status quo, in Prozent der Lebenszeitressourcen. Die letzte Spalte ist der Satz des bindenden Instruments als Anteil seiner politischen Obergrenze.
+
+M3 wird nicht rangiert. Die Erbschaftsteuer geht in den Haushaltsblock nur über die Erbschaftsbedingung der Verstorbenen ein; das Modell hat keine intergenerationelle Übertragung des Nachlasses an einen Erben, sodass es keine Gegenpartei gibt, auf die die Inzidenz fallen könnte, und die äquivalente Variation ist identisch null.
+
+Diese Null als Beleg dafür zu berichten, dass das Instrument kostenlos ist, wäre ein Kategorienfehler, und sie als Rangierung zu berichten würde den Vergleich gegen jedes modellierte Instrument verzerren. Das Instrument bleibt im fiskalischen Vergleich, wo es wohldefiniert ist, und wird nur aus dem Verteilungsvergleich ausgeschlossen. Wenn überhaupt, ist der Ausschluss grosszügig gegenüber den anderen Mischungen: Eine ordentlich modellierte Erbschaftsteuer würde den Erben im Erwerbsalter eine kleine Last auferlegen, nicht keine.
+
+Drei Ergebnisse folgen, und das erste kehrt die Rahmung der politischen Debatte um.
+
+**Die Restriktion bindet bei den Rentnern, nicht bei den Erwerbstätigen.** In fünf der sechs Mischungen ist der am schlechtesten gestellte Haushaltstyp der im Ruhestand. Die Instrumente wurden gewählt, um die aktive Erwerbsbevölkerung zu schonen, und sie schonen sie im Verhältnis zur Alternative eines höheren Beitragssatzes; aber sie fallen auf das Kapitaleinkommen, das die Ruheständler halten, und ein Rentnerhaushalt hat wenige verbleibende Jahre, über die er den Verlust strecken könnte. Das Instrument, das den Erwerbstätigen am meisten schützt, ist daher das Instrument, das den Rentner am meisten belastet, was die substanzielle Fassung des Trade-offs ist, den Abschnitt 8.2 in Worten beschreibt.
+
+**Bei einer Toleranz von einem halben Prozent ist keine Mischung zulässig.** Die billigste der rangierten Mischungen ist das diversifizierte Instrument mit 0,88 Prozent der Lebenszeitressourcen; die Kapitalabgabe allein liegt bei 1,18 und der Bundesbeitrag bei 1,50. Eine Toleranz von 0,5 Prozent, als illustrativer Wert genommen, wird von der leeren Menge erfüllt.
+
+Das ist die zentrale Antwort des Papiers auf seine eigene Frage: Die Restriktion, substanziell statt formal formuliert, **hat einen Preis**, und der Preis liegt zwischen 0,9 und 1,5 Prozent der Lebenszeitressourcen für den Haushaltstyp, der ihn trägt. Ob dieser Preis akzeptabel ist, ist keine Frage, die das Modell beantworten kann; das Modell stellt nur fest, wie hoch er ist.
+
+**Das Rentner-Ergebnis ist eine Eigenschaft der Basis.** Ansprüche aus der beruflichen Vorsorge und gebundene Vorsorgekonten sind von den kantonalen Vermögensteuern befreit, und sie machen zwischen 38 und 42 Prozent des Vermögens eines Rentnerhaushalts aus gegenüber etwa einem Zehntel bei einem Erwerbspaar. Ihre Freistellung senkt die Vermögensteuerlast der Ruheständler um einen Drittel, macht das Paar mit Kindern zum am stärksten belasteten Typ und hebt den gesetzlichen Satz von 0,45 auf 0,51 Prozent, über die Obergrenze von A8 (Anhang L). Die Tabelle berichtet das Ergebnis der Gesamtbasis, weil das die Basis ist, welche das Modell trägt; das Ergebnis der befreiten Basis ist das, mit dem eine schweizerische Vermögensteuer konfrontiert wäre, und die beiden unterscheiden sich darin, wer zahlt.
+
+**Diversifikation kauft Zulässigkeit, nicht Effizienz.** Das gemischte Instrument ist das einzige, dessen bindender Satz bei 37 Prozent seiner Obergrenze liegt, gegenüber 73 bis 90 bei den Eininstrument-Mischungen. Es erreicht das, indem es die Last über drei Basen verteilt, von denen jede auf einem anderen Niveau politisch rationiert ist, und es ist aus genau diesem Grund die billigste Mischung auf der substanziellen Restriktion. Das Ergebnis ist robust gegenüber dem Automatisierungsband von Abschnitt 5.6, weil der Umfang der Mischung das ist, was sich anpasst, nicht ihre Zusammensetzung.
+
+Das Rentner-Ergebnis hängt davon ab, wie viel der besteuerten Basis die Ruheständler halten, und das aggregierte Vermögen des Modells beträgt 37 Prozent des gemessenen Bestands. Was für die Aussage zählt, ist nicht das Niveau des Vermögens, sondern seine Altersverteilung, und die trifft das Modell annähernd richtig: Haushalte ab 65 Jahren halten 46 Prozent des Vermögens des Modells im Jahr 2025 und 59 Prozent im Jahr 2050, gegenüber einem gemessenen Anteil von etwa 55 Prozent (Bereich 50 bis 65). Das Modell *unterschätzt* daher den Rentneranteil kurzfristig und mit ihm die Last, welche die wohnsitzbasierten Instrumente ihnen auferlegen.
+
+Skaliert man die Rentner-Inzidenz mit dem Verhältnis des gemessenen zum modellierten Anteil, ergibt sich das Band in Tabelle 7: Die Last der Kapitalabgabe auf Rentner liegt zwischen 1,15 und 1,88 Prozent ihrer Lebenszeitressourcen, die der diversifizierten Mischung zwischen 0,86 und 1,20 und die der Vermögensteuer zwischen 1,34 und 1,88.
+
+**Table 7. Die Rentner-Inzidenz im Modell und bei gemessenem Vermögensanteil**
+
+| Mischung | Modell (Anteil 0,46) | Gemessener Anteil (0,50 bis 0,65) |
+|---|---|---|
+| M2 Mineralöl + Vermögen | −1,34 % | −1,34 % bis −1,88 % |
+| M4 Mineralöl + Kapitalabgabe | −1,15 % | −1,15 % bis −1,61 % |
+| M6 Mineralöl + Bund | −1,29 % | −1,29 % bis −1,81 % |
+| M7 Mineralöl + gemischt | −0,86 % | −0,86 % bis −1,20 % |
+| M8 nur Kapital | −1,34 % | −1,34 % bis −1,88 % |
+
+Die Richtung der Verzerrung läuft *gegen* die Aussage des Papiers, nicht zu ihren Gunsten, und das ist der relevante Test. Ein Kalibrierungsfehler, der die Ruheständler reicher erscheinen liesse, als sie sind, hätte das Rentner-Ergebnis hergestellt; einer, der sie ärmer erscheinen lässt, kann es nur unterschätzen.
+
+Die qualitative Aussage übersteht daher die Kalibrierung, und die quantitative ist nach oben durch die gemessene Spalte begrenzt. Die verbleibende Lücke des Modells — die fehlenden kapitalgedeckten Vorsorgeansprüche und das Wohneigentum — kehrt das nicht um: Vorsorgeansprüche sind nicht Teil der Basis einer Vermögensteuer, und selbstgenutztes Wohneigentum wird überproportional von Ruheständlern gehalten, sodass das Schliessen der Lücke den Rentneranteil weiter erhöhen und nicht senken würde.
+
+Die hier bepreisten Restriktionen sind nicht unabhängig von der politischen. Abschnitt 9.2 fügt die drei zu Proposition 5 zusammen, und der Leser, der die Schlussfolgerung der Übung statt ihrer Buchhaltung will, sollte sich nach diesem Abschnitt dorthin wenden.
+
+### 5.10 Inzidenz innerhalb der Kohorte: eine Mikrosimulation mit synthetischer Bevölkerung
+
+Die Analyse hat die Restriktion bisher auf Generationen und auf zwei Haushaltstypen bepreist. Sie sagt nichts über die Verteilung *innerhalb* einer Kohorte, und dort liegt die politische Behauptung: Familien nicht zu belasten ist eine Aussage über den unteren Rand der Verteilung, nicht über den durchschnittlichen Erwerbstätigen. Die Haushaltsbudgeterhebung ist nicht im Replikationspaket, und ihre Einzeldatensätze sind nicht öffentlich herunterladbar, sodass die hier verwendete Bevölkerung synthetisch ist: dreissig Haushaltszellen, fünf Quintile des Äquivalenzeinkommens gekreuzt mit sechs Haushaltstypen, mit einer Budgetstruktur, die innerhalb des Bereichs erklärt wird, den die publizierten Aggregate stützen. Sie heisst Mikrosimulation, weil die Statistiken auf der Bevölkerung berechnet und nicht mit einem Multiplikator angepasst werden, und synthetisch, weil die Einzeldatensätze fehlen. Anhang H listet die Zellen und die Erklärungen; das Modul, das sie baut, ist im Replikationspaket.
+
+**Die Bevölkerung.** Die Quintile sind auf das verfügbare Äquivalenzeinkommen definiert, mit der OECD-Modifiziert-Skala, sodass zwei Haushalte im selben Quintil konstruktionsbedingt dasselbe Einkommen pro erwachsener Äquivalenzperson haben. Das ist der richtige Vergleich für eine Wohlfahrtsaussage: Ein Paar mit Kindern ist nicht ärmer als eine Einzelperson, weil es mehr Mäuler zu stopfen hat, sondern nur, weil sein Einkommen pro erwachsener Äquivalenzperson tiefer ist. Jede Zelle trägt ein Gewicht, ein verfügbares Einkommen und vier Budgetanteile, die jeweils auf das Äquivalenzeinkommen und die Haushaltsgrösse mit einer erklärten Elastizität reagieren: Treibstoff mit 4,8 Prozent des Einkommens im Durchschnitt, Konsum mit 78, Kapitaleinkommen mit 8 und Vermögen mit dem 4,0-Fachen des Einkommens. Die Elastizitäten werden im Monte Carlo gezogen, der die Bänder erzeugt, statt auf einen Punkt fixiert zu werden.
+
+**Die Instrumente** werden zu dem Ertrag bewertet, den der Block überlappender Generationen verlangt. Die Last auf Zellebene ist die gesetzliche Inzidenz der Mischung — eine Vermögensteuer auf Vermögen, eine Abgabe auf Kapitaleinkommen, ein Pauschalbetrag für den Bundesbeitrag —, so umskaliert, dass der personengewichtete Mittelwert die äquivalente Variation von Tabelle 6 reproduziert. Die Verteilung *innerhalb* der Kohorte ist daher eine Eigenschaft der Budgetstruktur, und das Aggregat bleibt das, welches der Rest des Papiers verwendet.
+
+**Table 8. Inzidenz innerhalb der Kohorte nach Einkommensquintil**
+
+| Mischung | Q1 | Q2 | Q3 | Q4 | Q5 | Armut danach, % | Änderung, Pp. | Gini-Änderung |
+|---|---|---|---|---|---|---|---|---|
+| M2 Mineralöl + Vermögen | −0,34 | −0,59 | −0,83 | −1,18 | −2,18 | 8,57 | −0,13 | −0,0025 |
+| M4 Mineralöl + Kapital | −0,20 | −0,40 | −0,62 | −0,98 | −2,17 | 8,57 | −0,13 | −0,0034 |
+| M6 Mineralöl + Bund | −1,39 | −1,39 | −1,39 | −1,39 | −1,39 | 8,70 | 0,00 | 0,0000 |
+| M7 Mineralöl + gemischt | −0,21 | −0,37 | −0,53 | −0,75 | −1,41 | 8,62 | −0,08 | −0,0014 |
+| M8 nur Kapital | −0,23 | −0,47 | −0,73 | −1,15 | −2,54 | 8,54 | −0,16 | −0,0041 |
+
+*Anmerkung*: Last als Prozent des Haushaltseinkommens, berechnet auf den dreissig Zellen von Anhang H. Armut ist das relative Mass, sodass die Linie sich mit dem Median bewegt; die Basislinie ist 8,7 Prozent und der Basis-Gini 0,284, und die Linie, welche die publizierte Quote reproduziert, liegt bei 0,41 des mittleren Einkommens. Auf einer festen Linie erhöht jede Mischung die Armut, um 0,06 bis 0,41 Prozentpunkte, weil jede Mischung jedem Haushalt Einkommen nimmt; was die Tabelle berichtet, ist, ob die Armen weiter hinter die Mitte zurückfallen. M3 wird nicht rangiert, aus dem in der Anmerkung zu Tabelle 6 genannten Grund. Die Umwidmung der Mineralölsteuer geht mit null Haushaltsinzidenz ein: Sie ist ein Transfer zwischen zwei Teilen des Staates, ändert also, wer die Erträge erhält, und nicht, wer die Steuer zahlt. Würde man die Umwidmung den Haushalten anlasten, statt sie als den Transfer zu behandeln, der sie ist, würde das diese Rangfolge umkehren, weshalb Abschnitt 3.4 auf der Transferbehandlung besteht.
+
+Drei Ergebnisse, und das erste ist das, welches das politische Argument braucht.
+
+**Die zulässigen Mischungen sind innerhalb der Kohorte progressiv.** Bei den kapitalbasierten Mischungen verliert das unterste Quintil zwischen 0,20 und 0,34 Prozent des Einkommens gegenüber 2,17 bis 2,54 beim obersten. Der Bundesbeitrag ist die Ausnahme und verhält sich, wie eine Pauschale es soll: 1,39 Prozent in jedem Quintil, flach.
+
+**Familien tragen mehr, und der Betrag ist ein Band.** Ein Paar mit Kindern trägt das 1,28-Fache dessen, was eine Einzelperson bei gleichem Äquivalenzeinkommen unter der Kapitalabgabe trägt, mit einem Band von 1,12 bis 1,46 über die erklärten Haushaltsgrössen-Elastizitäten; das Verhältnis ist 1,36 bei der Vermögensmischung und 1,21 bei der Mehrwertsteuer (Figure 6c). Die Richtung ist die, welche das politische Argument erwartet, und sie ist kein erklärter Multiplikator mehr: Ein Zwei-Erwachsenen-Haushalt hält mehr Vermögen, mehr Kapitaleinkommen und konsumiert mehr je Franken Äquivalenzeinkommen, und die Grösse dieses Effekts ist jetzt das Band statt einer Zahl. Die frühere Fassung dieser Tabelle trug einen Faktor von einem Drittel, der am oberen Rand des Bandes liegt. Sie ist zugleich die am schlechtesten identifizierte Zahl des Abschnitts und die einzige, die verschwände, wenn die Haushaltsgrössen-Ökonomie fehlte, weshalb sie mit ihrem Band und nicht als Punkt berichtet wird.
+
+**Armut und Ungleichheit sinken in jeder kapitalbasierten Mischung**, um 0,08 bis 0,16 Prozentpunkte der relativen Armutsquote und 0,0014 bis 0,0041 Gini-Punkte, weil die Last progressiv ist und die Linie sich mit dem Median bewegt. Der Bundesbeitrag lässt beides unverändert, da er konstruktionsbedingt proportional ist. Die Konsuminstrumente kehren das Vorzeichen um, was die ausgeschlossene Familie von Basen getan hätte: Die Mehrwertsteuer erhöht bei gleichem Ertrag die relative Armut um 0,02 Punkte und ein Treibstoffzuschlag um 0,06.
+
+![Figure 6](../figures/fig6_within_cohort.png)
+
+**Figure 6.** (a) Last nach Einkommensquintil für die rangierten Mischungen. (b) Einzelpersonen gegenüber Paaren mit Kindern unter der Kapitalabgabe. (c) Das Familiendifferential nach Instrument, mit dem 10-bis-90-Prozent-Band über die erklärten Skalenelastizitäten.
+
+Die Verzerrung der Übung wird genannt und nicht dem Leser überlassen. Die Budgetanteile, welche die Treibstoff- und Konsuminzidenz treiben, sind am unteren Rand der Verteilung kalibriert, wo die Erhebungsevidenz am stärksten ist, sodass eine Mischung, die auf einer Konsumbasis beruht, in ihrer Regressivität *unterschätzt* würde. Die Konzentration von Kapitaleinkommen und Vermögen ist die schwächste der Kalibrierungen, und eine schwächere Konzentration würde die Progressivität der Kapitalmischungen *überschätzen*. Die Haushaltsgrössen-Elastizitäten sind die schwächsten von allen, und sie erzeugen das Familiendifferential: Eine schwächere Skalenökonomie würde das Verhältnis auf 1,12 setzen und eine stärkere auf 1,46, und die Aussage übersteht das ganze Band. Die Richtung der ersten beiden Verzerrungen läuft gegen die hier gezogene Schlussfolgerung, weshalb sie auf der Ebene der Ordnung und des Bandes gezogen wird und nicht des Punktes.
+
+### 5.11 Was eine Konzession kauft und was sie kostet
+
+Die Restriktion von Abschnitt 1.2 ist eine Wahl, und dieser Abschnitt bepreist ihre Lockerung. Schweizer Pakete sehen nicht wie die Frage des Papiers aus: Sie verteilen die Last auf eine kleine Lohnanpassung, eine kleine Mehrwertsteueranpassung, eine Neupriorisierung der Ausgaben und Anreize zu längerer Arbeit, und die Vernehmlassung AHV 2030 ist so gebaut. Was geschieht mit der Analyse, wenn die ersten beiden erlaubt sind?
+
+**Das Experiment.** Ein Raster von Konzessionen von null bis 0,6 Prozentpunkten des Lohnbeitrags und des Mehrwertsteuersatzes, in Schritten von 0,2. Für jede Zelle wird die Mischung aus Mineralöl und Kapital neu gelöst, sodass die Nachhaltigkeitsrestriktion weiterhin gilt, wobei die Lohnerhöhung durch den Block überlappender Generationen getragen wird, sodass die Arbeitsangebotsreaktion innerhalb des Ertrags sitzt, den sie erbringt. Anhang K gibt das Raster, und Figure 15 in jenem Anhang zeichnet es.
+
+**Das erste Ergebnis ist Arithmetik.** Jeder Punkt Konzession erkauft etwa einen halben Punkt der Kapitalabgabe: Der Satz, den die Abgabe noch braucht, fällt von 2,0 Prozent ohne Konzession auf 0,7 Prozent, wenn beide Hebel auf 0,6 Punkten stehen. Der Hebel ist stark, weil die Lohnbasis doppelt so gross ist wie die Kapitalbasis und der Mehrwertsteuerertrag je Punkt gross ist, was bedeutet, dass die Restriktion sehr viel Arbeit leistete.
+
+**Das zweite Ergebnis ist der Preis.** Die Zusatzlast je Franken Ertrag steigt von 0,13 Prozent ohne Konzession auf 6,97 Prozent am oberen Rand des Rasters, ein Faktor von vierundfünfzig (Figure 15a). Der Lohnbeitrag treibt sie: Seine marginale Zusatzlast ist 0,164 gegenüber 0,0019 der Abgabe, sodass ein Punkt Lohnkonzession an Effizienz mehr kostet als der Teil der Abgabe, den er ersetzt. Die Grenze ist daher kein Tausch zwischen zwei vergleichbaren Instrumenten; sie ist ein Tausch zwischen einem billigen Instrument, das nicht durchkommt, und einem teuren, das es könnte.
+
+**Das dritte Ergebnis ist eine Grenze des Modells, und sie ist klar zu benennen.** Nach dem Wahlmodell von Anhang F erreicht keines der sechzehn Pakete die Hälfte: Der vorhergesagte Ja-Anteil ist 0,28 für die reine Mischung und 0,44 für jedes Paket, das eine sichtbare Konzession enthält, unabhängig von ihrer Grösse (Figure 15b). Der Grund ist strukturell. Das Modell bewertet die *Sichtbarkeit* einer Massnahme und nicht ihre Grösse, und es trägt keine Leistungsseite, sodass ein Paket, das die Last über sichtbare Instrumente verteilt, im Verhältnis zu seiner Sichtbarkeit bestraft und nie für die Finanzierung der Rente belohnt wird. Das ist eine Eigenschaft des geschätzten Modells und keine Vorhersage über die Schweiz: Ein Hybrid, der einen sichtbaren Beitrag mit einer sichtbaren Leistung paarte, läge ausserhalb seines Geltungsbereichs.
+
+**Was der Abschnitt feststellt**, ist der Preis der Restriktion in der Dimension, welche das Modell messen kann, und die Unmöglichkeit, die politische Dimension in der Dimension zu entscheiden, die es nicht kann. Die Nicht-Belastungs-Restriktion kauft einen Effizienzgewinn um den Faktor fünfzig gegenüber dem Kompromiss, den der politische Prozess erzeugen würde, und sie kostet, was immer an Annahmewahrscheinlichkeit dieser Kompromiss gehabt hätte. Ein Papier, das nur die erste Hälfte berichtete, würde die Restriktion verkaufen; eines, das nur die zweite berichtete, den Kompromiss.

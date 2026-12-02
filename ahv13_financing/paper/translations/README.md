@@ -95,16 +95,23 @@ Two things are specific to the translations and are checked rather than assumed:
 | §4 Calibration | done | done |
 | §5.1–§5.4 (Figures 1–2, Tables 1–2) | done | done |
 | §5.5–§5.8 (Figures 3–5, Tables 3–5) | done | done |
-| §5.9–§5.11 | pending | pending |
+| §5.9–§5.11 (Figure 6, Tables 6–8) | done | done |
 | §6–§11 | pending | pending |
 | References heading | pending | pending |
 | Appendix A–O | pending | pending |
 
-Current size: German 11,436 words / 24 pages, Serbian 10,891 words / 23 pages; both
+Current size: German 14,031 words / 30 pages, Serbian 13,279 words / 28 pages; both
 report zero overfull boxes. The English source is 37,538 words of body text, so
-roughly 23,000 words per language remain. Batches are translated in order, and
+roughly 20,000 words per language remain. Batches are translated in order, and
 each batch is rebuilt and checked against the English source before the next one
 starts.
+
+**A partial edition shows `??` where a cross-reference points into a section that
+has not been translated yet.** §5.11 refers three times to Figure 15, which lives
+in Appendix K, so both PDFs currently print `Abbildung ??` / `Слика ??` at those
+three places. They resolve as soon as Appendix K is translated; the English
+edition never shows them because it carries all sixteen figures. This is a
+transient property of translating in order, not a defect in the pipeline.
 
 ## A defect this work found in the English edition
 
