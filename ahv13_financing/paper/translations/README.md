@@ -137,11 +137,48 @@ Two things are specific to the translations and are checked rather than assumed:
 | Appendix I The incidence of a shifted levy (Table 16) | done | done |
 | Appendix J July 2026 baseline revision (Table 17) | done | done |
 | Appendix K Hybrid frontier (Table 18, Figure 15) | done | done |
-| Appendix L–O | pending | pending |
+| Appendix L Pillars 2 and 3a (Tables 19–20) | done | done |
+| Appendix M Net of avoidance (Tables 21–22, Figure 16) | done | done |
+| Appendix N Municipality-level vote estimator (Tables 23–24) | done | done |
+| Appendix O Automation channel by sector (Table 25) | done | done |
 
-Current size: German 31,075 words / 67 pages, Serbian 29,049 words / 63 pages; both
-report zero overfull boxes. The English source is 37,538 words of body text, so
-roughly 1,800 words per language remain, in L, M, N and O.
+**The translation is complete.** German is 34,839 source-words' worth of text on
+73 pages, Serbian 32,642 on 68; the English edition is 69 pages. Both report zero
+overfull boxes.
+
+## Final verification
+
+Checked against the English source at the Markdown level, which is where a
+translation can silently drop something, and at the PDF level, which is where it
+can silently misnumber something:
+
+| | English | German | Serbian |
+|---|---|---|---|
+| Level-2 headings (`##`) | 28 | 28 | 28 |
+| Level-3 headings (`###`) | 56 | 56 | 56 |
+| Level-4 headings (`####`) | 1 | 1 | 1 |
+| Figure markers | 16 | 16 | 16 |
+| Table captions | 25 | 25 | 25 |
+| Numbered equations | 22 | 22 | 22 |
+| Propositions | 5 | 5 | 5 |
+| Corollaries | 5 | 5 | 5 |
+| Proof sketches | 4 | 4 | 4 |
+| Tables 1..25 in the PDF | 25 distinct | 25 | 25 |
+| Figures 1..16 in the PDF | 16 distinct | 16 | 16 |
+| Unresolved `??` | 0 | 0 | 0 |
+| Overfull hboxes | 8 | 0 | 0 |
+
+The last row is the only one where the translations are better than the English
+edition, and it is not a virtue of translation: the English tables are laid out
+with the converter's fixed-width specs and the translations rewrite two of them
+(see below).
+
+Word counts differ across the three editions, and should: German compounds and
+Serbian case endings do not track English word boundaries. Inline mathematics
+counts 342 in the English Markdown against 345 in each translation; the
+difference is three English spans that wrap across a source line
+(`$\partial \tau/\partial t` ending one line and `\le 0$` starting the next), which
+the translations keep on one line. The spans themselves are identical.
 
 **Both editions now have zero unresolved cross-references.** The three `??` that
 sat in §5.11 from round 8 onwards pointed at Figure 15, which lives in appendix K;
