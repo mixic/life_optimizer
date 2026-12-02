@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+
+% XeLaTeX finds the system font by name; fontspec also makes the source UTF-8 by
+% construction, so neither inputenc nor fontenc has anything left to do.
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[left=2.4cm,right=2.4cm,top=2.5cm,bottom=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\captionsetup{font=small,labelfont=bf,justification=justified,
+  singlelinecheck=false,skip=6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.12}
+% No hyphenation patterns are available for this language offline.  A generous
+% emergencystretch lets TeX stretch a line rather than overrun the margin; that
+% is not hyphenation, and long compounds will occasionally still project.
+\setlength{\emergencystretch}{4em}
+\tolerance=1800
+\hyphenpenalty=200
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Korollar}
+\renewcommand{\theproposition}{\arabic{proposition}}
+\renewcommand{\thecorollary}{\arabic{corollary}}
+
+\renewcommand{\figurename}{Abbildung}
+\renewcommand{\tablename}{Tabelle}
+\renewcommand{\refname}{Literaturverzeichnis}
+\renewcommand{\abstractname}{Zusammenfassung}
+\renewcommand{\appendixname}{Anhang}
+\renewcommand{\contentsname}{Inhalt}
+\renewcommand{\proofname}{Beweis}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=blue!45!black,
+  urlcolor=blue!45!black,
+  pdftitle={Die Finanzierung der dreizehnten AHV-Rente ohne Besteuerung der Arbeit},
+  pdfsubject={Generationenbilanzierung und überlappende Generationen},
+  pdfkeywords={AHV, Umlageverfahren, Generationenbilanz, Steuerinzidenz, Automatisierung, Mineralölsteuer, Schweiz},
+  pdflang={de}
+}
+
+\newcommand{\thesisnote}[1]{\begin{quote}\small\itshape #1\end{quote}}
+
+\begin{document}
+
+
+
+\title{%
+  \vspace{-2.2em}
+  {\LARGE\bfseries Die Finanzierung der dreizehnten AHV-Rente ohne Besteuerung der Arbeit}\\[0.45em]
+  {\large Eine Analyse mit Generationenbilanzierung und überlappenden Generationen: Instrumente ohne Lohn- und Mehrwertsteuer für die schweizerische Altersvorsorge}\\[0.4em]
+}
+\author{%
+  Milan Nikolic\\[0.25em]
+  {\normalsize Unabhängiger Forscher}\\[0.15em]
+  {\normalsize\texttt{m\_nikolic@yahoo.com}}
+}
+\date{\small Arbeitspapier, 30. November 2026}
+\maketitle
+
+
+\begin{abstract}
+
+Am 29. November 2026 haben die Schweizer Stimmberechtigten mit 55,2 Prozent der Volksstimmen und in 24 von 26 Kantonen die Verfassungsbestimmung abgelehnt, die einen Teil der dreizehnten AHV-Monatsrente über eine Erhöhung des Normalsatzes der Mehrwertsteuer um 0,4 Prozentpunkte finanziert hätte. Die dreizehnte Rente wird dennoch im Dezember 2026 erstmals ausbezahlt, bei jährlichen Kosten, die von rund 4 Mrd. CHF auf 5 Mrd. CHF steigen. Der AHV erwächst daraus eine Finanzierungslücke, die das Bundesamt für Sozialversicherungen (BSV) bei unverändertem gesetzlichem Beitragssatz auf 4,2 Mrd. CHF (2035, reale Preise 2024) veranschlagt und die weiter wachsen dürfte, weil die Lohnsumme langsamer wächst als die Ausgaben.
+
+Dieses Papier stellt eine bewusst eng gefasste Frage: \emph{Lässt sich die Lücke schließen, ohne die Lohnbeiträge und ohne die Mehrwertsteuer zu erhöhen, und wenn ja, zu welchem Preis in Effizienz und Generationengerechtigkeit?} Wir bauen ein Zwei-Block-Modell --- eine jährliche Finanzprojektion, kalibriert am offiziellen BSV-Referenzszenario bis 2040 und fortgeschrieben bis 2140, verknüpft mit einem Modell überlappender Generationen mit sechzehn Perioden für eine kleine offene Volkswirtschaft mit endogenem Arbeitsangebot, Erbschaften und einem expliziten Automatisierungskanal --- und bewerten sechs Instrumente: die Umwidmung des nicht zweckgebundenen Anteils der Mineralölsteuer, eine Bundesvermögensteuer, eine Bundeserbschaftsteuer, eine Abgabe auf die Kapitaleinkommen der Haushalte (die ökonomisch kohärente Variante einer „Robotersteuer``), eine Finanztransaktionssteuer und eine Umgestaltung des Bundesbeitrags.
+
+Vier Ergebnisse tragen das Argument. Erstens ist die Umwidmung der Mineralölsteuer \textbf{bequem, aber nicht notwendig, und strukturell unzureichend}: mit 2,0 Mrd. CHF pro Jahr deckt sie 2035 rund ein Viertel des Bedarfs, während ihre Bemessungsgrundlage mit der Elektrifizierung um etwa 2 Prozent pro Jahr erodiert, sodass sie eine sinkende Annuität gegen eine steigende Verpflichtung darstellt. Zweitens beträgt der erforderliche dauerhafte Finanzierungsbedarf bei endogener Automatisierung \textbf{7--9 Mrd. CHF pro Jahr} (rund 1 Prozent des BIP), ohne weitere Automatisierung \textbf{2,5--3,0 Mrd. CHF}. Der Automatisierungskanal verdreifacht damit annähernd den Preis der Nicht-Belastungs-Restriktion, und zwar über den im Papier formalisierten Mechanismus: Eine sinkende Lohnquote senkt die Lohnsumme, treibt den Beitragssatz hoch, und der höhere Satz dämpft das Arbeitsangebot weiter. Drittens ist die Effizienzrangfolge nach einem Harberger-Maß eindeutig: eine Abgabe auf Kapitaleinkommen (marginale Zusatzlast 0,15 Prozent) und eine Vermögen- oder Erbschaftsteuer (0,04--0,6 Prozent) dominieren einen Mineralölzuschlag (10 Prozent), eine Finanztransaktionssteuer (6,7 Prozent) und eine Erhöhung der Lohnbeiträge (16 Prozent). Viertens ist die intergenerationelle Inzidenz aller tragfähigen Mischungen \emph{nicht} neutral: gegenüber einem Status quo, der die Anpassung über einen bis 2075 auf 10,9 Prozent steigenden Beitragssatz auf künftige Kohorten verlagert, erlegt jede Mischung, welche die Nachhaltigkeitsrestriktion strikt erfüllt, einen Lebenszeitverlust von 0,5--1,5 Prozent der Ressourcen auf, konzentriert auf die zwischen 2060 und 2120 geborenen Kohorten.
+
+Wir formulieren eine formale Existenzaussage: Unter den Annahmen A1--A8 ist die Menge der zulässigen Finanzierungsmischungen, welche sowohl die Nicht-Belastungs- als auch die Nachhaltigkeitsrestriktion erfüllen, nicht leer, und sie wird durch eine einzige Ungleichung charakterisiert, die den erforderlichen dauerhaften Finanzierungsbedarf mit dem maximalen Ertrag der kapitalbasierten Instrumente an ihren politischen Obergrenzen verbindet; sind die Umwidmung der Mineralölsteuer auf ihr rechtliches Maximum und die Kapitaleinkommensabgabe auf 3 Prozent begrenzt, so ist die Menge im Automatisierungsszenario leer, wenn zusätzlich die Erbschaftsteuer politisch auf dem Niveau der Vorlage von 2015 gedeckelt ist. Der Schnittpunkt von „ökonomisch effizient`` und „politisch machbar`` ist daher nicht leer, aber dünn, und er hängt an einem Instrument, das nie auf einem Schweizer Stimmzettel stand: der Kapitaleinkommensabgabe.
+
+Die Sicherheitsergebnisse werden anschließend einem stochastischen Test unterzogen. Eine Monte-Carlo-Simulation der Schweizer Volkswirtschaft (4.000 Pfade über 2026--2075, getrieben von einem Weltkonjunkturzyklus, einem Ölpreis und einem Konfliktprozess mit drei Zuständen) reproduziert die Rangfolge der Instrumente und die Verteilungsordnung und isoliert jene eine Dimension, in der die Welt dominiert: In einem Regime hoher Konflikte sinkt das mittlere Wachstum von 1,51 auf 1,27 Prozent, während sich der Median-Pensionsfonds im Jahr 2050 um 2 Mrd. CHF verschiebt, weil der Reservenpuffer den Zyklus abfedert und die Anpassung von der Demografie statt von der Konjunktur getaktet wird.
+
+Anschließend wird ein zweiter Hebel eingeführt, nicht als Finanzierungsquelle, sondern als struktureller Parameter: das gesetzliche Rentenalter. Jedes Lebensjahr ist 2035 etwa 2,2 Mrd. CHF und in Barwert 70 Mrd. CHF wert, was das Break-even-Alter auf 66,1 verschiebt und den Instrumentenumfang, den jede zulässige Mischung verlangt, um neun Zehntel reduziert. Weil ein späteres Rentenalter nur mehrheitsfähig ist, wenn der Arbeitsmarkt die betroffene Kohorte beschäftigt, werden die drei Restriktionen Nachhaltigkeit, Nicht-Belastung und elektorale Machbarkeit zu einem Trilemma zusammengeführt: Ihr Schnittpunkt ist genau dann nicht leer, wenn entweder die Kapitaleinkommensabgabe zum erforderlichen Satz verfügbar ist oder die Erwerbsquote der Altersgruppe 60 bis 67 den Schwellenwert erreicht, der den Hebel politisch nutzbar macht.
+
+Neben die formale tritt sodann eine substanzielle Restriktion, formuliert auf die äquivalente Variation von Haushalten im Erwerbsalter und im Ruhestand. Ihr Preis liegt für den belasteten Haushaltstyp zwischen 0,9 und 1,5 Prozent der Lebenszeitressourcen, und bei einer Toleranz von einem halben Prozent ist die zulässige Menge leer. Daraus folgt ein Ergebnis, das die Rahmung der Debatte umkehrt: In fünf der sechs zulässigen Mischungen bindet die Restriktion bei den Rentnern und nicht bei den Erwerbstätigen, weil die Instrumente, die die aktive Erwerbsbevölkerung schonen sollen, auf das Kapitaleinkommen treffen, das die Ruheständler halten. Wird ein Teil einer solchen Abgabe, wie die Inzidenzliteratur nahelegt, auf die Löhne überwälzt, sinkt das Maximum der Restriktion, während die Last der Erwerbstätigen steigt, und das Papier berichtet diese Divergenz, statt sich für eine der beiden Zahlen zu entscheiden. Die Lockerung der Restriktion wird dann bepreist: Jeder Punkt an Lohn- oder Mehrwertsteuerkonzession erkauft etwa einen halben Punkt der Abgabe, zu einem Anstieg der Zusatzlast je Franken um den Faktor vierundfünfzig, sodass die Restriktion so viel wert ist, wie sie kostet, und das Papier gibt nichts anderes vor.
+
+Die politischen Obergrenzen werden sodann endogenisiert: Die drei Referenden von 2015, 2022 und 2026 dienen der Schätzung eines Wahlmodells, das die Obergrenzen nicht als Punkt identifiziert, wohl aber ihr Vorzeichen, und bei den Sätzen, welche die Nachhaltigkeitsrestriktion verlangt, wird keinem Instrument eine Mehrheit vorhergesagt. Das konstruktive Ergebnis übersteht die Endogenisierung daher nicht, und das Papier berichtet das. Proposition 2 schließt den konstruktiven Weg: Bei endogenen Obergrenzen ist die zulässige Menge leer, und die einzige verbleibende Bedingung ist der Rentenalter-Hebel.
+
+Ein dritter Automatisierungskanal wird sodann bepreist. Partizipation, Komplementarität und Administration ergeben zusammen eine Dividende von 0,29 Mrd. CHF pro Jahr im Jahr 2035, also 3,7 Prozent des von der Restriktion Verlangten: positiv, unbesteuert und klein, und kleiner als die Erosion, die sie mildert.
+
+Eine Variante der Abgabe wird sodann konstruiert und bepreist. Die Verengung der Bemessungsgrundlage auf den der KI zurechenbaren Gewinnanteil verlagert die Restriktion vom Rentner weg und senkt die maximale Last von 1,7 auf 0,3 Prozent der Lebenszeitressourcen, doch der Satz, der auf dieser Basis den erforderlichen Ertrag erbringt, beträgt 33 Prozent gegenüber 2,2 Prozent auf der breiteren Basis, und was der Rentner nicht mehr trägt, tragen die Arbeit und die Konsumenten. Die Variante ist daher eine echte Verbesserung der Inzidenz und ein ernstes Verwaltungsproblem, und sie wird als bedingtes Ergebnis berichtet, nicht als Lösung.
+
+Die drei Restriktionen werden sodann zu einer einzigen Aussage zusammengeführt, Proposition 5: Nachhaltigkeit, Nicht-Belastung und elektorale Machbarkeit sind genau dann gemeinsam erfüllbar, wenn entweder die Finanzierung die Lücke beim aktuellen Rentenalter schließt oder die Erwerbsquote der Altersgruppe 60 bis 67 den Schwellenwert erreicht, der den Rentenalter-Hebel politisch nutzbar macht. Die Proposition benennt die Größe, an der die Sackgasse hängt, und das Papier berichtet den gemessenen Wert dieser Größe gegen den Schwellenwert.
+
+Das Papier macht ausdrücklich klar, dass die Nicht-Belastungs-Restriktion eine \emph{normative} Setzung ist und kein positives Ergebnis der Analyse. Positive und normative Bestandteile werden durchgängig getrennt, und jede der abschließenden Aussagen wird einem der beiden zugeordnet. Der zentrale Beitrag ist nicht, dass die Restriktion erfüllt werden kann; er ist, dass ihr Preis, ihre Inzidenz und ihre politische Aporie sichtbar gemacht werden.
+
+\end{abstract}
+
+\vspace{0.6em}
+
+\emph{Durchgängig wird der akademische Plural verwendet; die Arbeit hat einen einzigen Autor.}
+
+\vspace{0.4em}
+\noindent\textbf{Schlüsselwörter:} umlagefinanzierte Renten, Generationenbilanzierung, überlappende Generationen, Steuerinzidenz, Automatisierung, Mineralölsteuer, Schweiz
+
+
+\noindent\textbf{JEL:} H55, H23, H24, J11, E62, D63
+
+
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+
+\bibitem{auerbach1987}
+Auerbach, A.~J., and L.~J. Kotlikoff (1987).
+\newblock \emph{Dynamic Fiscal Policy}. Cambridge University Press.
+
+\bibitem{arulampalam2012}
+Arulampalam, W., M.~P. Devereux, and G.~Maffini (2012).
+\newblock The direct incidence of corporate income tax on wages.
+\newblock \emph{European Economic Review} 56(6), 1038--1054.
+
+\bibitem{bsv2025}
+Bundesamt f\"ur Sozialversicherungen (2025).
+\newblock \emph{Finanzperspektiven der AHV und der IV bis 2040}. Bern,
+  20.\ August 2025.
+
+\bibitem{bsv2025b}
+Bundesamt f\"ur Sozialversicherungen (2025).
+\newblock \emph{AHV-Statistik 2024}. Bern.
+
+\bibitem{boadway1984}
+Boadway, R., and D. Wildasin (1984).
+\newblock \emph{Public Sector Economics}. Little, Brown.
+
+\bibitem{diamond1965}
+Diamond, P.~A. (1965).
+\newblock National debt in a neoclassical growth model.
+\newblock \emph{American Economic Review} 55(5), 1126--1150.
+
+\bibitem{efk2016}
+Eidgen\"ossische Finanzkontrolle (2016).
+\newblock \emph{Pr\"ufung der Verwendung des Mineral\"olsteuerertrags}. Bern.
+
+\bibitem{fuest2018}
+Fuest, C., A. Peichl, and S. Siegloch (2018).
+\newblock Do higher corporate taxes reduce wages? Micro evidence from Germany.
+\newblock \emph{American Economic Review} 108(2), 393--418.
+
+\bibitem{ghh1988}
+Greenwood, J., Z. Hercowitz, and G.~W. Huffman (1988).
+\newblock Investment, capacity utilization, and the real business cycle.
+\newblock \emph{American Economic Review} 78(3), 402--417.
+
+\bibitem{harberger1964}
+Harberger, A.~C. (1964).
+\newblock The measurement of waste.
+\newblock \emph{American Economic Review} 54(3), 58--76.
+
+\bibitem{kotlikoff1992}
+Kotlikoff, L.~J. (1992).
+\newblock \emph{Generational Accounting: Knowing Who Pays, and When, for What We
+  Spend}. Free Press.
+
+\bibitem{nieuwkoop2002}
+Nieuwkoop, R., et al. (2002).
+\newblock \emph{OLGA: Overlapping Generations Model and Generational
+  Accounting}. National Research Programme 45, Swiss National Science
+  Foundation.
+
+\bibitem{samuelson1958}
+Samuelson, P.~A. (1958).
+\newblock An exact consumption-loan model of interest with or without the social
+  contrivance of money.
+\newblock \emph{Journal of Political Economy} 66(6), 467--482.
+
+\bibitem{br2025}
+Schweizerischer Bundesrat (2025).
+\newblock \emph{Botschaft zum Bundesbeschluss \"uber die Zusatzfinanzierung der
+  AHV durch eine Erh\"ohung der Mehrwertsteuer}. Bern.
+
+\bibitem{br2018}
+Schweizerischer Bundesrat (2018).
+\newblock \emph{Stellungnahme zum Postulat Reynard 17.3036 ``Keine
+  Einkommenssteuer f\"ur Roboter und k\"unstliche Intelligenz''}. Bern.
+
+\bibitem{bv}
+Bundesverfassung der Schweizerischen Eidgenossenschaft, SR 101,
+\newblock Articles 86 and 112.
+
+\bibitem{ahvg}
+Bundesgesetz \"uber die Alters- und Hinterlassenenversicherung (AHVG),
+\newblock SR 831.10.
+
+\end{thebibliography}
+
+
+\end{document}
