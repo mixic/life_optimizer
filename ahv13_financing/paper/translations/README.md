@@ -129,21 +129,24 @@ Two things are specific to the translations and are checked rather than assumed:
 | §11 Conclusions, and the political-sources note | done | done |
 | References (heading only; the bibliography is shared) | done | done |
 | Appendix A Equations (A1–A9) | done | done |
-| Appendix B–O | pending | pending |
+| Appendix B Calibration table, C Solution algorithm | done | done |
+| Appendix D Generational accounts, E Discounting sensitivity (Table 13) | done | done |
+| Appendix F Endogenous political ceilings (Table 14) | done | done |
+| Appendix G–O | pending | pending |
 
-Current size: German 25,303 words / 54 pages, Serbian 23,658 words / 51 pages; both
+Current size: German 26,583 words / 58 pages, Serbian 24,925 words / 55 pages; both
 report zero overfull boxes. The English source is 37,538 words of body text, so
-roughly 8,500 words per language remain, all of it in appendices B to O. Batches
-are translated in order, and each batch is rebuilt and checked against the English
-source before the next one starts.
+roughly 6,900 words per language remain. Batches are translated in order, and each
+batch is rebuilt and checked against the English source before the next one starts.
 
-**The main text is complete.** What remains is appendices B–O: the calibration
-table, the solution algorithm, generational accounts, discounting sensitivity,
-the vote model (F), the doctrinal assessment of the instruments (G, the longest
-appendix at 2,373 words), the synthetic population, the shifted levy, the July
-2026 baseline revision, the hybrid frontier, Pillars 2 and 3a, the two
-residence-based instruments net of avoidance, the municipality-level vote
-estimator, and the automation channel by sector.
+**The main text and appendices A–F are complete.** What remains is G (the
+doctrinal assessment, 2,373 words), H and I, J and K, L and M, and N and O — five
+more batches.
+
+Some of the appendices carry tables without a caption in the English edition (B,
+D, and the two in F), so they consume no table number; that is why Table 13 opens
+appendix E and Table 14 sits in F.3, and the numbering matches the English
+edition rather than being renumbered by the translation.
 
 **One defect of the English edition is reproduced rather than fixed.** In §9.3
 the parenthetical after "M4 is the theoretically cleanest" is never closed before

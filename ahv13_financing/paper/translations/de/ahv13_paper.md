@@ -1080,3 +1080,128 @@ was exakt ist und keine numerische Integration verlangt.
 **A.4 Generationenbilanzen.** Für die Kohorte $c$ ist
 
 $$GA_c = \sum_{j}\left(\frac{1}{1+r_f}\right)^{5(t_c+j)}\Big[\tau_t y_{cj} + \theta^K_t r a_{cj} + \theta^W_t a_{cj} - p_t\Big] \cdot \mathbf{1}_{t_c+j \le T}. \qquad (A9)$$
+
+---
+
+## Appendix B. Kalibrierungstabelle
+
+| Symbol | Beschreibung | Wert | Quelle |
+|---|---|---|---|
+| $W_{2025}$ | AHV-Lohnsumme | 454,5 Mrd. CHF | BSV, Ausgaben ÷ Quote |
+| $E_{2024}$ | AHV-Ausgaben | 50,9 Mrd. CHF | BSV, definitive Rechnung |
+| $\tau_0$ | Beitragssatz | 8,65 % | BSV |
+| $F/E$ | Bundesbeitrag | 20,2 % | Art. 112 BV |
+| $M/E$ | Mehrwertsteueranteil | 8,3 % | BSV |
+| $A_{2025}$ | Fonds | 59,1 Mrd. CHF | BSV |
+| $r_f$ | Diskontsatz | 2,0 % | Bundesreferenz |
+| $r$ | realer Weltzins | 3,0 % | Annahme |
+| $\delta$ | Abschreibung | n. a. | eingebettet in $(1+r)^5$ |
+| $\sigma$ | CRRA | 2,0 | Literatur |
+| $\eta$ | Frisch-Elastizität | 0,40 | Literatur |
+| $\beta$ | jährlicher Diskontfaktor | 0,99 | 1 % Zeitpräferenz |
+| $\phi_b$ | Erbschaftsgewicht | 0,50 | Vermögensziel |
+| $\alpha_0,\alpha_1$ | Kapitalquote | 0,40, 0,50 | Automatisierungsszenario |
+| $g_{MO}$ | Erosion der Treibstoffbasis | 2,0 %/Jahr | Elektrifizierung |
+| $\varepsilon_{MO}$ | Treibstoff­nachfrage­elastizität | 0,8 | Literatur |
+| $\varepsilon_{FTT}$ | Transaktionselastizität | 1,2 | Literatur |
+
+## Appendix C. Lösungsalgorithmus
+
+1. **Referenzpfade für Demografie und Löhne.** Projiziere die Bevölkerung nach Fünfjahres-Altersgruppen mit einem Überlebensvektor, der auf die schweizerische Perioden-Lebenserwartung kalibriert ist; berechne die Bevölkerung im Erwerbsalter, die Rentnerbevölkerung und die implizierte Rente pro Rentner aus dem offiziellen Ausgabenpfad.
+
+2. **Lohnpfad.** Setze den Lohn pro Vollzeitäquivalent so, dass die Lohnsumme des Modells bei der Referenz-Arbeitsangebotsmenge der offiziellen Reihe entspricht.
+
+3. **Geschlossener Status quo.** Iteriere über den 36-Perioden-Vektor des Beitragssatzes: löse das OLG, aggregiere die Lohnsumme, berechne den Satz, der das Umlageergebnis ausgleicht, dämpfe um 0,5, wiederhole bis $10^{-7}$.
+
+4. **Lücke.** Friere $\tau$ bei $\tau_0$ ein, löse das OLG, berechne den Fondspfad, die Reservequote und $G_0$.
+
+5. **Mischungslösung.** Führe für jede Mischung eine Bisektion auf dem Umfang $\lambda$ auf $[0, 4]$ durch (400 Punkte für gedeckelte Mischungen), bis beide Restriktionen gelten; löse dann das OLG mit den implizierten effektiven Sätzen erneut, berechne die Basen und den Ertrag neu und wiederhole die Bisektion zweimal bis zur Konvergenz.
+
+6. **Wohlfahrt.** Berechne die äquivalente Variation je Kohorte nach (A8), die Generationenbilanzen nach (A9) und die drei sozialen Wohlfahrtsmasse.
+
+Der gesamte Code liegt in `code/`; `code/model.py` enthält das OLG, `code/run_all.py` den Fiskalblock und die Experimente, und `code/figures.py` die Abbildungen. Die Laufzeit beträgt etwa neunzig Sekunden auf einem Kern.
+
+## Appendix D. Generationenbilanzen
+
+Barwert der Nettobeiträge an die AHV und den allgemeinen Haushalt, Tsd. CHF pro Kopf, Diskontsatz 2 Prozent. Negative Werte sind Nettobeitragende.
+
+| Geburtskohorte | Status quo | Eingefrorenes $\tau$ |
+|---|---|---|
+| 2025 | −150 | −150 |
+| 2050 | −883 | −883 |
+| 2065 | −874 | −874 |
+| 2085 | −576 | −592 |
+| 2105 | −370 | −415 |
+| 2145 | −212 | −270 |
+| 2185 | −76 | −112 |
+| 2225 | +48 | +30 |
+
+Das Profil ist buckelförmig aus demselben Grund wie in jeder generationenbilanzierenden Übung: Kohorten, die in den 2060er Jahren geboren sind, zahlen über ihr ganzes Erwerbsleben einen hohen Beitragssatz, während die Rentenrechnung auf ihrem demografischen Höhepunkt ist, und die nach dem Übergang geborenen Kohorten erben ein System mit tieferem Altersquotienten.
+
+## Appendix E. Sensitivität gegenüber dem Diskontsatz
+
+Die Schlagzeile von Abschnitt 5.1 ist der Barwert der ungedeckten Lücke, 551 Mrd. CHF bei einem Realzins von 2 Prozent. Diese Zahl ist nicht robust gegenüber dem Diskontsatz, und das Papier berichtet daher den jährlichen Strom als Schlagzeile und den Barwert als Diagnose. Die Tabelle diskontiert denselben Defizitpfad unter vier Zeitplänen; das Primärdefizit hängt nicht vom Diskontsatz ab, was den Vergleich sauber macht.
+
+**Table 13. Die Barwertlücke unter alternativen Diskontzeitplänen**
+
+| Zeitplan | $G_0$, Mrd. CHF | Verhältnis zum 2-Prozent-Fall |
+|---|---|---|
+| Flach 1 Prozent | 1 617 | 2,9 |
+| Flach 2 Prozent (Schlagzeile) | 551 | 1,0 |
+| Flach 3 Prozent | 256 | 0,5 |
+| Sinkend, 2,5 Prozent auf 1,2 Prozent | 1 065 | 1,9 |
+
+Das Band umfasst einen Faktor von 6,3. Der sinkende Zeitplan ist der in der britischen Bewertungspraxis verwendete und der normativ am besten verteidigbare der vier, weil er die ferne Zukunft stärker gewichtet als ein flacher Satz und schwächer als ein Nullsatz. Selbst unter jenem Zeitplan beträgt die Lücke 1,1 Billionen CHF, sodass die qualitative Schlussfolgerung von Abschnitt 5.1 die Wahl des Zeitplans übersteht; die quantitative Aussage nicht, und das Papier stützt sich nicht auf sie. Der jährliche Finanzierungsbedarf von 7 bis 9 Mrd. CHF pro Jahr unter Automatisierung bewegt sich über dieselben Zeitpläne um weniger als 20 Prozent, weshalb der jährliche Strom in den Schlussfolgerungen das Gewicht trägt.
+
+## Appendix F. Endogene politische Obergrenzen
+
+Annahme A8 fixiert die Obergrenzen durch Behauptung. Dieser Anhang ersetzt die Behauptung durch ein Modell, berichtet, was das Modell identifizieren kann und was nicht, und nennt die Konsequenz.
+
+### F.1 Die Abstimmung
+
+Eine Massnahme $x$ wird von einer Stimmberechtigten unterstützt, wenn ihr Nettovorteil eine Status-quo-Verzerrung $\lambda$ übersteigt:
+
+$$\text{Ja}(x) = \Phi\big(a + b\, z_i(x)\big), \qquad z_i(x) = \text{Nutzen}_i(x) - \text{Kosten}_i(x),$$
+
+wobei $\Phi$ die Standardnormalverteilung ist, $a = -\lambda$ die Abneigung gegen die Änderung einer funktionierenden Regelung abbildet und $z_i$ der Nettogewinn der Stimmberechtigten $i$ je Franken Einkommen ist. Drei Beobachtungen stehen zur Verfügung:
+
+| Referendum | Ja-Anteil | Kosten der Medianwählerin | Sichtbarkeit |
+|---|---|---|---|
+| 2015, eidgenössische Erbschaftsteuer | 29,0 % | ≈0 | tief |
+| 2022, AHV 21 | 50,5 % | 0,4 % | mittel |
+| 2026, Mehrwertsteueranteil der 13. Rente | 44,8 % | 0,25 % | hoch |
+
+### F.2 Das Identifikationsproblem
+
+Ein Modell, in dem die Abstimmung den eigenen Kosten der Stimmberechtigten folgt, wird **von den Daten verworfen**. Die Erbschaftsteuer von 2015 liess die Medianwählerin unberührt und wurde mit 71 zu 29 abgelehnt, während die Mehrwertsteuererhöhung von 2026, die jedes Haushalt traf, mit 55 zu 45 abgelehnt wurde. Ein eindimensionales Eigencostenmodell sagt die umgekehrte Reihenfolge der Margen vorher, und die Vorhersage ist nicht knapp.
+
+Daher werden zwei Spezifikationen geschätzt, und beide passen. Was drei nationale Beobachtungen nicht können, ist, den Stadt-Land-Gradienten vom Kantonseffekt von der Sprachregion zu trennen, was die Gemeindezahlen derselben Abstimmung leisten würden; Anhang N enthält den Schätzer dafür und das Schema, das er braucht, und er wird hier nicht ausgeführt, weil die Zahlen als Seiten pro Gemeinde und nicht als Datensatz publiziert sind.
+
+| Spezifikation | Steigung $b$ | Verzerrung $a$ | RMSE (Probit) |
+|---|---|---|---|
+| Eigencosten, mit Sichtbarkeit | −0,532 | −0,694 | 0,09 |
+| Fairness und Präzedenz, mit Sichtbarkeit | −0,310 | −0,674 | 0,23 |
+
+Die Eigencosten-Spezifikation passt besser; die Fairness-Spezifikation passt schlechter zur Beobachtung von 2015 und besser zu jener von 2022. Bei drei Beobachtungen und zwei Parametern kann keine verworfen werden, und **die Obergrenze ist nicht als Punkt identifiziert**. Identifiziert ist ein Urteil, weil die beiden Spezifikationen im Niveau nicht übereinstimmen und im Vorzeichen übereinstimmen.
+
+### F.3 Vorhergesagte Unterstützung beim erforderlichen Satz
+
+**Table 14. Vorhergesagter Ja-Anteil beim Satz, den jedes Instrument verlangt**
+
+| Instrument | Erforderlicher Satz | Eigencostenmodell | Fairnessmodell |
+|---|---|---|---|
+| Kapital­einkommens­abgabe | 2,2 % | 0,280 | 0,380 |
+| Vermögensteuer | 0,45 % | 0,316 | 0,405 |
+| Erbschaftsteuer | 17,3 % | 0,297 | 0,393 |
+| Mehrwertsteuererhöhung | 1,5 Punkte | 0,440 | 0,477 |
+| Lohnbeitrag | 1,2 Punkte | 0,443 | 0,475 |
+
+Unter beiden Spezifikationen und für jedes Instrument liegt der vorhergesagte Ja-Anteil beim Satz, den die Nachhaltigkeitsrestriktion verlangt, **unter der Hälfte**. Die endogene Obergrenze liegt daher für alle fünf unter dem erforderlichen Satz, und die zulässige Menge unter endogenen Obergrenzen ist leer.
+
+Die Grössenordnungen sind erklärt, nicht geschätzt: Die Last der Medianwählerin je Punkt jedes Satzes geht als Kalibrierung in die Regression ein, und eine andere Auffassung dieser Last würde die Niveaus verschieben. Was nicht von der Kalibrierung abhängt, ist die Rangfolge und das Vorzeichen: Die Instrumente, deren Inzidenz auf das eigene Budget der Medianwählerin fällt, verlieren vorhergesagt mit grösseren Margen als die, deren Inzidenz auf das Budget anderer fällt, und bei den erforderlichen Sätzen erringt kein Instrument in einem der beiden Modelle eine Mehrheit.
+
+### F.4 Was das mit dem Existenzresultat macht
+
+Korollar 1 schliesst, dass die zulässige Menge bei den behaupteten Obergrenzen nicht leer ist, mit einer Marge von 13 Prozent unter einer restriktiven Kombination. Diese Schlussfolgerung übersteht die Endogenisierung nicht. Die Obergrenzen, welche die Menge nicht leer machen, liegen über dem Niveau, auf dem die Massnahmen eine Mehrheit finden, und die Menge, welche die Nachhaltigkeitsrestriktion übersteht, ist daher politisch leer.
+
+Das ist das unbequemste Ergebnis des Papiers und das, an dem es gemessen werden sollte. Es nennt auch, was es entscheiden würde: Das Modell ist durch drei Referenden unteridentifiziert, und ein Conjoint- oder Informationsexperiment zur Kapitaleinkommensabgabe würde die Obergrenze direkt identifizieren. Bis dahin ist das konstruktive Ergebnis von Abschnitt 6 bedingt auf Obergrenzen, welche keine Abstimmung getestet hat und welche ein einfaches Wahlmodell unter den erforderlichen Satz setzt.
