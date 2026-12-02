@@ -60,6 +60,34 @@ The paper is explicit that the non-burdening constraint is a *normative* choice,
 
 Switzerland accepted the thirteenth AHV monthly pension on 3 March 2024 with 58.2 per cent of the vote. It is a benefit expansion without a financing instrument: the constitutional article mandates the payment but is silent on its funding. In 2025 the Federal Council and Parliament therefore designed a companion provision, the *Bundesbeschluss über die Zusatzfinanzierung der AHV durch eine Erhöhung der Mehrwertsteuer*, which raised the standard VAT rate by 0.4 points to 8.5 per cent and the special rate for accommodation by 0.2 points to 4.0 per cent, leaving the reduced rate on necessities untouched. On 29 November 2026 the provision was rejected by 55.2 per cent of voters and in 24 of 26 cantons, with the No campaign outspending the Yes campaign by roughly two to one.
 
+**Why the vote went the way it did is a question with a literature, not a truism.** The
+dominant explanation in the literature is not that voters rejected the financing mechanism;
+it is that the thirteenth pension was carried by three distinct currents. The first is
+purchasing-power pressure: health-insurance premiums and rents rose faster than wages through
+the 2010s, and the gfs.bern VOTO analysis of the vote of 3 March 2024 attributes the Yes to
+the cost of living rather than to the level of the AHV (gfs.bern, 2024). The second is
+dissatisfaction with the second pillar — the campaign's "Umverteilung von unten nach oben"
+argument, that the conversion-rate decline transfers money from the young to the old, and the
+Federal Council's own stated motive for pairing the thirteenth pension with a BVG reform
+(Bundesrat, 2023). The third is symbolic: a Yes was a signal of recognition to the pensioner
+generation, and it was strongest among voters who did not expect to gain materially. The
+purchasing-power channel is the dominant one, not the only one. The paper does not need the
+other two to be small: the mandate is to pay the benefit, and the question it asks is how.
+
+**Objective weakness and salient motivation are not the same thing, and the vote is evidence
+about the second.** The second and third pillars have documented structural weaknesses: the
+BVG does not require the indexation of pensions in payment (Art. 36 Abs. 2 BVG); the
+conversion rate is compressed above the mandatory ceiling, where the statutory minimum does
+not apply; the coordination deduction penalises part-time work; the BFS reports median
+occupational pensions in 2021 of CHF 1,201 a month for women against CHF 2,100 for men; and
+45 per cent of retirement capital was drawn as a lump sum in 2024. None of that was on the
+ballot. The ballot asked about a thirteenth AHV pension, and the conversion-rate debate is
+technical, actuarial and, for most voters, opaque, whereas the health-insurance premium is
+neither. The VOTO analysis points to the premium as the salient driver, which is consistent
+with a Yes that was a vote about the cost of living rather than about the BVG's conversion
+rate. The paper keeps the two apart: it treats the structural weaknesses as context and does
+not claim that the vote endorsed a diagnosis of Pillar 2.
+
 The fiscal consequence is immediate and mechanical. The first thirteenth pension is paid in December 2026, to 2.6 million pensioners, at an additional annual cost of just under CHF 4.3 billion, rising to an estimated CHF 5 billion from 2035. The BSV reference scenario of August 2025 has the AHV current balance (the *Umlageergebnis*, which excludes investment returns) turning from a surplus of CHF 2.8 billion in 2024 into a deficit of CHF 1.1 billion in 2026, CHF 1.9 billion in 2030 and CHF 4.2 billion in 2035. The fund, at CHF 59.1 billion at the end of 2025 (of which CHF 10.3 billion are unrecoverable claims on the disability insurance), would cover 60 per cent of annual expenditure in 2035 under the official projection, and 42 per cent net of those claims; the responsible minister described the reserve as covering only half of costs by 2035. The responsible minister described the situation as serious and announced a *Auslegeordnung* for the first quarter of 2027 as a prelude to an "AHV reform 2030" that will consider benefits as well as revenues.
 
 Three reform proposals define the alternatives that the 2027 *Auslegeordnung* will have to
@@ -382,6 +410,12 @@ $\varepsilon^{*} \le \bar\varepsilon$. Two household types are distinguished bec
 the instruments have opposite incidence on them: the working-age cohorts pay the
 contribution and bear the fuel and consumption taxes, while the cohorts in retirement
 hold the capital stock on which the residence-based instruments fall.
+
+**The balances are identities, not a causal model.** The current-account balance
+$E_t - R_t$ and the present value $G_0$ are accounting identities given the expenditure and
+wage-sum projections: they state what follows from the projection, not what produces it.
+Everything the paper says about *why* the balance moves is carried by the labelled
+assumptions and the decomposition in Section 3.5.1, not by the identity.
 
 #### 3.5.1 Where the CHF 7–9 billion comes from
 
@@ -1782,6 +1816,25 @@ narrower and checkable: at a 2 per cent real rate, on a horizon to 2140, and on 
 that includes the 13th pension, CHF 551 bn is what the official projection implies, and
 that is the number the model's instrument scale is solved against.
 
+9. **The thirteenth pension is partly absorbed by supplementary benefits (EL).** EL is
+means-tested, so a recipient whose EL entitlement falls by the amount of the new pension gains
+less than one twelfth of an AHV pension in net purchasing power. The paper reports the gross
+benefit and does not net out the EL offset; the offset is a transfer between two public
+budgets rather than a saving to the public sector as a whole, which is why it does not change
+the financing requirement, but it does change who experiences the increase.
+
+10. **The model contains no behavioural response to the benefit itself.** The identity says
+what the balance is, not how households adjust to it: capital-withdrawal decisions, labour
+supply near the reference age, and saving before retirement are all held at their calibrated
+paths. A genuine behavioural model of the thirteenth pension would have to price the
+retirement-timing response to a higher replacement rate, and the paper does not.
+
+11. **The analysis treats the AHV as a given institutional parameter.** The rules that decide
+*who* receives what — the treatment of foreign nationals and their contribution records, the
+scaling of the pension by contribution years, and the minimum contribution of the
+non-employed — are outside the paper's scope. The model takes entitlements as the official
+projection defines them and does not adjudicate the legal conditions of access.
+
 
 
 ---
@@ -1862,9 +1915,12 @@ form the paper's answer takes.
 **Political sources.** The three reform proposals of Section 1.1 are cited from the 2026
 public debate and are not peer-reviewed sources: FDP.Die Liberalen, *AHV-Schuldenbremse*
 (2026); Economiesuisse, position on the retirement age (2026); Travail Suisse, alternative
-AHV financing package (2026). The UBS estimate of the unfunded obligation (CHF 1,315 bn)
-quoted in Section 10 is the published figure as reported in that debate; the comparison
-there is on the modelling assumptions, not on the estimate.
+AHV financing package (2026). The cause discussion of Section 1.1 rests on the gfs.bern
+VOTO study of the vote of 3 March 2024 (gfs.bern, 2024) and on the Federal Council's message
+on the popular initiative (Bundesrat, 2023), both cited at the level of their published
+findings. The UBS estimate of the unfunded obligation (CHF 1,315 bn) quoted in Section 10 is
+the published figure as reported in that debate; the comparison there is on the modelling
+assumptions, not on the estimate.
 
 
 ## References

@@ -99,6 +99,13 @@ Stated in §10 of the paper, repeated here because they belong next to the table
    CHF 1,000 bn), the horizon (2140 here against roughly 2070 in the UBS estimate) and the
    treatment of the 13th pension (included here from 2026, because it is current law). §10
    of the paper states the three; the paper does not claim its figure is the "true" one.
+7. **The thirteenth pension is partly absorbed by supplementary benefits (EL).** EL is
+   means-tested, so the net purchasing-power gain for the poorest pensioners is less than
+   one twelfth of an AHV pension. The paper reports the gross benefit and does not net out
+   the offset.
+8. **No behavioural response to the benefit is modelled.** Capital withdrawals, labour
+   supply near the reference age and saving are held at their calibrated paths; the balance
+   is an accounting identity, not a causal model.
 
 ## The one normative sentence
 
