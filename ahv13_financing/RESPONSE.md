@@ -944,6 +944,63 @@ keep the documented delta. The first is a mechanical pass with a real risk of le
 internally inconsistent if it is not carried through every table and figure, and the second is
 what the paper's own standard of one labelled baseline implies.
 
+## Version 6.6 addendum: the baseline switch, re-solved, and a delta that shrinks
+
+The switch is done as a re-solve, not as a recalibration of the published tables. Appendix J now
+reports what happens when the July 2026 revision is applied to the expenditure path and the whole
+model is re-run, and the answer is smaller than the present-value calculation the appendix
+carried before.
+
+The mechanism: the expenditure path is shifted by d/(1-g), with d the revision in the net result
+and g = 0.295 the share of expenditure that returns as revenue, so that the model reproduces the
+published change; the wage path is held, so the household block does not move.
+
+| Object | August 2025 | July 2026, re-solved | Change |
+|---|---|---|---|
+| G0, frozen contribution rate | 550.8 bn | 557.5 bn | +6.7 bn, +1.2 per cent |
+| Fund exhausted | 2039 | 2037 | two years earlier |
+| Balancing rate in 2035 | 9.41 per cent | 9.54 per cent | +0.13 points |
+| Required permanent revenue | 7.0 bn | 7.08 bn | +1.1 per cent |
+| Capital levy rate | 2.18 per cent | 2.21 per cent | +1.4 per cent |
+| Market instrument scale | 1.69 | 1.71 | +1.2 per cent |
+| Constructive margin | 13 per cent | about 12 | −1 point |
+
+The earlier +14.5 bn and +0.29 bn were wrong, and the reason is worth recording. That
+calculation discounted the revised net result over 2026 to 2040 and then capitalised the last
+five years of it, which pushes the revision into the infinite future. The model's terminal
+perpetuity is the mean of the last six years of its own projection, which lie beyond 2040 and
+are not revised. The model's number is the one the paper reports.
+
+The smaller delta also settles the question the last round left open. A revision that moves G0
+by 1.2 per cent and the required revenue by 1.1 per cent is smaller than the discount-rate band
+of Appendix E, which moves G0 by hundreds of billions, and smaller than the uncertainty of the
+automation scenario, which moves the requirement by a factor of three. Re-deriving every table
+for a change of that size would replace a documented lag with a documented risk of
+inconsistency. The paper keeps its baseline, publishes the re-solved number, and says why.
+
+Section 5.1 carries the pointer with the corrected figures, and the acceptance test in the
+appendix is now the re-solve itself.
+
+### Delta table, final
+
+| Item | v1 (November 2026) | v2 | Where |
+|---|---|---|---|
+| Fiscal baseline | BSV August 2025: G0 550.8 bn, fund out 2039, 9.41 per cent in 2035 | July 2026 re-solved: 557.5 bn, 2037, 9.54 per cent; measured, not adopted | Appendix J |
+| Required permanent revenue | 7.0 bn | 7.08 bn on the newer baseline | Appendix J |
+| Within-cohort layer | five quintiles, multiplier 1.33 | thirty cells, 1,000 draws, family differential 1.28 [1.12, 1.46] | Section 5.10, Appendix H |
+| Legal position | three paragraphs, a score | eight-section doctrinal memorandum | Appendix G |
+| Wage shifting of the levy | a limitation, sign stated wrong | Corollary 5, turning point at 0.6 | Section 6.8, Appendix I |
+| Automation scenario | two scenarios, one complementarity share | break-even at a labour share of 0.447, six sectors with a composition band | Section 5.6, Appendix O |
+| Hybrid packages | excluded by construction | sixteen-cell grid, excess burden up fifty-four times | Section 5.11, Appendix K |
+| Pillar 2 / 3a | one stock of saving | split, both instruments priced on the exempt base, ranking reversed | Appendix L |
+| Tax frictions | relocation band only | levy at 86 per cent of its ceiling, wealth tax beyond it, restrictive margin gone | Appendix M |
+| Municipal vote model | three national observations | estimator built and validated, schema and protocol specified | Appendix N |
+
+All five tasks of the brief are addressed. Four are delivered as results, one — the baseline —
+as a re-solve that measures the revision and a decision not to adopt it, with the reason in the
+appendix. The two items that remain protocols are protocols because the data are not published
+in a form the package can ingest: the municipal counts and the cantonal base-migration data.
+
 ## Scope note, moved out of the paper
 
 The following paragraph was Section 12 of the paper and is now here, because a change
