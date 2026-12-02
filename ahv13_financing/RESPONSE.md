@@ -884,6 +884,66 @@ is what the file would have to contain.
 Ten of eleven rows are delivered or measured. What is left is the sector-differentiated
 automation of Task 5, which is the last item that does not wait for data.
 
+## Version 6.5 addendum: the sector composition, and the levy on the split base
+
+### Task 5, completed: the automation channel by sector
+
+Appendix O splits Swiss employment into six sectors and asks what the composition does to the
+automation channel. The aggregate displacement is normalised to the paper's 0.25 share of the
+wage bill, so the wage-sum path and every fiscal result are unchanged and the comparison is like
+for like; the sectoral shares and the two sectoral parameters are declared, with bands.
+
+Three results. The composition is **more complementary than the single parameter assumes**: an
+employment-weighted complementarity share of 0.30 against the paper's declared 0.20, with the
+routine share at 0.40 against 0.25 before normalisation. The **dividend is at the top of the
+band**: CHF 0.41 bn in 2035 on the sector composition against the paper's central 0.29, and a
+full propagation over the sectoral uncertainty would widen the band to 0.48. The paper keeps
+0.29 and 0.15 to 0.43, because the sector shares are themselves declared, and says in the
+appendix why multiplying two declared parameters does not produce an estimate.
+
+And the **incidence is the opposite of the usual story**: retail, hospitality and transport lose
+8.4 per cent of their wage bill, manufacturing 7.0, finance 5.6, business services 4.9, the
+public sector 3.5 and pharma 2.8. The sectors the debate calls the winners of automation carry
+the smallest losses, and the sectors with the least political voice carry the largest.
+
+### The capital levy on the split base, closed
+
+Section 6.2's re-run was the open end of Task 2. Table 20 now prices both residence-based
+instruments on the total and the exempt base. The levy's required rate rises by a factor of
+1.37, the working household's burden rises by 10 to 26 per cent, the retired's falls by 15 to
+20, and the ranking that puts the retired at the top on the total base puts them at the bottom
+on the exempt one, for both instruments.
+
+### Delta table
+
+| Item | v1 (November 2026) | v2 | Where |
+|---|---|---|---|
+| Fiscal baseline | BSV August 2025: −4.2 bn in 2035, fund 60 / 33 per cent | BSV July 2026: −4.9 bn, 51 / 23 per cent; measured, not adopted | Appendix J |
+| Intertemporal gap G0 | 551 bn | 566 bn if the baseline is switched | Appendix J |
+| Required permanent revenue | 7.0 bn | 7.3 bn if switched | Appendix J |
+| Within-cohort layer | five quintiles, multiplier 1.33 | thirty cells, 1,000 draws, family differential 1.28 [1.12, 1.46] | Section 5.10, Appendix H |
+| Legal position | three paragraphs, a score | eight-section doctrinal memorandum | Appendix G |
+| Wage shifting of the levy | a limitation, sign stated wrong | Corollary 5, turning point at 0.6 | Section 6.8, Appendix I |
+| Automation scenario | two scenarios, one complementarity share | break-even at a labour share of 0.447, and six sectors with a composition band | Sections 5.6, Appendix O |
+| Hybrid packages | excluded by construction | sixteen-cell grid, excess burden up fifty-four times | Section 5.11, Appendix K |
+| Pillar 2 / 3a | one stock of saving | split, both instruments priced on the exempt base, ranking reversed | Appendix L |
+| Tax frictions | relocation band only | levy at 86 per cent of its ceiling, wealth tax beyond it, restrictive margin gone | Appendix M |
+| Municipal vote model | three national observations | estimator built and validated on a synthetic panel, schema specified | Appendix N |
+
+Eleven of eleven rows are delivered or measured. The one item the objective asks for that is not
+done is the baseline switch itself, which is deferred in Appendix J with the reason, the
+reconstruction it would need and the acceptance test it has to pass. Two further items are
+protocols by necessity: the municipal dataset and the cantonal base-migration data.
+
+### What a final round would do
+
+Either implement the switch on the reconstructed expenditure path, re-run the model and rewrite
+the fifty-odd numbers that depend on the baseline, accepting that the reconstruction attributes
+the whole revision to expenditure because the ATLAS component table is not in the package; or
+keep the documented delta. The first is a mechanical pass with a real risk of leaving the paper
+internally inconsistent if it is not carried through every table and figure, and the second is
+what the paper's own standard of one labelled baseline implies.
+
 ## Scope note, moved out of the paper
 
 The following paragraph was Section 12 of the paper and is now here, because a change

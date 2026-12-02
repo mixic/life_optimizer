@@ -125,21 +125,36 @@ def main():
     rows = []
     per_type = {}
     for c in cells:
-        per_type.setdefault(c["type"], dict(w=0.0, w_taxable=0.0, w_p=0.0))
+        per_type.setdefault(c["type"], dict(w=0.0, w_taxable=0.0, w_p=0.0,
+                                            cap=0.0))
         per_type[c["type"]]["w"] += c["w_p"] * c["wealth"]
         per_type[c["type"]]["w_taxable"] += c["w_p"] * c["wealth_taxable"]
+        per_type[c["type"]]["cap"] += c["w_p"] * c["cap"]
+        per_type[c["type"]].setdefault("cap_taxable", 0.0)
+        per_type[c["type"]]["cap_taxable"] += c["w_p"] * c["cap"] * (1.0 - c["pillar"])
         per_type[c["type"]]["w_p"] += c["w_p"]
 
     rate_ceiling = REV_M2_WEALTH / (base_total * (1 - EXEMPT_TAXED))
     rate_plain = REV_M2_WEALTH / base_total
+    # the capital-income levy: the refunds of the pension funds are not
+    # household capital income, so the base loses the same exempt share and each
+    # type keeps only the income of its private assets
+    exempt_cap = sum(c["w_p"] * c["cap"] * c["pillar"] for c in cells) / \
+        max(sum(c["w_p"] * c["cap"] for c in cells), 1e-12)
+    cap_scale = 1.0 / (1.0 - exempt_cap)
+    for c in cells:
+        c["cap_taxable"] = c["cap"] * (1.0 - c["pillar"])
     for t, d in per_type.items():
         ev_before = rate_plain * (d["w"] / d["w_p"])
         ev_after = rate_ceiling * (d["w_taxable"] / d["w_p"])
         rows.append(dict(type=t, ev_before=float(ev_before),
                          ev_after=float(ev_after),
+                         levy_before=float(d["cap"] / d["w_p"]),
+                         levy_after=float(cap_scale * d["cap_taxable"] / d["w_p"]),
                          pillar=PILLAR_BY_TYPE[t]))
-        print("%-14s pillar %.2f  burden %.2f%% -> %.2f%%"
-              % (t, PILLAR_BY_TYPE[t], 100 * ev_before, 100 * ev_after))
+        print("%-14s pillar %.2f  wealth %.2f%% -> %.2f%%  levy %.2f%% -> %.2f%%"
+              % (t, PILLAR_BY_TYPE[t], 100 * ev_before, 100 * ev_after,
+                 100 * d["cap"] / d["w_p"], 100 * cap_scale * d["cap_taxable"] / d["w_p"]))
 
     data = dict(exempt_total=EXEMPT_TOTAL, exempt_taxed=EXEMPT_TAXED,
                 exempt_taxed_range=EXEMPT_TAXED_RANGE, base_total_bn=base_total,

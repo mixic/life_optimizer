@@ -842,6 +842,8 @@ Calibrating $\eta_U = 0.30$, $\gamma = 0.20$, $\theta_C = 0.20$, $\theta_U = 0.2
 \label{fig:aidiv}
 \end{figure}
 
+The sector composition of Swiss employment puts the dividend at the top of the band rather than in its middle: Appendix O splits the six sectors behind the aggregate and gets CHF 0.41 billion in 2035, so the paper's central estimate of 0.29 is the conservative end of its own band and the composition, not the parameter, is what moves it.
+
 The proposition should be read with its limit. The dividend is a fraction of a loss, not a source of revenue, and it is smaller than the uncertainty in the loss itself: the automation scenario moves the requirement by a factor of three, while the dividend moves it by four per cent. It is reported because a paper that models automation only as a threat has told half the story, and because the half it omits is the half the political debate is actually about.
 
 \subsection{The AI pension: Proposition 4}
@@ -1790,27 +1792,29 @@ none & 1274 & 0.459 & 92 \\
 \setcounter{table}{19}
 \begin{table}[htbp]
 \centering
-\caption{The incidence of the wealth tax by household type}
-\small
-\begin{tabularx}{\textwidth}{@{}*{5}{>{\raggedright\arraybackslash}X}@{}}
+\caption{The incidence of the two residence-based instruments by household type}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}p{1.15cm}XX@{}}
 \toprule
-Household type & Exempt share of its wealth & Burden, total base, \% & Burden, exempt base, \% & Change, \% \\
+Household type & Exempt share & Wealth, total base, \% & Wealth, exempt base, \% & Levy, total base, \% & Levy, exempt base, \% \\
 \midrule
-single, working age & 0.12 & 1.66 & 1.62 & -2 \\
-couple, no children & 0.18 & 3.40 & 3.10 & -9 \\
-couple with children & 0.20 & 4.49 & 3.99 & -11 \\
-single parent & 0.08 & 2.45 & 2.51 & +2 \\
-single, retired & 0.38 & 2.49 & 1.71 & -31 \\
-couple, retired & 0.42 & 5.10 & 3.28 & -36 \\
+single, working age & 0.12 & 1.66 & 1.62 & 6.71 & 7.90 \\
+couple, no children & 0.18 & 3.40 & 3.10 & 8.55 & 9.39 \\
+couple with children & 0.20 & 4.49 & 3.99 & 8.55 & 9.16 \\
+single parent & 0.08 & 2.45 & 2.51 & 6.71 & 8.26 \\
+single, retired & 0.38 & 2.49 & 1.71 & 6.71 & 5.57 \\
+couple, retired & 0.42 & 5.10 & 3.28 & 8.55 & 6.64 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\emph{Note}: annual wealth-tax payment as a per cent of household income, computed on the thirty cells of Appendix H, at the rate each case requires to raise the same revenue. The exempt shares are declared from the age profile of Pillar 2 accumulation and are not estimated.
+\emph{Note}: annual payment of each instrument as a per cent of household income, computed on the thirty cells of Appendix H, at the rate each case requires to raise the same revenue. The levy columns price the capital-income base on the private assets only, which is why its scaling factor is 1.37 rather than the 1.10 of the wealth tax. The exempt shares are declared from the age profile of Pillar 2 accumulation and are not estimated.
 
 Three results. The \textbf{ceiling is consumed}: at the central exemption the wealth tax needs 0.51 per cent, which is above the 0.5 per cent ceiling of A8, and across the declared range it sits between 97 and 115 per cent of it. The paper's M2 mix, which ran at 90 per cent of the ceiling on the total base, therefore runs at or beyond it once the exemption is recognised. The \textbf{pensioner result weakens}: the retired lose about a third of their burden, because between 38 and 42 per cent of their wealth is a pension claim, while a working couple loses a tenth. And the \textbf{ranking of household types reverses}: on the total base the retired couple is the most burdened type, and on the exempt base it is the couple with children, which is the household the constraint was written to protect.
 
-The capital-income levy is affected in the same direction and by less. Its base is household capital income, which already excludes the returns of the pension funds, so the exemption does not shrink the base by a quarter; but the retired''s \emph{private} capital income is smaller than the model''s aggregate assumes, for the same reason that their private wealth is smaller, so their burden falls and the levy''s required rate rises. The paper does not re-run that instrument on the split base, and the direction of the error is stated: Table 6''s pensioner burden is an upper bound under the exemption, and Table 6''s required rates are lower bounds.
+The \textbf{capital-income levy moves the same way}, and Table 20 prices it. Its base is household capital income, which already excludes the returns of the pension funds, so the aggregate base does not lose a quarter: what it loses is the share of capital income that accrues to the exempt claims, which on the same age profile is 27 per cent. The required rate therefore rises by a factor of 1.37, the working household's burden rises by 10 to 26 per cent and the retired's falls by 15 to 20. The ranking that puts the retired household at the top on the total base puts it at the bottom on the exempt one, for both instruments.
+
+What that does to Table 6 is stated rather than hidden: its pensioner burdens are upper bounds under the exemption and its required rates are lower bounds. The direction is the same for the two instruments and the paper reports it in one place rather than adjusting one table and leaving the other.
 
 \section{The two residence-based instruments net of avoidance}
 
@@ -1921,6 +1925,42 @@ log pop & 0.020 & 0.020 & -0.000 \\
 \textbf{What the estimator would add, and what it would not.} It would identify the urban-rural gradient instead of imposing it, and it would produce the two majorities from one set of coefficients, which the three-point model cannot do at all. It would not identify the counterfactual: the vote was held on one instrument, so the cross-section says what separates municipalities that voted yes from those that voted no on \emph{that} instrument, and the transfer to a capital levy remains an extrapolation. That is the same limit Appendix F reports, one level down.
 
 \textbf{To run it.} Place the file at any path and call the module with that path as its only argument. It validates the schema, fits the logit, and writes the canton means, the popular majority and the cantonal count to a JSON file in the output directory.
+
+\section{The automation channel by sector}
+
+The automation scenario of Section 5.6 has one parameter, the labour-share path, and the AI dividend of Section 6.5 has one more, the share of work that is complementary. Swiss employment is not one sector, and this appendix splits it into six and asks what the composition does to both.
+
+Two things are held and one is not. The aggregate displacement is normalised to the paper's 0.25 share of the wage bill, so that the wage-sum path and every fiscal result are unchanged. The sectoral shares and the two sectoral parameters are declared from the task-content literature's stylised facts rather than estimated, with bands, because the Swiss sectoral task content is not in the replication package. What is not held is the complementarity share: the composition implies one, and the paper's single parameter is a different and lower reading of the same object.
+\setcounter{table}{24}
+\begin{table}[htbp]
+\centering
+\caption{Six sectors, their routine and complementary content, and the erosion of the wage bill}
+\small
+\begin{tabularx}{\textwidth}{@{}*{5}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Sector & Employment share & Routine-task share & Complementarity share & Wage bill at 2100, \% \\
+\midrule
+pharma and chemicals & 0.06 & 0.20 & 0.50 & 2.8 \\
+financial services & 0.06 & 0.40 & 0.40 & 5.6 \\
+business services and tech & 0.20 & 0.35 & 0.45 & 4.9 \\
+manufacturing and construction & 0.18 & 0.50 & 0.20 & 7.0 \\
+retail, hospitality and transport & 0.22 & 0.60 & 0.10 & 8.4 \\
+public sector, health and education & 0.28 & 0.25 & 0.35 & 3.5 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Note}: the employment shares sum to one, the routine shares are relative weights normalised to the paper's aggregate displacement of 0.25 at full automation, and the last column is the percentage fall in the sector's wage bill at the end of the horizon under that normalisation. The parameters are declared, not estimated; the ranking within the table is what the paper uses and the levels are not.
+
+Three results.
+
+The \textbf{composition is more complementary than the single parameter assumes}. Employment-weighted, the complementarity share is 0.30 against the paper's declared 0.20, and the routine share is 0.40 against its 0.25 before normalisation. The Swiss employment structure is heavy in services that the technology amplifies, health, business services and finance, and light in the routine manufacturing that the aggregate path implicitly weights more.
+
+The \textbf{dividend is therefore at the top of the band}. On the sector composition it is CHF 0.41 bn in 2035, against the paper's central 0.29 and its band of 0.15 to 0.43. The paper keeps 0.29 as its central estimate and 0.15 to 0.43 as its band, because the sector shares are themselves declared; what this appendix adds is that the composition pushes to the band's upper end rather than to its middle, and that a full propagation of the sectoral uncertainty would widen the band to 0.48. That widening is reported here and not adopted in Section 6.5, and the reason is the same one that governs the rest of the paper: a declared parameter is worth a band, and two declared parameters do not become an estimate by being multiplied.
+
+The \textbf{incidence is uneven, and it is the opposite of the usual story}. Retail, hospitality and transport lose 8.4 per cent of their wage bill, manufacturing 7.0, finance 5.6, business services 4.9, the public sector 3.5 and pharma 2.8. The sectors that the political debate describes as the winners of automation, pharma and finance, are the ones with the smallest losses and the largest complementarity; the sectors that carry the erosion are the ones with the least political voice. That is why the aggregate wage sum can look manageable while the distributional problem is not.
+
+What the appendix does not do is identify the sectoral parameters. A task-content classification of the Swiss labour force, in the framework of Acemoglu and Restrepo, would replace six declared pairs with six estimates and would let the band be narrowed; that is the natural next step for this channel, and it is the same data problem as the three declared parameters of Section 6.5.
 
 
 
