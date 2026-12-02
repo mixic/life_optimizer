@@ -100,6 +100,12 @@ def main():
     need35 = h["rev_2035_bn"]
     need35_no = h["rev_2035_noauto_bn"]
     need = h["required_revenue"]["automation"]
+    # The narrower 7.9-8.8 bn range is not 7-9 rounded: it is the 2035 requirement across the
+    # mixes that include the mineral-oil reallocation, which is a subset of the rows. Checking it
+    # separately is what catches a prose edit that silently substitutes the wider range.
+    mo35 = sorted(r["rev2035"] for r in tables["rows"]
+                  if r["scenario"] == "automation" and r.get("mo", 0.0) > 0.0)
+    need35_mo = [mo35[0], mo35[-1]]
 
     claims = [
         Claim("tau 2025 (README)", README, r"(8\.2)\s*%", h["tau_pct"]["2025"], 0.05),
@@ -114,6 +120,14 @@ def main():
         Claim("exhaustion (paper)", PAPER, r"exhausted in \*{0,2}(2039)", h["exhaustion_year"], 0.0),
         Claim("need 7-9 (README)", README, r"CHF (7)[\u2013-](9) bn", need35, 0.15, "range"),
         Claim("need 7-9 (paper)", PAPER, r"CHF (7)[\u2013-](9) billion", need35, 0.15, "range"),
+        Claim("need 7.9-8.8 (paper)", PAPER, r"CHF (7\.9)[\u2013-](8\.8) bn",
+              need35_mo, 0.05, "range"),
+        # The two units section 3.5.1 now names: 7.0 bn is the 2025-equivalent requirement,
+        # 8.0 bn is the same requirement in 2035 prices. Checked so the distinction cannot rot.
+        Claim("R* 2025-equivalent (paper)", PAPER, r"\\approx (7\.0)\$? bn",
+              need["r_star_2025"], 0.2),
+        Claim("R* in 2035 prices (paper)", PAPER, r"CHF (8\.0) bn in 2035",
+              need["r_star_2035"], 0.05),
         Claim("need no-auto (README)", README, r"CHF (2\.5)[\u2013-](3\.0) bn",
               need35_no, 0.15, "range"),
         Claim("need no-auto (paper)", PAPER, r"CHF (2\.5)[\u2013-](3\.0) billion",

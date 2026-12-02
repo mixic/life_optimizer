@@ -545,7 +545,7 @@ The CHF 551 billion so defined is the quantity that any admissible instrument mi
 
 ### 5.2 The mineral oil reallocation: convenient, not necessary, decaying and insufficient
 
-Reallocating the full 40 per cent of the mineral oil tax that currently flows to the general budget yields **CHF 2.03 bn in 2025**, declining at 2 per cent per year as the fuel base erodes with electrification, to CHF 1.96 bn in 2035. Against a requirement of CHF 7.9–8.8 bn in 2035 (Table 1; Section 3.5.1) this covers **23–26 per cent**. The pure mineral-oil mix (M1) is therefore infeasible under the automation scenario ($G_0 = +476$ bn) and infeasible even without automation ($G_0 = +104$ bn).
+Reallocating the full 40 per cent of the mineral oil tax that currently flows to the general budget yields **CHF 2.03 bn in 2025**, declining at 2 per cent per year as the fuel base erodes with electrification, to CHF 1.96 bn in 2035. Against a requirement of CHF 7.9–8.8 bn in 2035 prices (Table 1; Section 3.5.1) — equivalent to the CHF 7.0 bn requirement of Section 6.2 at the 2025 wage level — this covers **23–26 per cent**. The pure mineral-oil mix (M1) is therefore infeasible under the automation scenario ($G_0 = +476$ bn) and infeasible even without automation ($G_0 = +104$ bn).
 
 This constitutes the paper's first substantive result, and it is robust to the parameterisation: even if the constitutional obstacle disappeared tomorrow and the entire non-earmarked share were redirected, the instrument finances a quarter of the problem and does so with a base that shrinks. The reason is structural rather than parametric. The mineral oil tax is a tax on a *stock of vehicles and a flow of kilometres*, and both are being electrified and decarbonised; the AHV liability is indexed to wages and driven by the number of pensioners. A declining base cannot fund a rising liability except temporarily.
 
@@ -659,10 +659,22 @@ Figure 2(a) and Table 3 report the equivalent variation by birth cohort, measure
 
 *Note.* M2 and M8 print the same lifetime incidence to two decimals although they are
 different instruments: they differ in the third decimal (−0.954 against −0.955 per
-cent). The reason is that the mineral oil reallocation carries zero household incidence — it
-moves an existing tax — so both mixes place the burden on the capital-based instrument, and
-the scales are calibrated so that both satisfy the same constraint. The near-equality is a
-property of the calibration, not a duplication.
+cent). Two things explain it, and the second is the one a reader is likely to get wrong.
+
+The mineral oil reallocation carries zero household incidence — it moves an existing tax — so
+both mixes place the burden on the capital-based instrument, and the scales are calibrated so
+that both satisfy the same constraint. That is why the incidence matches to three decimals: it
+is a property of the calibration, not a duplication.
+
+The revenues differ, however, because the two instruments do not reach the same base. The wealth
+tax of M2 applies to the 26 per cent of wealth above CHF 5 million — a base of about CHF 1,750 bn
+— at an effective 0.45 per cent, raising CHF 7.85 bn. The capital levy of M8 applies to household
+capital income, a base of about CHF 227 bn, and needs 2.56 per cent on that base to deliver the
+same percentage burden, raising CHF 5.82 bn. Revenue is a rate multiplied by a base; incidence is
+the burden as a share of lifetime resources. Since the wealth tax reaches a base roughly eight
+times larger, the same percentage incidence corresponds to a substantially larger absolute
+revenue in M2 — the mix with the *larger* base raises the *more* revenue, and an equal-incidence,
+unequal-revenue pair is exactly what a base difference of that size produces.
 
 Three results are worth emphasising.
 

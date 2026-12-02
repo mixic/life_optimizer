@@ -1030,11 +1030,11 @@ are wording, counting or scope. This addendum records each one with the check th
 | # | Finding | What changed | Where | Verified by |
 |---|---|---|---|---|
 | B1 | The mineral oil reallocation was called "necessary" in the abstract and the README while §5.3 says "not necessary" | Abstract and README now say "convenient but not necessary"; §5.2's heading and §5.3's sentence carry the same wording | `paper/ahv13_paper.md` abstract and §5.2–§5.3; `README.md` "What it finds" | `grep -n "necessary"` shows no contradiction; §5.3 states why the summary says convenient |
-| B2 | Three page counts: 22 (README header), 67 (README layout), 48 (RESPONSE 5.3) | All three now say 69, the count the build prints | `README.md` lines 10 and 38; `RESPONSE.md` §5.3 | `code/build_paper.py` prints 69 pages; `grep -n "pages"` returns 68 only |
+| B2 | Three page counts: 22 (README header), 67 (README layout), 48 (RESPONSE 5.3) | All three now say 69, the count the build prints | `README.md` lines 10 and 38; `RESPONSE.md` §5.3 | `code/build_paper.py` prints 69 pages; `grep -n "pages"` returns 69 only |
 | B3 | Three figure counts: 3 (README), 14 (RESPONSE 5.1/5.3), 15 (RESPONSE 6.1) | The paper embeds 16 figures (`fig1`–`fig16` in `figures/`); README and RESPONSE now say 16, and the README distinguishes the three it shows from the sixteen in the paper | `README.md` layout block; `RESPONSE.md` §5.3 | `ls figures/` lists fig1–fig16; the paper has 16 `![` references |
 | B4 | The README's MEB values mix columns of Table 2 (best, base, best) | A footnote states the column each value comes from and that §5.4 repeats the comparison at the required wedge and the true base, with the same ranking | `README.md`, under the results table | Footnote present; §5.4 carries the three-rankings sentence |
 | B5 | §5.2 quoted a "requirement" of CHF 8.0–8.6 bn against a Table 1 range of 6.95–8.82 | §5.2 now quotes the CHF 7.9–8.8 bn range and cites Table 1 | `paper/ahv13_paper.md` §5.2 | Range matches the mixes that include the reallocation; §3.5.1 uses the same range |
-| B6 | §3.5.1 said the decomposition "matches R* = 8.0" while lying outside 8.0 | §3.5.1 now says it lies at the lower edge of the 7.9–8.8 bn range and *brackets* R* = 8.0 | `paper/ahv13_paper.md` §3.5.1 | Numerically exact: 8.1–8.6 brackets 8.0; the table reference is Table 1 |
+| B6 | §3.5.1 said the decomposition "matches R* = 8.0" while lying outside 8.0 | §3.5.1 now says the decomposition sits just above R* ≈ 7.0 bn (2025-equivalent, CHF 8.0 bn in 2035 prices); the two units are named explicitly so that the 8.1–8.6 bn sum is not read as a contradiction of the 7.0 bn requirement | `paper/ahv13_paper.md` §3.5.1 | The two numbers are in different units: 8.1–8.6 bn is in 2035 prices, 7.0 bn is the 2025-equivalent requirement; §3.5.1 states both. The table reference is Table 1 |
 | B7 | The paper uses "we" throughout although it has one author | A note under the author line states that the academic plural is used and the paper has a single author | `paper/ahv13_paper.md`, title block | Note visible in the PDF; the choice is recorded here |
 | B8 | §1.1 repeated "The responsible minister" as the subject of two consecutive sentences | The second sentence now reads "In the same statement the situation was described as serious…" | `paper/ahv13_paper.md` §1.1 | No consecutive sentences share a subject in §1.1 |
 
@@ -1042,3 +1042,79 @@ are wording, counting or scope. This addendum records each one with the check th
 B2, B3, B5 and B6 are numeric in the sense that a *quoted* number changed, but every one of
 them was corrected to the value the model or the build already produced; no estimate, parameter
 or financing result was recomputed.
+
+## Version 6.8 addendum: residual corrections C2, C4, C5, D1–D3
+
+The review of 2 December 2026 left six findings. Three were real and are fixed; **two were
+already satisfied in the file the review names, and one proposed a cause that is false.** Both
+kinds are recorded, because a correction log that silently drops the findings it disagrees with is
+worth less than no log. No model parameter, econometric specification or financing number was
+changed.
+
+| # | Finding | What changed | Where | Verified by |
+|---|---|---|---|---|
+| D1 | RESPONSE 6.7 described §3.5.1 as putting the 8.1–8.6 bn sum on both sides of R* = 8.0, which it does not | The B6 row now says the decomposition sits *just above* R* ≈ 7.0 bn (2025-equivalent, CHF 8.0 bn in 2035 prices), and states that the two units are what prevent the 8.1–8.6 bn sum from reading as a contradiction | `RESPONSE.md` §6.7, row B6 — two cells | a grep for the removed verb (the one meaning "to enclose on both sides") returns **no hits**; the corrected row is quoted below |
+| D3 | The verification note claimed `grep -n "pages"` returns 68 | Now says 69, the count the build prints | `RESPONSE.md` §6.7, row B2, last cell | the earlier page count now returns no match and the corrected one returns exactly one; `build_paper.py` prints `69 pages`; the PDF contains 69 `/Type /Page` objects |
+| C5 | No blank line before §5.11 | **Already present.** The file has one, and a scan finds **zero** headings anywhere in the paper not preceded by a blank line | `paper/ahv13_paper.md:998` (heading at 999) | `grep -B1 "^### 5.11"` shows the blank line. The generator now enforces it: `check_heading_spacing()` in `code/build_paper.py` aborts the build, proved by deleting the blank line (exit 1) and restoring it (exit 0) |
+| C2/D2 | The note to Table 3 explained the calibration but not why M2 and M8 raise different revenue at equal incidence | The note now carries a second paragraph with the actual mechanism; see below, the proposed explanation was **inverted** | `paper/ahv13_paper.md` §5.5, note to Table 3 | The two bases are read off the model: wealth tax CHF 1,747 bn at 0.449 % against capital levy CHF 227 bn at 2.561 %, both −0.954 % EV, revenues 7.85 and 5.82 bn |
+| C4 | Figures were said to run out of order, with Figure 15 in §5.11 | **Already in order.** The references appear 1,2,…,16 with no violation; Figure 15 is in Appendix K at line 2661, after Figures 7–11 in §6.5–§7.4 | `paper/ahv13_paper.md` | All 16 referenced figures enumerated in file order. `check_figure_order()` in `code/build_paper.py` now aborts on any out-of-order reference, proved by swapping 10 and 11 (exit 1) |
+| AP6 | Headline numbers could not be reconciled against `out/tables.json` | `code/check_consistency.py` extended with the three claims the review named and the checker lacked: the narrower 7.9–8.8 bn range, and the two R\* units | `code/check_consistency.py` | **35 of 35 claims ok.** Table below |
+
+### The proposed cause for Table 3 was backwards
+
+The brief for C2/D2 proposed explaining the revenue gap by "the capital levy's base is larger than
+the wealth tax's". It is not. Read off the model's own revenue function
+(`code/model.py:334–338`):
+
+| Mix | Instrument | Effective rate | Implied base | Revenue 2025 | EV |
+|---|---|---:|---:|---:|---:|
+| M2 | wealth tax on the 26 % of wealth above CHF 5 m | 0.449 % | **CHF 1,747 bn** | 7.85 bn | −0.9541 % |
+| M8 | capital levy on household capital income | 2.561 % | **CHF 227 bn** | 5.82 bn | −0.9547 % |
+
+The wealth tax reaches a base **7.7 times larger**, so it raises *more* revenue at a *lower* rate
+while delivering the same percentage burden. Written the other way round the note would have
+asserted a falsehood: the mix with the larger base would have been described as the one with the
+smaller. The note now states the correct direction and the arithmetic that produces it.
+
+### AP6: the headline numbers against `out/tables.json`
+
+| Number | Paper location | `tables.json` | Status |
+|---|---|---|---|
+| 8.2 / 9.4 / 10.9 % | §5.1, README | 8.228 / 9.408 / 10.878 | ok |
+| 551 bn | §5.1, README | 550.82 | ok |
+| 2039 | §5.1, README | 2039 | ok |
+| 7–9 bn (2035 requirement) | §6.2, README | [6.950, 8.824] | ok |
+| **7.9–8.8 bn** (2035, mixes with reallocation) | §3.5.1, §5.2 | [7.875, 8.824] | ok — *newly checked* |
+| 2.5–3.0 bn (no automation) | §5.2, README | [2.520, 3.016] | ok |
+| 2.0 bn, 2 %/yr, 23–26 % | §5.2, README | 2.034 bn, 2 %, [23.05, 25.83] | ok |
+| MEB 0.15 / 0.04 / 0.56 / 10 / 6.7 / 16 | §5.3, README | 0.153 / 0.041 / 0.556 / 10 / 6.667 / 16.36 | ok |
+| MEB at required wedge, true base | §5.4 | 0.167 / 0.056 / 1.045 / 0.021 / 0.043 / 1.045 | ok |
+| 0.5–1.5 % of lifetime resources | §5.6, README | [0.611, 1.499] | ok |
+| **R\* 7.0 bn (2025-equivalent)** | §3.5.1 | 6.825 | ok — *newly checked* |
+| **R\* 8.0 bn (2035 prices)** | §3.5.1 | 7.989 | ok — *newly checked* |
+
+Nothing in the table is marked "not checked". The three newly checked rows are the ones the
+review named as unverifiable; they are now part of the build, so a future edit that reintroduces
+the unit confusion fails the build rather than a review.
+
+### What each finding was
+
+- **Documentation:** D1, D3. Wording and a digit.
+- **Explanation:** C2/D2. The note was incomplete and the supplied reason was inverted; the model
+  was not at fault.
+- **Craft:** C5. Already satisfied in the source; the substantive change is that the build now
+  refuses to let it regress.
+- **Verification:** C4 and AP6. Neither number changed. What changed is that the ordering and the
+  headline set are now checked by the build rather than asserted in prose, which is why C4 joins
+  C5 as "already correct, now enforced".
+
+### Build state
+
+`code/build_paper.py` exits 0, prints `69 pages`, and runs the consistency check to 35/35 before
+writing the PDF. Two structural checks were added and both were proved to fire by deliberately
+breaking the paper and restoring it:
+
+| Check | Function | Negative test |
+|---|---|---|
+| A heading must follow a blank line | `check_heading_spacing()` | blank line deleted → exit 1, restored → exit 0 |
+| Figure numbers must run 1…n in file order | `check_figure_order()` | figures 10 and 11 swapped → exit 1, restored → exit 0 |

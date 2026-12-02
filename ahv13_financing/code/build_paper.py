@@ -461,10 +461,65 @@ def theorem_of(line: str):
     return m.group(1).lower(), int(m.group(2)), m.group(3), m.group(4)
 
 
+def check_heading_spacing(lines: list[str], md_path: str) -> None:
+    """Abort if a heading is not separated from the preceding text by a blank line.
+
+    Markdown tolerates it and most renderers recover, which is exactly why it survives: the defect
+    is invisible until a table or a paragraph swallows the heading. The build is the only place
+    that sees the whole file, so it is the right place to refuse.
+    """
+    problems = []
+    for index, line in enumerate(lines):
+        if index == 0 or not line.startswith("#"):
+            continue
+        if lines[index - 1].strip() != "":
+            problems.append((index + 1, line[:72]))
+    if problems:
+        for number, text in problems:
+            print("%s:%d: heading is not preceded by a blank line: %s"
+                  % (md_path, number, text), file=sys.stderr)
+        raise SystemExit(
+            "%d heading(s) in %s are not separated from the preceding text by a blank line"
+            % (len(problems), md_path))
+
+
+def check_figure_order(lines: list[str], md_path: str) -> None:
+    """Abort unless figure numbers run 1, 2, 3, ... in order of first appearance.
+
+    The rule the response document states. It is easy to break by moving a figure between
+    sections, and the breakage is invisible in the PDF -- the numbers simply appear out of
+    sequence and a reader turns back a chapter to find Figure 6. Appendix figures continue the
+    main sequence rather than restarting it, so an appendix figure placed after the main text
+    is in order by construction.
+    """
+    pattern = re.compile(r"!\[Figure\s+([0-9]+)")
+    seen = []
+    for index, line in enumerate(lines):
+        for match in pattern.finditer(line):
+            seen.append((index + 1, int(match.group(1))))
+    if not seen:
+        raise SystemExit("no figure references found in %s" % md_path)
+
+    problems = []
+    expected = 1
+    for line_number, number in seen:
+        if number != expected:
+            problems.append((line_number, number, expected))
+        expected = max(expected, number) + 1
+    if problems:
+        for line_number, number, wanted in problems:
+            print("%s:%d: figure %d appears where figure %d was expected"
+                  % (md_path, line_number, number, wanted), file=sys.stderr)
+        raise SystemExit(
+            "%d figure reference(s) in %s are out of order" % (len(problems), md_path))
+
+
 def convert(md_path: str) -> tuple[str, str]:
     with open(md_path, encoding="utf-8") as f:
         raw = f.read()
     lines = raw.split("\n")
+    check_heading_spacing(lines, md_path)
+    check_figure_order(lines, md_path)
 
     body: list[str] = []
     abstract: list[str] = []
