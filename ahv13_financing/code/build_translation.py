@@ -294,7 +294,10 @@ def install_figure_path() -> None:
     original = bp.figure_env
 
     def relocated(key: str, caption: str) -> str:
-        return original(key, caption).replace("../figures/", "../../figures/")
+        # The figures live in ahv13_financing/figures/.  The English build writes
+        # its .tex into paper/, so it needs one level up; the translations write
+        # into paper/translations/<lang>/, two levels deeper, so three.
+        return original(key, caption).replace("../figures/", "../../../figures/")
 
     bp.figure_env = relocated
 

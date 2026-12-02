@@ -74,6 +74,13 @@ Two things are specific to the translations and are checked rather than assumed:
   texts need review by a native speaker with the relevant legal and statistical
   vocabulary before they are circulated. The numbers, the structure and the
   argument are preserved; the register is not guaranteed.
+- **Figure artwork is shared with the English edition, so its axis labels and
+  legends are still in English.** The captions are translated (`Abbildung 1:`,
+  `Слика 1:`) and the figures are the same sixteen PNGs, because a chart of CHF
+  billions is the same chart in every edition. Translating the labels inside the
+  charts means translating the label strings in `code/figures*.py` and generating
+  a per-language figure directory; that is a separate job and it is not done.
+  A reader of the German PDF therefore sees German prose around English charts.
 
 ## Status
 
@@ -85,24 +92,34 @@ Two things are specific to the translations and are checked rather than assumed:
 | §1 Introduction (incl. Table of instruments) | done | done |
 | §2 Institutional and legal architecture | done | done |
 | §3 The analytical framework (9 numbered equations) | done | done |
-| §4–§11 | pending | pending |
+| §4 Calibration | done | done |
+| §5.1–§5.4 (Figures 1–2, Tables 1–2) | done | done |
+| §5.5–§5.11 | pending | pending |
+| §6–§11 | pending | pending |
 | References heading | pending | pending |
 | Appendix A–O | pending | pending |
 
-Current size: German 7,142 words / 15 pages, Serbian 6,813 words / 14 pages; both
+Current size: German 9,634 words / 20 pages, Serbian 9,189 words / 19 pages; both
 report zero overfull boxes. The English source is 37,538 words of body text, so
-roughly 30,500 words per language remain. Batches are translated in order, and
+roughly 27,500 words per language remain. Batches are translated in order, and
 each batch is rebuilt and checked against the English source before the next one
 starts.
 
-Two typographic accommodations were needed once §3 arrived, both recorded in
-`code/build_translation.py`:
+## Typographic accommodations
+
+These are recorded in `code/build_translation.py` and in the two Markdown files:
 
 - **Headings are set ragged-right.** Without hyphenation a long heading has no
   break points, so a justified heading stretches its word spaces until it reads
   as spaced-out letters. Visible in the Serbian section titles before the fix.
-- **One soft hyphen in the German §3.4 table.** `Kapitaleinkommensabgabe` is 25
-  letters and 2.6 pt too wide for its column; U+00AD between `Kapital` and
-  `einkommens` gives TeX a break point, and the rendered label breaks as
-  `Kapitaleinkommens-` / `abgabe`. It is the only hand-inserted break in the two
-  editions, and it is invisible when the column is wide enough.
+- **Soft hyphens in a few German table cells.** `Kapitaleinkommensabgabe` and
+  `Finanztransaktionssteuer` are 25 and 24 letters and do not fit their columns;
+  U+00AD gives TeX a break point, and the labels break as
+  `Kapitaleinkommens-` / `abgabe` and `Finanz-` / `transaktions-` / `steuer`.
+  They are invisible when the column is wide enough.
+- **One header renamed for width.** Table 1's scale column is headed `Skala`
+  rather than `Umfang` because `Umfang` is 4.3 pt too wide for a 1 cm column.
+- **Figure paths differ.** The English build writes into `paper/` and refers to
+  `../figures/`; the translations write into `paper/translations/<lang>/` and
+  refer to `../../../figures/`. The relabelling is done in
+  `build_translation.install_figure_path`, not in the Markdown.

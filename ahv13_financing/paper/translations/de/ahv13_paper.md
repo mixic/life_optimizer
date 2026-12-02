@@ -67,8 +67,8 @@ Die Kandidateninstrumente sind jene, die in den letzten zehn Jahren in der Schwe
 | Umwidmung der Mineralölsteuer | Umleitung des Teils der Steuer, der heute in die allgemeine Bundeskasse fliesst (rund 40 Prozent), an die AHV | Art. 86 BV bindet die Erträge an die Strassenverkehrsaufgaben; eine Verfassungsänderung ist erforderlich |
 | Bundesvermögensteuer | Progressive Jahresabgabe auf hohe Nettovermögen, etwa mit einem Freibetrag von 5 Mio. CHF und einem Satz von 0,33 Prozent | Kantonale Kompetenz; bürgerliche Opposition |
 | Bundeserbschaftsteuer | Abgabe auf grosse Nachlässe und Schenkungen, mit einem der AHV zugewiesenen Anteil | 2015 mit 71 Prozent Nein abgelehnt; vom Bundesrat abgelehnt |
-| Finanztransaktionssteuer | Abgabe auf Wertschriften- und Devisentransaktionen | Vom Bundesrat wegen Verzerrung und Verlust an Standortattraktivität als für die AHV-Finanzierung ungeeignet beurteilt |
-| Kapitaleinkommens- und Automatisierungsabgabe | Besteuerung des durch Automatisierung erzeugten Kapitaleinkommens statt der Maschine selbst | Eine „Robotersteuer“ wurde 2018 als undurchführbar und technologiediskriminierend abgelehnt; eine wohnsitzbasierte Kapitaleinkommensabgabe ist die kohärente Alternative |
+| Finanz­transaktions­steuer | Abgabe auf Wertschriften- und Devisentransaktionen | Vom Bundesrat wegen Verzerrung und Verlust an Standortattraktivität als für die AHV-Finanzierung ungeeignet beurteilt |
+| Kapitaleinkommens- und Automatisierungsabgabe | Besteuerung des durch Automatisierung erzeugten Kapitaleinkommens statt der Maschine selbst | Eine „Robotersteuer“ wurde 2018 als undurchführbar und technologiediskriminierend abgelehnt; eine wohnsitzbasierte Kapital­einkommens­abgabe ist die kohärente Alternative |
 | Umgestaltung des Bundesbeitrags | Anhebung des Bundesanteils über 20,2 Prozent hinaus, finanziert durch Umverteilung bestehender Einnahmen | Erfordert Ausgabenkürzungen an anderer Stelle oder eine allgemeine Steuererhöhung |
 
 ### 1.3 Die Rückkopplung zwischen Automatisierung und Finanzierung
@@ -208,7 +208,7 @@ Jedes Instrument ist durch eine Basis, einen gesetzlichen Satz und einen Ertrag 
 | Bundesvermögensteuer | 26 % eines Volksvermögens von 4.900 Mrd. CHF | 0,33 % | 4,20 |
 | Bundeserbschaftsteuer | 45 % der Nachlässe | 10 % | 3,00 |
 | Kapital­einkommens­abgabe | 75 % von $\alpha Y$ | 1,0 Prozent | 2,23 |
-| Finanztransaktionssteuer | Wertschriftenumsatz | Referenzsatz | 2,00 (max. ≈ 2,8) |
+| Finanz­transaktions­steuer | Wertschriftenumsatz | Referenzsatz | 2,00 (max. ≈ 2,8) |
 | Bundesbeitrag | allgemeiner Haushalt | 3 Mrd. CHF | 3,00 |
 
 **Die Basis ist enger als die des Modells.** Ansprüche aus der beruflichen Vorsorge (2. Säule) und gebundene Vorsorgekonten (3a) liegen ausserhalb der Basis der kantonalen Vermögensteuern und sind keine Kapitaleinkommen der Haushalte, und zusammen sind sie etwa 28 Prozent des gemessenen Haushaltsvermögens. Anhang L bepreist die Freistellung: Sie verbraucht den verbleibenden politischen Spielraum der Vermögensteuer und verschiebt die Last vom Rentnerhaushalt weg.
@@ -276,3 +276,112 @@ Die Nicht-Belastungs-Restriktion muss aus demselben Grund umgeschrieben werden. 
 $$\Delta EV_h(x, R) \le 0 \quad \forall h \in \mathcal{H}_{\text{workers}} \cup \mathcal{H}_{\text{families}},$$
 
 und die substanzielle Frage ist, ob diese zeitliche Verschiebung eine Last ist. Sie ist es, insofern die Lebenszeitfreizeit fällt. Sie mag es nicht sein, insofern die Rente je Beitragsjahr steigt und der Aufschub an der Marge für jene freiwillig ist, die erwerbstätig bleiben. Das Modell löst die Zweideutigkeit, indem es $\Delta EV_h(R)$ für die beiden Gruppen getrennt berichtet, und die Antwort, die es gibt, steht in Abschnitt 5.7.
+
+---
+
+## 4. Kalibrierung der fiskalischen, demografischen und verhaltensbezogenen Blöcke
+
+Die Kalibrierung hat drei Schichten. Die fiskalische Schicht ist wörtlich aus der offiziellen Projektion übernommen. Die demografische Schicht ist eine parametrische Projektion, kalibriert darauf, den Altersquotientenpfad zu reproduzieren, der sich aus der offiziellen Ausgabenquote ergibt. Die verhaltensbezogene Schicht ist Standard und wird vollständig in Anhang B berichtet.
+
+| Parameter | Wert | Quelle / Begründung |
+|---|---|---|
+| AHV-Lohnsumme 2025 | 454,5 Mrd. CHF | BSV: Ausgaben ÷ Ausgabenquote |
+| Beitragssatz | 8,65 % effektiv | BSV, Rechnung 2024 |
+| Bundesbeitrag | 20,2 % der Ausgaben | Art. 112 BV, AHV 21 |
+| Fonds, Ende 2025 | 59,1 Mrd. CHF | BSV (48,8 netto nach IV-Forderungen) |
+| Renten | 30,0 Tsd. CHF pro Rentner | BSV-Ausgaben ÷ Bevölkerung 65+ |
+| Realzins | 3,0 % | Weltzins, kleine offene Volkswirtschaft |
+| Diskontsatz für G0 | 2,0 % | reale Bundesreferenz, Sensitivität 1–3 % |
+| CRRA | 2,0 | Standard |
+| Frisch-Elastizität | 0,40 | Mittelpunkt der Mikroschätzungen |
+| Kapitalquote | 0,40 → 0,50 | Automatisierungsszenario |
+| Diskontfaktor | 0,99 pro Jahr | reine Zeitpräferenz 1 % |
+| Erbschaftsgewicht | 0,50 | kalibriert auf ein Vermögens-Einkommens-Verhältnis von ≈2,4 |
+
+Der Altersquotient des Modells steigt von 0,35 im Jahr 2025 auf einen Höchststand von 0,47 Mitte der 2030er Jahre und sinkt nach 2040 auf etwa 0,39. Dieses Profil ist flacher und früher als das BFS-Szenario A-00-2025 (das um 2050 nahe 0,50 gipfelt); es ist eine bewusste Vereinfachung, und es ist die einzige Stelle, an der der demografische Block von der offiziellen Projektion abweicht. Weil die Ausgaben exogen aus dem BSV-Pfad übernommen werden, wirkt sich der flachere Altersquotient nicht auf die fiskalischen Ergebnisse aus; er wirkt nur auf die Rente pro Rentner im Haushaltsblock. Die Lohnsumme des Modells reproduziert die offizielle Reihe in der Referenz exakt (454,5 Mrd. CHF im Jahr 2025).
+
+---
+
+## 5. Quantitative Ergebnisse unter Sicherheit
+
+### 5.1 Die Referenz: Solvenz durch den Beitragssatz erkauft
+
+Der Status quo ist *nicht* zahlungsunfähig. Wenn der Beitragssatz jedes Jahr so angepasst werden darf, dass das Umlageergebnis ausgeglichen ist, steigt er von 8,2 Prozent der Lohnsumme im Jahr 2025 auf 9,4 Prozent im Jahr 2035 und 10,9 Prozent im Jahr 2075 (ein Anstieg um 1,2 Punkte innerhalb eines Jahrzehnts und um 2,7 Punkte innerhalb von fünfzig Jahren), und der Fonds verletzt nie das gesetzliche Minimum ($G_0 = -59$ Mrd., minimale Reservequote 1,03). Das ist die ehrliche Fassung der „Nachhaltigkeits“-Referenz: Das System lässt sich solvent halten, aber nur, indem man die Anpassung auf den Beitragssatz verlagert, was genau das ist, was die Nicht-Belastungs-Restriktion verbietet.
+
+Wird der Satz stattdessen eingefroren, ergibt sich die Arithmetik, die das BSV berichtet, in verlängerter Form. Mit $\tau$ festgehalten bei 8,65 Prozent:
+
+- der Fonds ist **2039** erschöpft;
+- die minimale Reservequote fällt auf **−3,7** (das heisst, der Fonds ist tief im Defizit);
+- der Barwert der ungedeckten Lücke ist **$G_0 = 551$ Mrd.** bei einem Realzins von 2 Prozent.
+
+Die so definierten 551 Mrd. CHF sind die Grösse, welche jede zulässige Instrumentenmischung beseitigen muss. Es ist eine Grösse von August 2025; die Revision derselben Projektion vom Juli 2026 erhöht sie um 6,7 Mrd. CHF und den erforderlichen Finanzierungsbedarf um 0,08 Mrd. CHF bei einem erneuten Lauf des Modells, und Anhang J berichtet das Delta und warum das Papier an der älteren Referenz festhält. Sie ist im Verhältnis zum jährlichen Strom gross, weil sie eine *dauerhafte und wachsende* Unterdeckung kapitalisiert: rund 5 Mrd. CHF im Jahr 2035, steigend auf 17 Mrd. CHF (real) bis 2075 unter Automatisierung, und das Verhältnis der Lücke zum BIP fällt nie.
+
+![Figure 1](../figures/fig1_fund_and_tau.png)
+
+**Figure 1.** (a) AHV-Fonds unter dem geschlossenen Status quo, unter einem eingefrorenen Beitragssatz und unter drei machbaren Mischungen. (b) Der Beitragssatz, der erforderlich ist, um das Umlageergebnis auszugleichen, 2025–2075.
+
+### 5.2 Die Umwidmung der Mineralölsteuer: bequem, nicht notwendig, abschmelzend und unzureichend
+
+Die Umleitung der vollen 40 Prozent der Mineralölsteuer, die heute in den allgemeinen Haushalt fliessen, erbringt **2,03 Mrd. CHF im Jahr 2025**, abnehmend um 2 Prozent pro Jahr, während die Treibstoffbasis mit der Elektrifizierung erodiert, auf 1,96 Mrd. CHF im Jahr 2035. Gegen einen Bedarf von 7,9–8,8 Mrd. CHF zu Preisen von 2035 (Tabelle 1; Abschnitt 3.5.1) — äquivalent zum Bedarf von 7,0 Mrd. CHF aus Abschnitt 6.2 auf dem Lohnniveau von 2025 — deckt das **23–26 Prozent**. Die reine Mineralölmischung (M1) ist daher unter dem Automatisierungsszenario nicht machbar ($G_0 = +476$ Mrd.) und auch ohne Automatisierung nicht machbar ($G_0 = +104$ Mrd.).
+
+Das ist das erste substanzielle Ergebnis des Papiers, und es ist robust gegenüber der Parametrisierung: Selbst wenn das verfassungsrechtliche Hindernis morgen verschwände und der gesamte nicht zweckgebundene Anteil umgeleitet würde, finanziert das Instrument ein Viertel des Problems, und es tut das mit einer Basis, die schrumpft. Der Grund ist strukturell und nicht parametrisch. Die Mineralölsteuer ist eine Steuer auf einen *Fahrzeugbestand und einen Kilometerfluss*, und beide werden elektrifiziert und dekarbonisiert; die AHV-Verpflichtung ist an die Löhne indexiert und von der Zahl der Rentner getrieben. Eine sinkende Basis kann eine steigende Verpflichtung nicht finanzieren, ausser vorübergehend.
+
+Ein Zuschlag auf den Mineralölsatz (M9) macht es nicht besser: Bei einer Satzerhöhung um 20 Prozent erbringt er rund 0,84 Mrd. CHF netto nach Nachfragereaktion, und bei höheren Sätzen kippt die Laffer-Kurve lange bevor sich die Lücke schliesst ($G_0 = +357$ Mrd. im Optimum).
+
+### 5.3 Die Menge der zulässigen Finanzierungsmischungen
+
+Sechs Mischungen erfüllen beide Restriktionen. Tabelle 1 berichtet den Umfang $\lambda$ (Vielfache des Referenzsatzes), die implizierten gesetzlichen Sätze, den erforderlichen Finanzierungsbedarf und die resultierende Nachhaltigkeitslücke.
+
+**Table 1. Machbare Finanzierungsmischungen (Automatisierungsszenario)**
+
+| Mix | Instrumente | Skala | Implizierte Sätze | Ertrag 2025 | Ertrag 2035 | $G_0$ |
+|---|---|---|---|---|---|---|
+| M2 | Mineralöl + Vermögen | 1,36 | Vermögen 0,45 % | 7,85 | 8,82 | −49 |
+| M3 | Mineralöl + Erbschaft | 1,73 | Erbschaft 17,3 % | 7,31 | 8,18 | 0 |
+| M4 | Mineralöl + Kapitalabgabe | 2,18 | Kapital 2,18 % | 6,98 | 7,87 | −41 |
+| M6 | Mineralöl + Bund | 1,73 | +5,18 Mrd. CHF | 7,31 | 8,18 | 0 |
+| M7 | Mineralöl + gemischt | 1,69 | Vermögen 0,19 %, Erbschaft 5,6 %, Kapital 0,56 % | 7,44 | 8,35 | −30 |
+| M8 | nur Kapital | 2,56 | Kapital 2,56 % | 5,82 | 6,95 | −57 |
+
+![Figure 2](../figures/fig2_incidence_revenue.png)
+
+**Figure 2.** (a) Lebenszeitinzidenz von drei machbaren Mischungen, gemessen als äquivalente Variation gegenüber dem geschlossenen Status quo. (b) Erforderlicher Ertrag 2025 und 2035, um beide Restriktionen zu erfüllen.
+
+Vier Beobachtungen folgen.
+
+*Erstens sind die erforderlichen Sätze politisch lesbar.* Die Vermögensteuer braucht 0,45 Prozent statt der 0,33 Prozent, die in der öffentlichen Debatte vorgeschlagen wurden; die Erbschaftsteuer braucht 17,3 Prozent, nahe den 20 Prozent der 2015 mit 71 Prozent Nein abgelehnten Initiative; die Kapitalabgabe braucht 2,2 Prozent; der Bundesbeitrag braucht eine Erhöhung um 5,2 Mrd. CHF, etwa die Hälfte des heutigen Bundesbeitrags. Nichts davon liegt ausserhalb des historischen Bereichs Schweizer Vorschläge, und alles davon liegt über dem, was politisch erreichbar war.
+
+*Zweitens ist der Bundesbeitrag (M6) die einzige Mischung, die das Ziel ohne eine neue zweckgebundene Steuer erreicht*, und er ist die mit den tiefsten Effizienzkosten im Haushaltsblock, aber er ist eine buchhalterische Lösung und keine Finanzierungslösung, da die 5,2 Mrd. CHF aus anderen Bundesausgaben gekürzt oder über das allgemeine Steuersystem aufgebracht werden müssen, was genau die Instrumente wieder einführt, welche die Restriktion ausschliesst.
+
+*Drittens ist das gemischte Instrument (M7) das am wenigsten invasive*: Es schliesst die Lücke mit einer Vermögensteuer von 0,19 Prozent, einer Erbschaftsteuer von 5,6 Prozent und einer Kapitalabgabe von 0,56 Prozent. Die Diversifikation über Basen ist gerade deshalb wertvoll, weil jede Basis politisch rationiert ist; die Mischung nutzt aus, dass die politischen Obergrenzen auf unterschiedlichen Niveaus binden.
+
+*Viertens ist die kapitalreine Mischung (M8) ohne das Mineralölinstrument machbar*, mit 2,56 statt 2,18 Prozent. Das zählt, weil es zeigt, dass die Umwidmung der Mineralölsteuer für die Machbarkeit nicht *notwendig* ist: Sie ist lediglich bequem, weshalb Abstract und Übersichtstabelle bequem statt notwendig sagen. Das Korollar ist, dass das verfassungsrechtliche Hindernis von Art. 86 für sich genommen nicht entscheidend ist.
+
+### 5.4 Die marginale Zusatzlast der zulässigen Instrumente
+
+Tabelle 2 berichtet die marginale Zusatzlast je Franken Ertrag, unter Verwendung der Harberger-Näherung $\text{MEB} = \tfrac12\,\varepsilon\, t/(1-t)$ mit den Elastizitäten des Haushaltsblocks und den effektiven Keilen auf jeder Basis. Die Zahlen sind bewusst konservativ und schliessen Vermeidung und Standortverlagerung aus, die wir unten diskutieren.
+
+**Table 2. Marginale Zusatzlast**
+
+| Instrument | Effektiver Keil | MEB, bester | MEB, Basis | MEB, schlechtester |
+|---|---|---|---|---|
+| Kapital­einkommens­abgabe | 2,0 % | 0,0015 | 0,0019 | 0,0028 |
+| Vermögensteuer | 0,33 % | 0,0004 | 0,0004 | 0,0004 |
+| Erbschaftsteuer | 10,0 % | 0,0056 | 0,0167 | 0,0389 |
+| Finanz­transaktions­steuer | 10,0 % | 0,067 | 0,067 | 0,067 |
+| Mineralölzuschlag | 20,0 % | 0,100 | 0,100 | 0,100 |
+| Umwidmung der Mineralölsteuer | n. a. | ≈0 | ≈0 | ≈0 |
+| Lohnbeitrag | 45,0 % | 0,164 | 0,164 | 0,164 |
+| Bundesbeitrag | n. a. | 0 | 0 | 0 |
+
+*Anmerkung*: Das Band fügt den Elastizitäten der mobilen Basen eine Standortverlagerungs-Semiellastizität von 0 im besten Fall, 2 im Basisfall und 6 im schlechtesten hinzu, angewandt auf den Satz und nicht auf die Elastizität. Immobile Basen sind nicht betroffen, weshalb die Konsum- und Arbeitsinstrumente kein Band haben. Die Umwidmung hat keine eigene Zusatzlast, weil sie keine neue Last schafft; ihre Kosten sind die Opportunitätskosten für den Bundeshaushalt (Abschnitt 9.3).
+
+**Der Keil in Tabelle 2 ist eine Referenz, und die Rangfolge hängt nicht von ihm ab.** Die Tabelle wertet die Harberger-Formel bei einem Referenzkeil je Instrument aus — 2 Prozent auf Kapitaleinkommen, 0,33 Prozent auf Vermögen, 10 Prozent auf Nachlässe —, weil das die Sätze sind, zu denen die Instrumente vorgeschlagen wurden. Die zulässigen Mischungen verlangen höhere Sätze, und die Zusatzlast steigt mit dem Keil, sodass die Grössenordnungen der Tabelle nicht die Grössenordnungen sind, welche die Sätze von Tabelle 1 erzeugen würden. Wertet man jedes Instrument zu dem Satz aus, den seine eigene Mischung verlangt (2,2 Prozent, 0,45 Prozent, 17,3 Prozent), ergeben sich **0,17, 0,06 und 1,05 Prozent** je Franken Ertrag statt 0,15, 0,04 und 0,56: Die Niveaus steigen, um zwischen einem Zehntel und den Faktor 1,9, und die Rangfolge ist unverändert — Vermögen unter Kapital unter Erbschaft, vor und nach der Skalierung. Das ist eine numerische Eigenschaft der Kalibrierung und kein Theorem, daher setzt das Programm sie nicht voraus: `code/finalize.py` berechnet beide Rangfolgen und hält fest, ob sie übereinstimmen, und der Build schlägt fehl, wenn sie es nicht tun. Wer eine einzige Zahl will, sollte Tabelle 2 als Vergleich zu gemeinsamen Referenzsätzen lesen und diesen Absatz als denselben Vergleich zu den Sätzen, mit denen der Plan konfrontiert wäre; das Papier berichtet beides, und die Rangfolge ist in beidem dieselbe.
+
+**Die Basis ist kleiner als die Volkswirtschaftliche Gesamtrechnung, und auch das wird bepreist.** Der Vermögensbestand des Modells ist 1,8 Billionen CHF gegenüber 4,9 Billionen CHF in der Gesamtrechnung (Abschnitt 10), sodass der effektive Satz, der einen gegebenen Ertrag erbringt, um das Verhältnis der beiden höher liegt — um den Faktor 2,7 für Vermögen, 3,9 für Kapitaleinkommen der Haushalte und 1 für Nachlässe, die nicht unterschätzt werden. Die Skalierung bläht das *Niveau* der Zusatzlast auf, weil sie über $t^2$ in die Harberger-Formel eingeht, während die Basis nur linear fällt, aber sie ändert die Rangfolge hier nicht: Deflationiert man jede Last um ihren eigenen Skalierungsfaktor, ergeben sich **0,02, 0,04 und 1,05 Prozent** für Vermögen, Kapital und Erbschaft, dieselbe Ordnung wie im unskalierten Vergleich. Die drei Rangfolgen — Referenzkeil, erforderlicher Keil und wahre Basis — werden alle in `code/finalize.py` berechnet, und der Build schlägt fehl, wenn sie nicht übereinstimmen.
+
+Die Rangfolge übersteht das Band, aber die Abstände darin verengen sich. Die kapitalbasierten Instrumente bleiben unter jeder Annahme eine Grössenordnung unter den Konsum- und Arbeitsinstrumenten, und untereinander ist die Ordnung stabil: Die Kapitaleinkommensabgabe kostet zwischen 0,0015 und 0,0028 je Franken, die Vermögensteuer zwischen 0,0004 und 0,0004 und die Erbschaftsteuer zwischen 0,0056 und 0,0389, wobei die letzte das Instrument ist, dessen Vorteil am empfindlichsten auf Mobilität reagiert, weil ihr Satz der höchste ist. Die Rangfolge wird von zwei strukturellen Tatsachen getrieben. Kapitalbasierte Instrumente sind effizient, weil ihre Basen im Verhältnis zum erforderlichen Ertrag gross sind: Dieselben 7 Mrd. CHF sind ein Satz von 0,55 Prozent auf dem Teil des Volksvermögens über 5 Mio. CHF, 3,1 Prozent auf den Kapitaleinkommen der Haushalte und 16 Prozent der Vorsteuer-Treibstoffbasis — ein Ertrag, drei sehr verschiedene Preise. Konsumsteuerartige Instrumente sind ineffizient, weil der erforderliche Satz im Verhältnis zur Basis gross und die Elastizität hoch ist. Und der Lohnbeitrag ist der ineffizienteste von allen, nicht weil sein Satz isoliert hoch wäre, sondern weil er *zu einem bestehenden Keil* von rund 45 Prozent hinzukommt, sodass der marginale Franken an der Marge einer bereits verzerrten Marge besteuert wird.
+
+Die sehr niedrige Zahl der Vermögensteuer (0,0004) ist mit Vorsicht zu lesen. Sie spiegelt die Abwesenheit von Standortverlagerung und Vermeidung im Modell. In einer kleinen offenen Volkswirtschaft mit mobiler Steuerbasis ist die relevante Elastizität nicht die Spar-, sondern die *Verlagerungselastizität*, und die empirische Literatur legt nahe, dass eine Vermögensteuer von 0,33 Prozent auf Vermögen über 5 Mio. CHF erhebliche Kapitalflucht erzeugt. Wir kommen in Abschnitt 10 darauf zurück; die qualitative Rangfolge übersteht das, die Grössenordnung des Vorteils von Vermögen gegenüber Kapitaleinkommen nicht.
+
+**Die Basis wird hier so bepreist, wie der Staat sie vorfinden würde.** Die obigen Zahlen nehmen an, dass jeder Franken der Basis erreichbar ist. Anhang M bepreist die beiden Reibungen, die das verhindern: den Anteil der Kapitaleinkommen, der unversteuerte private Gewinne, einbehaltene Gewinne oder ausländisch ist, und die Elastizität des steuerbaren Einkommens bei den fraglichen Sätzen. Die marginale Zusatzlast der Abgabe steigt von 0,19 auf 0,66 Prozent und die der Vermögensteuer von 0,04 auf 0,14. Beide bleiben eine Grössenordnung unter den Konsum- und Arbeitsinstrumenten, sodass die Rangfolge von Tabelle 2 übersteht; die Niveaus und der Spielraum gegenüber den Obergrenzen nicht.
