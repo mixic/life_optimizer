@@ -4,6 +4,8 @@
 
 **Milan Nikolic** · Independent Researcher · m_nikolic@yahoo.com · Working paper, 30 November 2026
 
+*The academic plural is used throughout; the paper has a single author.*
+
 ---
 
 ## Abstract
@@ -12,7 +14,7 @@ On 29 November 2026 Swiss voters rejected, by 55.2 per cent of the popular vote 
 
 This paper asks a deliberately constrained question: *can the gap be closed without raising wage contributions and without raising VAT, and if so at what efficiency and intergenerational cost?* We build a two-block model (an annual fiscal projection calibrated on the official BSV reference scenario to 2040 and extended to 2140, linked to a sixteen-period overlapping-generations model of a small open economy with endogenous labour supply, bequests and an explicit automation channel) and evaluate six candidate instruments: reallocation of the non-earmarked share of the mineral oil tax, a federal wealth tax, a federal inheritance tax, a levy on household capital income (the economically coherent version of a "robot tax"), a financial transaction tax, and a restructuring of the federal contribution.
 
-Four results carry the argument. First, the mineral oil reallocation is **necessary and structurally insufficient**: at CHF 2.0 billion per year it covers approximately a quarter of the requirement in 2035, while its base erodes at roughly 2 per cent per year with electrification, so that it constitutes a declining annuity set against a rising liability. Second, with endogenous automation the required permanent revenue is **CHF 7–9 billion per year** (about 1 per cent of GDP); without further automation it is **CHF 2.5–3.0 billion**. The automation channel therefore roughly triples the price of the non-burdening constraint, and it does so through the mechanism the paper formalises: a falling labour share lowers the wage sum, forces the contribution rate up, and the higher rate further depresses labour supply. Third, on a Harberger measure the efficiency ranking is unambiguous : a capital-income levy (marginal excess burden 0.15 per cent) and a wealth or inheritance tax (0.04–0.6 per cent) dominate a mineral oil surcharge (10 per cent), a financial transaction tax (6.7 per cent) and a wage-contribution increase (16 per cent). Fourth, the intergenerational incidence of all feasible mixes is *not* neutral: relative to a status quo that back-loads the adjustment onto future cohorts through a contribution rate rising to 10.9 per cent by 2075, every mix that satisfies the sustainability constraint strictly imposes a lifetime loss of 0.5–1.5 per cent of resources, concentrated on cohorts born between 2060 and 2120.
+Four results carry the argument. First, the mineral oil reallocation is **convenient but not necessary, and structurally insufficient**: at CHF 2.0 billion per year it covers approximately a quarter of the requirement in 2035, while its base erodes at roughly 2 per cent per year with electrification, so that it constitutes a declining annuity set against a rising liability. Second, with endogenous automation the required permanent revenue is **CHF 7–9 billion per year** (about 1 per cent of GDP); without further automation it is **CHF 2.5–3.0 billion**. The automation channel therefore roughly triples the price of the non-burdening constraint, and it does so through the mechanism the paper formalises: a falling labour share lowers the wage sum, forces the contribution rate up, and the higher rate further depresses labour supply. Third, on a Harberger measure the efficiency ranking is unambiguous : a capital-income levy (marginal excess burden 0.15 per cent) and a wealth or inheritance tax (0.04–0.6 per cent) dominate a mineral oil surcharge (10 per cent), a financial transaction tax (6.7 per cent) and a wage-contribution increase (16 per cent). Fourth, the intergenerational incidence of all feasible mixes is *not* neutral: relative to a status quo that back-loads the adjustment onto future cohorts through a contribution rate rising to 10.9 per cent by 2075, every mix that satisfies the sustainability constraint strictly imposes a lifetime loss of 0.5–1.5 per cent of resources, concentrated on cohorts born between 2060 and 2120.
 
 We state a formal existence proposition: under assumptions A1–A8 the set of admissible financing mixes satisfying both the non-burdening and the sustainability constraint is non-empty, and it is characterised by a single inequality relating the required permanent revenue to the maximum yield of the capital-based instruments at their political ceilings; when the mineral oil reallocation is capped at its legal maximum and the capital-income levy is capped at 3 per cent, the set is empty in the automation scenario if the inheritance tax is also politically capped at the 2015 proposal level. The intersection of "economically efficient" and "politically feasible" is therefore non-empty but thin, and it hinges on an instrument, the capital-income levy, that has never been on a Swiss ballot.
 
@@ -88,7 +90,7 @@ with a Yes that was a vote about the cost of living rather than about the BVG's 
 rate. The paper keeps the two apart: it treats the structural weaknesses as context and does
 not claim that the vote endorsed a diagnosis of Pillar 2.
 
-The fiscal consequence is immediate and mechanical. The first thirteenth pension is paid in December 2026, to 2.6 million pensioners, at an additional annual cost of just under CHF 4.3 billion, rising to an estimated CHF 5 billion from 2035. The BSV reference scenario of August 2025 has the AHV current balance (the *Umlageergebnis*, which excludes investment returns) turning from a surplus of CHF 2.8 billion in 2024 into a deficit of CHF 1.1 billion in 2026, CHF 1.9 billion in 2030 and CHF 4.2 billion in 2035. The fund, at CHF 59.1 billion at the end of 2025 (of which CHF 10.3 billion are unrecoverable claims on the disability insurance), would cover 60 per cent of annual expenditure in 2035 under the official projection, and 42 per cent net of those claims; the responsible minister described the reserve as covering only half of costs by 2035. The responsible minister described the situation as serious and announced a *Auslegeordnung* for the first quarter of 2027 as a prelude to an "AHV reform 2030" that will consider benefits as well as revenues.
+The fiscal consequence is immediate and mechanical. The first thirteenth pension is paid in December 2026, to 2.6 million pensioners, at an additional annual cost of just under CHF 4.3 billion, rising to an estimated CHF 5 billion from 2035. The BSV reference scenario of August 2025 has the AHV current balance (the *Umlageergebnis*, which excludes investment returns) turning from a surplus of CHF 2.8 billion in 2024 into a deficit of CHF 1.1 billion in 2026, CHF 1.9 billion in 2030 and CHF 4.2 billion in 2035. The fund, at CHF 59.1 billion at the end of 2025 (of which CHF 10.3 billion are unrecoverable claims on the disability insurance), would cover 60 per cent of annual expenditure in 2035 under the official projection, and 42 per cent net of those claims; the responsible minister described the reserve as covering only half of costs by 2035. In the same statement the situation was described as serious, with a *Auslegeordnung* announced for the first quarter of 2027 as a prelude to an "AHV reform 2030" that will consider benefits as well as revenues.
 
 Three reform proposals define the alternatives that the 2027 *Auslegeordnung* will have to
 price, and each avoids the contribution rate through a different margin. The FDP's
@@ -439,9 +441,9 @@ remedies. On the official baseline, in 2035 and at real 2024 prices:
   wage sum, so the financing question is, in the first instance, a question about how that sum
   evolves relative to output.
 
-The three sum to CHF 8.1–8.6 bn, which matches $R^{*} = 8.0$ bn at the 2035 wage level
-(Section 6.2) and lies inside the CHF 7.9–8.8 bn range that the feasible mixes raise
-(Table 4). The decomposition therefore *reconciles* the official number with the model's
+The three sum to CHF 8.1–8.6 bn, which lies at the lower edge of the CHF 7.9–8.8 bn
+range raised by the mixes that include the reallocation (Table 1; the capital-only M8
+needs 6.95) and brackets the $R^{*} = 8.0$ bn that Section 6.2 solves for. The decomposition therefore *reconciles* the official number with the model's
 rather than replacing it, and it makes the ordering visible: the demographic term is the
 largest, the rejected VAT is the second, and automation — the paper's subject — is the
 smallest of the three. The claim that automation "triples" the price is a statement about the
@@ -537,9 +539,9 @@ The CHF 551 billion so defined is the quantity that any admissible instrument mi
 
 **Figure 1.** (a) AHV fund under the closed-loop status quo, under a frozen contribution rate, and under three feasible mixes. (b) The contribution rate required to balance the current account, 2025–2075.
 
-### 5.2 The mineral oil reallocation: necessary, decaying and insufficient
+### 5.2 The mineral oil reallocation: convenient, not necessary, decaying and insufficient
 
-Reallocating the full 40 per cent of the mineral oil tax that currently flows to the general budget yields **CHF 2.03 bn in 2025**, declining at 2 per cent per year as the fuel base erodes with electrification, to CHF 1.96 bn in 2035. Against a requirement of CHF 8.0–8.6 bn in 2035 (Section 3.5.1) this covers **23–26 per cent**. The pure mineral-oil mix (M1) is therefore infeasible under the automation scenario ($G_0 = +476$ bn) and infeasible even without automation ($G_0 = +104$ bn).
+Reallocating the full 40 per cent of the mineral oil tax that currently flows to the general budget yields **CHF 2.03 bn in 2025**, declining at 2 per cent per year as the fuel base erodes with electrification, to CHF 1.96 bn in 2035. Against a requirement of CHF 7.9–8.8 bn in 2035 (Table 1; Section 3.5.1) this covers **23–26 per cent**. The pure mineral-oil mix (M1) is therefore infeasible under the automation scenario ($G_0 = +476$ bn) and infeasible even without automation ($G_0 = +104$ bn).
 
 This constitutes the paper's first substantive result, and it is robust to the parameterisation: even if the constitutional obstacle disappeared tomorrow and the entire non-earmarked share were redirected, the instrument finances a quarter of the problem and does so with a base that shrinks. The reason is structural rather than parametric. The mineral oil tax is a tax on a *stock of vehicles and a flow of kilometres*, and both are being electrified and decarbonised; the AHV liability is indexed to wages and driven by the number of pensioners. A declining base cannot fund a rising liability except temporarily.
 
@@ -572,7 +574,7 @@ Four observations follow.
 
 *Third, the mixed instrument (M7) is the least intrusive*: it closes the gap with a wealth tax at 0.19 per cent, an inheritance tax at 5.6 per cent and a capital levy at 0.56 per cent. Diversification across bases is valuable precisely because each base is politically rationed; the mix exploits the fact that the political ceilings bind at different levels.
 
-*Fourth, the capital-only mix (M8) is feasible without the mineral oil instrument*, at 2.56 per cent rather than 2.18 per cent. This matters because it shows that the mineral oil reallocation is not *necessary* for feasibility : it is merely convenient. The corollary is that the constitutional obstacle in Article 86 is not, by itself, decisive.
+*Fourth, the capital-only mix (M8) is feasible without the mineral oil instrument*, at 2.56 per cent rather than 2.18 per cent. This matters because it shows that the mineral oil reallocation is not *necessary* for feasibility : it is merely convenient, which is why the abstract and the summary table say convenient rather than necessary. The corollary is that the constitutional obstacle in Article 86 is not, by itself, decisive.
 
 ### 5.4 The marginal excess burden of the admissible instruments
 

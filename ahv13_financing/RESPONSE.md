@@ -380,7 +380,7 @@ both forms and refuses to pass a heading that still carries a label. And the fir
 of the seven- and eight-column tables was justified, which squeezed the spaces out of a
 short label and printed "M3MO+inheritance" in Table 6; both now use ragged-right.
 
-Forty-eight pages, equations (1) to (13) and (A1) to (A9), figures 1 to 14, tables 1 to
+Sixty-eight pages, equations (1) to (13) and (A1) to (A9), figures 1 to 16, tables 1 to
 14, propositions 1 to 5, no undefined references, no warnings.
 ## Version 5.4 addendum: the microsimulation, and the legal memorandum
 
@@ -1018,3 +1018,27 @@ calibration behind the AI dividend, and the legal opinion that would settle Arti
 The first would sharpen the incidence result, the second would replace three declared
 parameters with three estimates, and the third would determine whether the mineral oil
 bridge exists at all.
+
+---
+
+## Version 6.7 addendum: review corrections B1–B8
+
+The review of 2 December 2026 raised eight findings. None changed a model parameter, an
+estimate or a financing number; B2, B3, B5 and B6 changed a *reported* number, and the rest
+are wording, counting or scope. This addendum records each one with the check that verifies it.
+
+| # | Finding | What changed | Where | Verified by |
+|---|---|---|---|---|
+| B1 | The mineral oil reallocation was called "necessary" in the abstract and the README while §5.3 says "not necessary" | Abstract and README now say "convenient but not necessary"; §5.2's heading and §5.3's sentence carry the same wording | `paper/ahv13_paper.md` abstract and §5.2–§5.3; `README.md` "What it finds" | `grep -n "necessary"` shows no contradiction; §5.3 states why the summary says convenient |
+| B2 | Three page counts: 22 (README header), 67 (README layout), 48 (RESPONSE 5.3) | All three now say 68, the count the build prints | `README.md` lines 10 and 38; `RESPONSE.md` §5.3 | `code/build_paper.py` prints 68 pages; `grep -n "pages"` returns 68 only |
+| B3 | Three figure counts: 3 (README), 14 (RESPONSE 5.1/5.3), 15 (RESPONSE 6.1) | The paper embeds 16 figures (`fig1`–`fig16` in `figures/`); README and RESPONSE now say 16, and the README distinguishes the three it shows from the sixteen in the paper | `README.md` layout block; `RESPONSE.md` §5.3 | `ls figures/` lists fig1–fig16; the paper has 16 `![` references |
+| B4 | The README's MEB values mix columns of Table 2 (best, base, best) | A footnote states the column each value comes from and that §5.4 repeats the comparison at the required wedge and the true base, with the same ranking | `README.md`, under the results table | Footnote present; §5.4 carries the three-rankings sentence |
+| B5 | §5.2 quoted a "requirement" of CHF 8.0–8.6 bn against a Table 1 range of 6.95–8.82 | §5.2 now quotes the CHF 7.9–8.8 bn range and cites Table 1 | `paper/ahv13_paper.md` §5.2 | Range matches the mixes that include the reallocation; §3.5.1 uses the same range |
+| B6 | §3.5.1 said the decomposition "matches R* = 8.0" while lying outside 8.0 | §3.5.1 now says it lies at the lower edge of the 7.9–8.8 bn range and *brackets* R* = 8.0 | `paper/ahv13_paper.md` §3.5.1 | Numerically exact: 8.1–8.6 brackets 8.0; the table reference is Table 1 |
+| B7 | The paper uses "we" throughout although it has one author | A note under the author line states that the academic plural is used and the paper has a single author | `paper/ahv13_paper.md`, title block | Note visible in the PDF; the choice is recorded here |
+| B8 | §1.1 repeated "The responsible minister" as the subject of two consecutive sentences | The second sentence now reads "In the same statement the situation was described as serious…" | `paper/ahv13_paper.md` §1.1 | No consecutive sentences share a subject in §1.1 |
+
+**What is linguistic and what is numeric.** B1, B4, B7 and B8 are linguistic: no number moved.
+B2, B3, B5 and B6 are numeric in the sense that a *quoted* number changed, but every one of
+them was corrected to the value the model or the build already produced; no estimate, parameter
+or financing result was recomputed.
