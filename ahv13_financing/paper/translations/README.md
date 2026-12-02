@@ -82,9 +82,14 @@ Two things are specific to the translations and are checked rather than assumed:
 | Title, subtitle, author note | done | done |
 | Abstract (12 paragraphs) | done | done |
 | Keywords, JEL | done | done |
-| §1–§11 | pending | pending |
+| §1 Introduction (incl. Table of instruments) | done | done |
+| §2 Institutional and legal architecture | done | done |
+| §3–§11 | pending | pending |
 | References heading | pending | pending |
 | Appendix A–O | pending | pending |
 
-The remaining ~36,000 words per language are translated in batches; each batch is
-rebuilt and checked against the English source before the next one starts.
+Current size: German 4,363 words / 9 pages, Serbian 4,171 words / 9 pages; both
+report zero overfull boxes. The English source is 37,538 words of body text, so
+roughly 33,000 words per language remain. Batches are translated in order, and
+each batch is rebuilt and checked against the English source before the next one
+starts.
