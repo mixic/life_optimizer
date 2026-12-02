@@ -853,6 +853,18 @@ def main() -> int:
     if not os.path.exists(MD):
         print("source not found:", MD)
         return 2
+
+    # The prose and out/tables.json must agree before anything is typeset. The check is
+    # cheap and it is the only thing standing between a stale headline and a published PDF.
+    check = os.path.join(HERE, "check_consistency.py")
+    if os.path.exists(check):
+        print("checking headline consistency ...")
+        rc = subprocess.call([sys.executable, check, "--quiet"])
+        if rc != 0:
+            print("build aborted: the paper and out/tables.json disagree "
+                  "(run code/check_consistency.py for the table)")
+            return 3
+
     tex = build_tex()
     with open(TEX, "w", encoding="utf-8", newline="\n") as f:
         f.write(tex)

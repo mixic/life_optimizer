@@ -62,6 +62,22 @@ Switzerland accepted the thirteenth AHV monthly pension on 3 March 2024 with 58.
 
 The fiscal consequence is immediate and mechanical. The first thirteenth pension is paid in December 2026, to 2.6 million pensioners, at an additional annual cost of CHF 4 billion, rising to an estimated CHF 5 billion from 2035. The BSV reference scenario of August 2025 has the AHV current balance (the *Umlageergebnis*, which excludes investment returns) turning from a surplus of CHF 2.8 billion in 2024 into a deficit of CHF 1.1 billion in 2026, CHF 1.9 billion in 2030 and CHF 4.2 billion in 2035. The fund, at CHF 59.1 billion at the end of 2025 (of which CHF 10.3 billion are unrecoverable claims on the disability insurance), would cover 60 per cent of annual expenditure in 2035 under the official projection, and 42 per cent net of those claims; the responsible minister described the reserve as covering only half of costs by 2035. The responsible minister described the situation as serious and announced a *Auslegeordnung* for the first quarter of 2027 as a prelude to an "AHV reform 2030" that will consider benefits as well as revenues.
 
+Three reform proposals define the alternatives that the 2027 *Auslegeordnung* will have to
+price, and each avoids the contribution rate through a different margin. The FDP's
+*AHV-Schuldenbremse* would tie expenditure to a debt brake and move the reference age
+automatically when the fund ratio falls below a threshold (FDP.Die Liberalen, 2026).
+Economiesuisse proposes raising the retirement age as the primary lever, with the
+contribution rate as the residual (Economiesuisse, 2026). Travail Suisse proposes a
+financing package built on a financial transaction tax, an inheritance tax and a larger
+share of the Swiss National Bank's profit (Travail Suisse, 2026). None of the three raises
+VAT, and they differ in the margin they use — expenditure, the retirement age, or new
+earmarked revenue. The model in this paper takes the contribution rate as the residual and
+asks what it would take to hold it fixed, so the three proposals are the political context
+against which its cost estimate should be read rather than rival estimates of the same
+number. The retirement-age lever is priced in Section 5.7; the transaction and inheritance
+taxes are in the instrument set of Section 3.4; the debt brake is an expenditure rule outside
+the model's instrument set, which is a limitation stated in Section 10.
+
 ### 1.2 The question addressed and the admissible instrument set
 
 A financing reform can be built on four families of instruments: wage contributions (*Lohnbeiträge*), consumption taxes (*Mehrwertsteuer*), general federal revenue (the federal contribution, currently 20.2 per cent of expenditure), or new earmarked bases. The first two are the standard repertoire, and they are exactly the two that the political process has just used and lost. The third is an accounting identity, not a source: it reallocates an existing burden.
@@ -367,6 +383,37 @@ the instruments have opposite incidence on them: the working-age cohorts pay the
 contribution and bear the fuel and consumption taxes, while the cohorts in retirement
 hold the capital stock on which the residence-based instruments fall.
 
+#### 3.5.1 Where the CHF 7–9 billion comes from
+
+The requirement the model solves for is a single number, but it is the sum of three pressures
+measured on different evidence, and they are worth separating because they have different
+remedies. On the official baseline, in 2035 and at real 2024 prices:
+
+- **(a) Demographic base stress and the 13th pension — CHF 4.2 bn.** The Federal Social
+  Insurance Office's reference scenario of 20 August 2025, under the statutory contribution
+  rate and with the thirteenth monthly pension paid.
+- **(b) The rejected 0.4 percentage-point VAT — CHF 1.4 bn.** The yield the amendment of
+  29 November 2026 would have raised. Its absence widens the gap by the same amount, and this
+  is a budgetary arithmetic, not a model result.
+- **(c) Automation erosion of the wage base — CHF 2.5–3.0 bn.** Section 5.6's model increment,
+  computed against (a)+(b) as the baseline.
+
+The three sum to CHF 8.1–8.6 bn, which matches $R^{*} = 8.0$ bn at the 2035 wage level
+(Section 6.2) and lies inside the CHF 7.9–8.8 bn range that the feasible mixes raise
+(Table 4). The decomposition therefore *reconciles* the official number with the model's
+rather than replacing it, and it makes the ordering visible: the demographic term is the
+largest, the rejected VAT is the second, and automation — the paper's subject — is the
+smallest of the three. The claim that automation "triples" the price is a statement about the
+ratio of the requirement with and without the automation channel (Section 5.6), not a claim
+that automation is the largest component of the level.
+
+**One number is not the other.** Section 5.6 also reports a no-automation counterfactual of
+CHF 2.5–3.0 bn. That is not (a)+(b): it prices the same constraint on the model's own wage and
+GDP path with the 2025 labour share, and its lower level reflects the baseline difference
+between the BSV projection and the model, not a disagreement about the demographic term. The
+decomposition above uses the official baseline for (a) and (b) precisely so that the three
+components are measured from the same starting point.
+
 ### 3.6 The retirement age as a structural parameter
 
 The analysis so far fixes the statutory retirement age at 65 and treats the
@@ -451,7 +498,7 @@ The CHF 551 billion so defined is the quantity that any admissible instrument mi
 
 ### 5.2 The mineral oil reallocation: necessary, decaying and insufficient
 
-Reallocating the full 40 per cent of the mineral oil tax that currently flows to the general budget yields **CHF 2.03 bn in 2025**, declining at 2 per cent per year as the fuel base erodes with electrification, to CHF 1.96 bn in 2035. Against a requirement of CHF 8.6 bn in 2035 this covers **23 per cent**. The pure mineral-oil mix (M1) is therefore infeasible under the automation scenario ($G_0 = +476$ bn) and infeasible even without automation ($G_0 = +104$ bn).
+Reallocating the full 40 per cent of the mineral oil tax that currently flows to the general budget yields **CHF 2.03 bn in 2025**, declining at 2 per cent per year as the fuel base erodes with electrification, to CHF 1.96 bn in 2035. Against a requirement of CHF 8.0–8.6 bn in 2035 (Section 3.5.1) this covers **23–26 per cent**. The pure mineral-oil mix (M1) is therefore infeasible under the automation scenario ($G_0 = +476$ bn) and infeasible even without automation ($G_0 = +104$ bn).
 
 This constitutes the paper's first substantive result, and it is robust to the parameterisation: even if the constitutional obstacle disappeared tomorrow and the entire non-earmarked share were redirected, the instrument finances a quarter of the problem and does so with a base that shrinks. The reason is structural rather than parametric. The mineral oil tax is a tax on a *stock of vehicles and a flow of kilometres*, and both are being electrified and decarbonised; the AHV liability is indexed to wages and driven by the number of pensioners. A declining base cannot fund a rising liability except temporarily.
 
@@ -509,6 +556,21 @@ rate rather than to the elasticity. Immobile bases are unaffected, which is why 
 consumption and labour instruments have no band. The reallocation has no excess
 burden of its own because it creates no new burden; its cost is the opportunity cost
 to the federal budget (Section 9.3).
+
+**The wedge in Table 2 is a reference, and the ranking does not depend on it.** The table
+evaluates the Harberger formula at one reference wedge per instrument — 2 per cent on capital
+income, 0.33 per cent on wealth, 10 per cent on estates — because those are the rates at which
+the instruments have been proposed. The admissible mixes require higher rates, and the excess
+burden is increasing in the wedge, so the table's magnitudes are not the magnitudes that
+Table 1's rates would produce. Evaluating each instrument at the rate its own mix requires
+(2.2 per cent, 0.45 per cent, 17.3 per cent) gives **0.17, 0.06 and 1.05 per cent** per franc
+of revenue instead of 0.15, 0.04 and 0.56: the levels rise, by between a tenth and a factor of
+1.9, and the ordering is unchanged — wealth below capital below inheritance, before and after
+the scaling. This is a numerical property of the calibration rather than a theorem, so the
+program does not assume it: `code/finalize.py` computes both rankings and records whether they
+agree, and the build fails if they do not. A reader who wants one number should read Table 2 as
+a comparison at common reference rates and this paragraph as the same comparison at the rates
+the plan would face; the paper reports both, and the ranking is the same in both.
 
 The ranking survives the band, but the gaps within it narrow. The capital-based
 instruments remain an order of magnitude below the consumption and labour
@@ -1437,6 +1499,8 @@ The following are *not* results of the analysis, and any claim to the contrary w
 
 **(a) That the non-burdening constraint is the right objective.** The constraint says that the adjustment must not fall on wage contributions or VAT. It says nothing about the many other ways in which the adjustment can fall on the same households. A mineral oil surcharge does not appear in the wage contribution rate, but it is a regressive consumption tax: fuel expenditure is a larger share of the budget of low-income and rural households, and of families with children who depend on a car. A wealth tax does not appear in the wage bill, but it is borne by the same households in their capacity as asset owners. The *formal* constraint (9) is therefore **not** equivalent to the *substantive* objective of not burdening the active workforce or families; it is at best a proxy for it, and the proxies diverge in exactly the cases that matter, mineral oil, and to a lesser degree inheritance.
 
+**The legal question and the normative one are separate, and neither discharges the other.** Article 86 BV authorises a consumption tax on motor fuels and ties the use of its revenue to road-transport tasks; Article 112 BV authorises the federal contribution to the old-age insurance. A mineral oil *surcharge* therefore avoids the formal "no VAT" prohibition — it raises no value-added tax — but it does so only through one of two routes: a rate increase whose yield passes through the general budget and is then routed to the AHV as a federal contribution under Article 112, or an amendment to the earmarking of Article 86. Both routes are legally arguable, and the paper assesses them in Appendix G. What matters here is that admissibility does not answer the distributive question: a surcharge that survives Articles 86 and 112 can still be the most regressive instrument in the admissible set, and a reallocation that Article 86 blocks can still be normatively preferable to a contribution-rate increase. The formal constraint is satisfied by the surcharge and the substantive objective is not, which is precisely why the paper reports the legal assessment and the normative tension side by side rather than substituting one for the other.
+
 **(b) That the intergenerational distribution implied by the mixes is fair.** The model reports that every feasible mix costs current and near-future cohorts 0.5–1.5 per cent of lifetime resources relative to a status quo that defers the cost to cohorts born after 2075. Whether that deferral is unjust, or whether the discount rate used to compare cohorts is the right one, is a normative question. Generational accounting has no internal criterion for choosing between the cohorts; it only describes the transfer.
 
 **(c) That the political ceilings are exogenous.** Appendix F replaces the assertion
@@ -1678,6 +1742,27 @@ and change nothing else in the model.
 
 7. **The retirement age is deterministic.** Section 5.7 reports the gap as a function of $R$, and the stochastic extension of Section 7 holds $R$ at 65. The interaction between the two, a lever that is itself subject to a political condition estimated under uncertainty, is characterised formally in Section 9.2 but not simulated.
 
+8. **The CHF 551 bn is not comparable with the UBS figure without its assumptions.** A
+widely cited UBS estimate puts the unfunded obligation at CHF 1,315 bn, against this
+paper's CHF 551 bn. The gap is not a disagreement about the AHV; it is the product of
+three modelling choices, and the paper states them rather than picking the larger number.
+First, **the discount rate**. $G_0$ is computed at a 2 per cent real rate, and the same
+projection at 1 per cent gives roughly CHF 1,000 bn (item 4 above): the discount rate is
+the single largest source of the difference, and a comparison at different rates is a
+comparison of two different questions. Second, **the horizon**. This paper projects to
+2140 and capitalises a terminal perpetuity from the last five years; the UBS estimate
+stops around 2070. A shorter explicit horizon does not simply lower the stock, because it
+moves more of the obligation into the terminal capitalisation term, and at a low discount
+rate that term can dominate. Third, **the treatment of the 13th pension**. This paper's
+baseline includes the thirteenth monthly pension as a permanent benefit from December
+2026, because that is current law; a baseline drawn before the vote of 3 March 2024
+excludes it, and the difference is the CHF 4–5 bn annual benefit that the decomposition of
+Section 3.5.1 isolates as its first component. The three adjustments are not independent,
+and the paper does not claim that CHF 551 bn is the "true" obligation. It claims something
+narrower and checkable: at a 2 per cent real rate, on a horizon to 2140, and on a baseline
+that includes the 13th pension, CHF 551 bn is what the official projection implies, and
+that is the number the model's instrument scale is solved against.
+
 
 
 ---
@@ -1754,6 +1839,14 @@ a statement about a labour-market variable rather than about a tax, and that is 
 form the paper's answer takes.
 
 ---
+
+**Political sources.** The three reform proposals of Section 1.1 are cited from the 2026
+public debate and are not peer-reviewed sources: FDP.Die Liberalen, *AHV-Schuldenbremse*
+(2026); Economiesuisse, position on the retirement age (2026); Travail Suisse, alternative
+AHV financing package (2026). The UBS estimate of the unfunded obligation (CHF 1,315 bn)
+quoted in Section 10 is the published figure as reported in that debate; the comparison
+there is on the modelling assumptions, not on the estimate.
+
 
 ## References
 
