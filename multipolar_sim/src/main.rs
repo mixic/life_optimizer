@@ -19,7 +19,7 @@
 //!
 //! Built to give the Life Optimizer something `documents/PHILOSOPHICAL_SOCIOLOGICAL_ASPECTS.MD`
 //! section 2c says it lacks: a voice for "what happens if everyone does this".
-//! The theory this operationalises is in `documents/MULTIPOLAR_GAME.md` sections 4 and 7 and
+//! The theory this operationalises is in `docs/03_GEOPOLITICS_AND_INFORMATION.md` (chapter 1) sections 4 and 7 and
 //! `documents/THEORY_OF_SPARING.md` section 7d.
 //!
 //! # Read the sensitivity sweep, not the headline
@@ -36,7 +36,7 @@ mod economy;
 mod export;
 mod game;
 /// The four-region Monte Carlo of
-/// documents/Extraction_Financialization_and_the_Automation_Trap.md §2:
+/// docs/03_GEOPOLITICS_AND_INFORMATION.md (chapter 2) §2:
 /// extraction, financialisation, resource nationalism and automation-dampened
 /// development.
 ///
@@ -46,7 +46,7 @@ mod game;
 /// it from this binary.
 #[allow(dead_code)]
 mod geopolitical_regimes;
-/// The information layer of `documents/INFORMATION_WARFARE.md` -- legitimation, credibility as a
+/// The information layer of `docs/03_GEOPOLITICS_AND_INFORMATION.md` (chapter 3) -- legitimation, credibility as a
 /// depletable stock, and the public-good failure in verification.
 ///
 /// Allowed to be partly unused by the binary on purpose: the module *is* the deliverable
@@ -122,7 +122,7 @@ struct Args {
     /// `--information`: run the world with endogenous war onset beside the baseline.
     information: bool,
     /// `--information-verification <x>`: the audience's verification rate `lambda`.
-    /// This is the phase variable of `documents/INFORMATION_WARFARE.md` Corollary 3.1.
+    /// This is the phase variable of `docs/03_GEOPOLITICS_AND_INFORMATION.md` (chapter 3) Corollary 3.1.
     information_verification: f64,
     /// `--information-effort <x>`: sustained assertion mass per bloc.
     information_effort: f64,
@@ -1191,7 +1191,7 @@ fn hinge_point(config: &Config, ensemble: &Ensemble, actor: Option<usize>) -> Hi
 /// assumes a war rate (`--war`, 3% a year); the layer derives one from the attack payoffs
 /// and the beliefs the blocs manufacture. Printing the two side by side, from the same
 /// seeds, is the comparison that carries information -- and the sweep over the
-/// verification rate `lambda` is where the phase transition of `documents/INFORMATION_WARFARE.md`
+/// verification rate `lambda` is where the phase transition of `docs/03_GEOPOLITICS_AND_INFORMATION.md` (chapter 3)
 /// Corollary 3.1 becomes visible in the world rather than only in the algebra.
 fn run_information(base: &Args) {
     println!();

@@ -1,14 +1,17 @@
 # Mathematical and statutory hardening: what changed, and what still is not established
 
-*Companion to three documents — `INFORMATION_WARFARE.md`, `ECONOMIC_SCENARIOS.md` and
-`EARLY_RETIREMENT.md` — and to the code that implements them. Every entry below is a fix
-that was applied, with the test that pins it and the caveat that survives it. Nothing here
-is a plan; if an item is in this file it is in the code and the build fails without it.*
+*Companion to three chapters of the consolidated tracks — information warfare
+([`../docs/03_GEOPOLITICS_AND_INFORMATION.md`](../docs/03_GEOPOLITICS_AND_INFORMATION.md)
+chapter 3), economic regimes ([`../docs/01_LIFE_AND_RETIREMENT.md`](../docs/01_LIFE_AND_RETIREMENT.md)
+chapter 4) and early retirement (same guide, chapter 5) — and to the code that implements
+them. Every entry below is a fix that was applied, with the test that pins it and the caveat
+that survives it. Nothing here is a plan; if an item is in this file it is in the code and the
+build fails without it.*
 
-The three documents each carry their own correction list in place (`INFORMATION_WARFARE.md`
-§2.7, `ECONOMIC_SCENARIOS.md` §1.2–§1.4, `EARLY_RETIREMENT.md` §7.1). This file is the
-single cross-document record, so a reader who wants the delta rather than the argument does
-not have to read three papers.
+The three chapters each carry their own correction list in place (information warfare §2.7,
+economic regimes §1.2–§1.4, early retirement §7.1). This file is the single cross-document
+record, so a reader who wants the delta rather than the argument does not have to read three
+papers.
 
 ---
 

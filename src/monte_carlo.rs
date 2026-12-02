@@ -101,7 +101,7 @@ pub fn project_conversion_rate(retirement_year: u32) -> f64 {
 ///
 /// The statute fixes the rate **at** the reference age (BVG Art. 14 Abs. 2, 6.8%) and leaves
 /// the deferral schedule to each fund's `Vorsorgereglement`. It is a parameter for that
-/// reason, not a constant of nature: `documents/ECONOMIC_SCENARIOS.md` §4.2 states the formula
+/// reason, not a constant of nature: `docs/01_LIFE_AND_RETIREMENT.md` (chapter 4) §4.2 states the formula
 /// and `EARLY_RETIREMENT.md` §4.2 makes the same point about the early-draw side.
 pub const DEFERRAL_INCREMENT_PER_YEAR: f64 = 0.002;
 
@@ -120,7 +120,7 @@ pub const CONVERSION_REFERENCE_AGE: u32 = 65;
 /// The conversion rate at a retirement age, from a base rate and the two declared slopes.
 ///
 /// Linear in the deferral or the early draw, and floored at zero: an early draw can reduce the
-/// rate toward zero but not below it. This is the function `documents/ECONOMIC_SCENARIOS.md`
+/// rate toward zero but not below it. This is the function `docs/01_LIFE_AND_RETIREMENT.md` (chapter 4)
 /// §4.2 writes down; the table it replaces could not be reparameterised at all.
 pub fn conversion_rate_at_age(
     base_rate: f64,
@@ -760,7 +760,7 @@ impl PensionSimulator {
             // ── Quality of life score ────────────────────────────────────────
             // Adequacy is judged on **real** total retirement income: the real BVG annuity
             // plus the indexed AHV, both in today's CHF, against today's CHF need
-            // (documents/ECONOMIC_SCENARIOS.md §1.4). The static model already deflates the
+            // (docs/01_LIFE_AND_RETIREMENT.md (chapter 4) §1.4). The static model already deflates the
             // BVG annuity and holds the AHV in real terms, so the two halves are in the
             // same unit here.
             let total_real_monthly = real_monthly + ahv_monthly;
@@ -873,7 +873,7 @@ impl PensionSimulator {
 
             // ── Accumulation phase ──────────────────────────────────────
             //
-            // Units (documents/ECONOMIC_SCENARIOS.md §1.4): the household's state is real.
+            // Units (docs/01_LIFE_AND_RETIREMENT.md (chapter 4) §1.4): the household's state is real.
             // The balances here are nominal only because the returns drawn are nominal;
             // contributions are held constant in **real** terms, so each year's contribution
             // is multiplied by the price index at the start of that year. Adding a constant

@@ -273,7 +273,7 @@ It exists because the optimizer above answers "what is best for *you*" and has n
 to represent "what happens if everyone does this" — the question
 [`PHILOSOPHICAL_SOCIOLOGICAL_ASPECTS.MD`](documents/PHILOSOPHICAL_SOCIOLOGICAL_ASPECTS.MD)
 section 2c raises about AHV as a pay-as-you-go intergenerational contract. The theory
-it operationalises is in [`MULTIPOLAR_GAME.md`](documents/MULTIPOLAR_GAME.md) section 4 and
+it operationalises is in [`MULTIPOLAR_GAME.md`](docs/03_GEOPOLITICS_AND_INFORMATION.md#chapter-1-the-fourth-class-and-the-multipolar-game) section 4 and
 [`THEORY_OF_SPARING.md`](documents/THEORY_OF_SPARING.md) section 7d.
 
 > **Its parameters are illustrative, not calibrated, and nothing it prints is a
@@ -772,7 +772,7 @@ Key flags (`optimize` / `pension`):
 | `--profile` | `balanced` / `family` / `career` preference weighting | `balanced` |
 | `--consumption-profile` | `extreme-saving` / `moderate` / `normal` / `luxury` lifestyle baseline | `normal` |
 | `--monthly-debt` | Debt repayment or other unavoidable monthly outflow (CHF) — joins the mandatory floor | `0` |
-| `--ai-scenario` | Named AI-adoption position: `sceptical`, `neutral` or `optimistic`. Sets the productivity gain, its optimistic end, the quality retention and the required output together, prints what it set, and is anchored to the published range in `documents/AI_AS_CATALYST.md` §4 | unset |
+| `--ai-scenario` | Named AI-adoption position: `sceptical`, `neutral` or `optimistic`. Sets the productivity gain, its optimistic end, the quality retention and the required output together, prints what it set, and is anchored to the published range in `docs/02_AI_ENGINEERING.md` (chapter 1) §4 | unset |
 
 The employer-side achievement model — eight coefficients for what an employer demands, how much of
 the AI gain survives review, and what missing the bar costs — is not on `optimize`. Every one of
@@ -814,7 +814,7 @@ security (AHV/IV/EO 5.3%, ALV 1.1%, BVG ~6.5%).
 regime-switching model (Boom/Normal/Recession/Stagflation), converted to an annuity
 at retirement using an age-dependent conversion rate, then drawn down against
 inflation-adjusted needs through your planning horizon. See
-[`ECONOMIC_SCENARIOS.md`](documents/ECONOMIC_SCENARIOS.md) and
+[`ECONOMIC_SCENARIOS.md`](docs/01_LIFE_AND_RETIREMENT.md#chapter-4-economic-regimes-and-stress-testing) and
 [`PENSION_OPTIMIZATION.md`](PENSION_OPTIMIZATION.md) for details.
 
 ---
@@ -872,10 +872,17 @@ life-optimizer/
 ├── CHANGELOG.md                  What changed, when, and why
 ├── TEAM_DEPENDENCIES.md          Why a reduced schedule is not a private transaction
 ├── CRITICS_CURRENT_WORK.md       External criticism, and §7: what is implemented, what is not
+├── docs/                         The three canonical tracks, consolidated from documents/:
+│                                 FOUNDATIONS.md (epistemic labels and shared definitions),
+│                                 01_LIFE_AND_RETIREMENT.md, 02_AI_ENGINEERING.md,
+│                                 03_GEOPOLITICS_AND_INFORMATION.md
 ├── documents/                    The arguments this tool came out of; see documents/README.md
-│                                 for the index. They are the same question at different scales:
-│                                 what a working life is worth, what is owed for the
-│                                 qualification behind it, and what the work does to the person
+│                                 for the index. The ten reviewed documents are now redirects
+│                                 into docs/; the rest are standalone, and documents/INDEX.md
+│                                 maps every legacy path. They are the same question at
+│                                 different scales: what a working life is worth, what is owed
+│                                 for the qualification behind it, and what the work does to
+│                                 the person
 ├── figures/                      Figures drawn by tools/plot_ai_catalyst.py,
 │                                 tools/plot_information_warfare.py, tools/plot_spoiler.py,
 │                                 tools/plot_strategies.py, tools/plot_early_retirement.py,

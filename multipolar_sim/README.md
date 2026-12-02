@@ -407,7 +407,7 @@ repository root:
 ## The four-region game: extraction, financialisation, nationalism and the automation trap
 
 `--geo` runs the model of
-[`documents/Extraction_Financialization_and_the_Automation_Trap.md`](../documents/Extraction_Financialization_and_the_Automation_Trap.md),
+[`docs/03_GEOPOLITICS_AND_INFORMATION.md` (chapter 2)](../docs/03_GEOPOLITICS_AND_INFORMATION.md#chapter-2-extraction-and-the-automation-trap),
 which asks whether the next region in line for the "producer" role can still graduate the way
 Japan, Korea, Taiwan and China did once automation is eroding labour's bargaining position
 everywhere at once. It is a separate model from the world simulator: four regions, forty years,

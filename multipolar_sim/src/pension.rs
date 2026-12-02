@@ -36,7 +36,7 @@
 //!
 //! # The two channels
 //!
-//! 1. **Fiscal.** `documents/MULTIPOLAR_GAME.md` section 8 cites Paul Kennedy's "imperial
+//! 1. **Fiscal.** `docs/03_GEOPOLITICS_AND_INFORMATION.md` (chapter 1) section 8 cites Paul Kennedy's "imperial
 //!    overstretch": guardian-class (defence) spending grows to outpace the
 //!    producer-class base sustaining it. Competitiveness is what generates that
 //!    spending, so it crowds out the transfers a PAYG system needs.

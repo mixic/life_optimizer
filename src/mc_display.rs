@@ -425,7 +425,7 @@ pub fn print_regime_switching_result(result: &RegimeSwitchingResult, monthly_nee
     // The frequencies are solved from the transition matrix, not typed in. Hard-coding
     // 19/62/14/5 here is how a display drifts away from the model it is displaying: the
     // calibrated matrix actually implies 16.4/59.6/18.0/6.0, and the two columns are
-    // reported side by side in documents/ECONOMIC_SCENARIOS.md §1.2.
+    // reported side by side in docs/01_LIFE_AND_RETIREMENT.md (chapter 4) §1.2.
     let stationary =
         crate::economic_regimes::TransitionMatrix::calibrated().stationary_distribution();
     println!("\n{}", "─── Regime Frequencies (long-run, solved from P) ─────────────".bold());
@@ -498,7 +498,7 @@ pub fn print_stress_test_result(
 
     println!("\n{}", "─── Impact vs Normal (Regime-Switching Median) ─────────────────".bold());
     // One sign convention, everywhere: loss = (baseline - stress) / baseline, so a positive
-    // number is worse. documents/ECONOMIC_SCENARIOS.md §3.2 states it once.
+    // number is worse. docs/01_LIFE_AND_RETIREMENT.md (chapter 4) §3.2 states it once.
     let pension_drop = (1.0 - result.median_real_pension / base_median_pension) * 100.0;
     println!("  Normal median pension:    CHF {:.0}/month", base_median_pension);
     println!(

@@ -72,7 +72,7 @@ impl Regime {
 
 /// Annual transition matrix: row = current regime, col = next regime probability.
 ///
-/// These are the entries `documents/ECONOMIC_SCENARIOS.md` §1.3 states, exactly, so the
+/// These are the entries `docs/01_LIFE_AND_RETIREMENT.md` (chapter 4) §1.3 states, exactly, so the
 /// document and the code cannot quote different chains. Every row sums to 1, every entry is
 /// nonnegative, and the chain is irreducible and aperiodic (all diagonal entries are
 /// positive), so the stationary distribution below is unique.
@@ -201,7 +201,7 @@ pub fn sample_year<R: Rng>(regime: Regime, rng: &mut R) -> (f64, f64) {
 }
 
 /// `r_real = (1 + R_nominal) / (1 + pi) - 1`: the deflation identity of
-/// `documents/ECONOMIC_SCENARIOS.md` §1.4, in the direction nominal to real.
+/// `docs/01_LIFE_AND_RETIREMENT.md` (chapter 4) §1.4, in the direction nominal to real.
 pub fn real_return(nominal_return: f64, inflation: f64) -> f64 {
     (1.0 + nominal_return) / (1.0 + inflation) - 1.0
 }

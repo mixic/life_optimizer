@@ -7,7 +7,54 @@ The project does not issue numbered releases. Dates are the date of the change.
 
 ---
 
-## Unreleased — 2026-12-02
+## Unreleased — 2026-12-02 — post-review consolidation of the ten essays
+
+The ten essays and papers named in the external review are now three thematic guides under
+`docs/`, with a shared foundations file and a redirect map. The change ledger — every fix,
+where it lives, and the test that pins it — is
+[`documents/REVIEW_FIX_LEDGER.md`](documents/REVIEW_FIX_LEDGER.md).
+
+### Structure
+
+- **`docs/FOUNDATIONS.md`** defines the three epistemic labels (`[Measured]`, `[Model]`,
+  `[Normative/Assumed]`), maps them to the code's `Provenance` enum, and gives the canonical
+  definition of the concepts that were previously re-explained in four places: technofeudalism
+  and cloud rent, the fourth class, Jevons's rebound, the Pareto-inferior equilibrium, the
+  security dilemma, and the credibility stock.
+- **`docs/01_LIFE_AND_RETIREMENT.md`**, **`docs/02_AI_ENGINEERING.md`** and
+  **`docs/03_GEOPOLITICS_AND_INFORMATION.md`** carry the ten documents as chapters: every
+  table, proof and caveat retained, headings demoted one level, links retargeted, section
+  numbers still chapter-local. The build verified 197/197 headings and 459/459 long paragraphs
+  against the originals.
+- **The ten legacy paths are redirect stubs**, so nothing that linked to them is broken.
+  **`documents/INDEX.md`** maps every legacy path to its chapter and lists the documents that
+  were deliberately not consolidated.
+
+### Model
+
+- **The extraction model now has five stated laws of motion** (documented and tested):
+  governance drifts, the wage index is capped by governance and clamped, conflict memory
+  decays, nationalism adopts and unwinds against that memory, and local value capture adjusts
+  partially towards its target. The wage ceiling and the memory are what stop three regions
+  pinning at 1.000 and nationalism saturating.
+- Re-run at 10,000 paths × 40 years, seed 2026_1130: Frontier Lewis probability 15.6% against
+  25.3% with damping off; nationalism at the horizon 24.2 / 39.5 / 54.3 / 83.0 per cent;
+  final wages 0.911–0.930 (West) to 0.212–0.601 (Frontier). The chapter's earlier
+  factor-of-twelve claim is explicitly withdrawn.
+
+### Editorial
+
+- **First person removed** from all ten documents, with every source-access caveat preserved
+  in the impersonal voice rather than dropped.
+- **Six broken figure links** fixed (`documents/` has no `figures/`), two stale CLI examples
+  corrected (`pension` requires `--retirement-needs`; `--glide-path` does not exist; and the
+  early-retirement command was missing the value for `--married`).
+- **77 code and README references** retargeted from `documents/X.md` to the guide and chapter
+  that now carry the text.
+
+---
+
+## Unreleased — 2026-12-02 — mathematical and statutory hardening
 
 Mathematical and statutory hardening across `INFORMATION_WARFARE.md`,
 `ECONOMIC_SCENARIOS.md` and `EARLY_RETIREMENT.md`. The full delta, with the test that pins

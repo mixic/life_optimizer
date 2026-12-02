@@ -18,25 +18,30 @@
 //! nationalism, and automation-dampened development.
 //!
 //! This is the implementation of
-//! `documents/Extraction_Financialization_and_the_Automation_Trap.md` §2. The
+//! `docs/03_GEOPOLITICS_AND_INFORMATION.md` (chapter 2) §2. The
 //! document states the mechanism and the epistemic caveat; this module is where
 //! the mechanism is made precise enough to interrogate, and its test module is
-//! where the four refinements that the document's first draft left open are
-//! checked:
+//! where the laws of motion are checked:
 //!
 //! 1. **Governance has a law of motion.** `g_i(t)` drifts towards institutional
 //!    stability outside conflict and erodes during it, so the conflict trap is
 //!    inside the model instead of being an exogenous constant.
 //! 2. **The wage index is bounded and conflict bites.** `w_i(t)` is clamped to
-//!    `[0.01, 1.0]`, and an active conflict year multiplies the increment by a
-//!    negative factor, so war stalls development instead of only raising the
-//!    probability of nationalism.
-//! 3. **Nationalism is reversible.** Adoption is a small annual hazard that
-//!    rises after lived conflict, and it unwinds when governance is high and
-//!    speculative pressure has subsided. A permanent absorbing state would
-//!    saturate at 87 per cent even with no conflict at all, which is a property
-//!    of the draft's hazard and not of the world.
-//! 4. **China starts below its own Lewis threshold.** The draft's initialisation
+//!    `[0.01, ceiling(g_i)]` with `ceiling = 0.55 + 0.45 g_i`, and an active
+//!    conflict year multiplies the increment by a negative factor, so war
+//!    stalls development instead of only raising the probability of nationalism.
+//!    The governance-tied ceiling is what keeps the developed regions from
+//!    pinning at 1.000 and making their trajectories uninformative.
+//! 3. **Nationalism is reversible and remembers conflict for a while.** Adoption
+//!    is a small annual hazard that rises with a *decaying* memory of lived
+//!    conflict, and an active regime unwinds faster the longer the peace has
+//!    lasted. A permanent multiplier would saturate adoption at 63-91 per cent
+//!    regardless of what was happening, which is a property of the hazard and not
+//!    of the world.
+//! 4. **Local value capture adjusts rather than switching.** `local-share_i(t)`
+//!    moves a fraction of the way towards its nationalist target each year, so
+//!    the transfer is a policy that takes time to implement, not a step.
+//! 5. **China starts below its own Lewis threshold.** The draft's initialisation
 //!    left China at the threshold, so the automation switch could not move it;
 //!    at 0.46 the transition is a question the model can answer.
 //!
@@ -47,6 +52,21 @@
 //! ```
 
 use std::env;
+
+/// How much of a conflict year's memory survives the next year. A memory of 1.0
+/// falls to 0.10 after nine years of peace, so "prior conflict" is a property of
+/// the recent past rather than of the whole horizon.
+const CONFLICT_MEMORY_DECAY: f64 = 0.75;
+/// Annual adoption hazard with no conflict memory at all.
+const NATIONALISM_ADOPT_BASE: f64 = 0.012;
+/// Additional annual adoption hazard per unit of conflict memory.
+const NATIONALISM_ADOPT_PER_MEMORY: f64 = 0.22;
+/// Speed at which local value capture moves towards its target, per year.
+const LOCAL_SHARE_ADJUSTMENT: f64 = 0.35;
+/// Wage-index ceiling at zero governance, and the extra headroom per unit of
+/// governance: `ceiling = WAGE_CEILING_BASE + WAGE_CEILING_GOVERNANCE * g`.
+const WAGE_CEILING_BASE: f64 = 0.55;
+const WAGE_CEILING_GOVERNANCE: f64 = 0.45;
 
 /// The four macro regions in the producer-consumer-automation game.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -223,8 +243,15 @@ pub struct RegionState {
     pub nationalism_boost: f64,
     /// Whether resource nationalism is currently active.
     pub nationalist_active: bool,
-    /// Whether the region has experienced conflict in any prior year.
-    pub prior_conflict: bool,
+    /// Decaying memory of lived conflict, in `[0, 1]`: `1` in a conflict year,
+    /// multiplied by [`CONFLICT_MEMORY_DECAY`] in every year of peace. It is what
+    /// the adoption hazard reads, so the response to conflict fades instead of
+    /// lasting forever.
+    pub conflict_memory: f64,
+    /// Current share of produced value retained locally, in `[0, 0.95]`. A state
+    /// variable with its own law of motion rather than a function of the
+    /// nationalism flag: capture is a policy that takes years to implement.
+    pub local_share: f64,
     /// Total years spent in active conflict over the simulation.
     pub conflict_years: usize,
     /// Whether wage >= lewis_threshold was reached.
@@ -236,75 +263,59 @@ pub struct RegionState {
 }
 
 impl RegionState {
-    pub fn initial(id: RegionId, _rng: &mut Rng) -> Self {
-        match id {
-            RegionId::West => Self {
-                id,
-                wage: 0.82,
-                governance: 0.85,
-                resource_rent_share: 0.04,
-                base_local_share: 0.72,
-                nationalism_boost: 0.05,
-                nationalist_active: false,
-                prior_conflict: false,
-                conflict_years: 0,
-                achieved_lewis_transition: true,
-                cum_producer_value: 0.0,
-                cum_intermediary_value: 0.0,
-                cum_automation_value: 0.0,
-            },
-            RegionId::China => Self {
-                id,
-                // The draft initialised China at the Lewis threshold, where the
-                // automation switch cannot move it. Below the threshold the
-                // transition becomes a question the model can answer.
-                wage: 0.46,
-                governance: 0.62,
-                resource_rent_share: 0.08,
-                base_local_share: 0.64,
-                nationalism_boost: 0.10,
-                nationalist_active: false,
-                prior_conflict: false,
-                conflict_years: 0,
-                achieved_lewis_transition: false,
-                cum_producer_value: 0.0,
-                cum_intermediary_value: 0.0,
-                cum_automation_value: 0.0,
-            },
-            RegionId::Emerging => Self {
-                id,
-                wage: 0.24,
-                governance: 0.50,
-                resource_rent_share: 0.18,
-                base_local_share: 0.52,
-                nationalism_boost: 0.14,
-                nationalist_active: false,
-                prior_conflict: false,
-                conflict_years: 0,
-                achieved_lewis_transition: false,
-                cum_producer_value: 0.0,
-                cum_intermediary_value: 0.0,
-                cum_automation_value: 0.0,
-            },
-            RegionId::Frontier => Self {
-                id,
-                wage: 0.12,
-                governance: 0.35,
-                resource_rent_share: 0.42,
-                base_local_share: 0.38,
-                nationalism_boost: 0.18,
-                nationalist_active: false,
-                prior_conflict: false,
-                conflict_years: 0,
-                achieved_lewis_transition: false,
-                cum_producer_value: 0.0,
-                cum_intermediary_value: 0.0,
-                cum_automation_value: 0.0,
-            },
+    fn make(
+        id: RegionId,
+        wage: f64,
+        governance: f64,
+        resource_rent_share: f64,
+        base_local_share: f64,
+        nationalism_boost: f64,
+        achieved_lewis_transition: bool,
+    ) -> Self {
+        Self {
+            id,
+            wage,
+            governance,
+            resource_rent_share,
+            base_local_share,
+            nationalism_boost,
+            nationalist_active: false,
+            conflict_memory: 0.0,
+            local_share: base_local_share,
+            conflict_years: 0,
+            achieved_lewis_transition,
+            cum_producer_value: 0.0,
+            cum_intermediary_value: 0.0,
+            cum_automation_value: 0.0,
         }
     }
 
-    pub fn local_share(&self) -> f64 {
+    pub fn initial(id: RegionId, _rng: &mut Rng) -> Self {
+        match id {
+            // The West starts below its own governance-tied ceiling, so the
+            // trajectory between the two is observable instead of being pinned at
+            // the top of the index from year one.
+            RegionId::West => Self::make(id, 0.76, 0.85, 0.04, 0.72, 0.05, true),
+            // The draft initialised China at the Lewis threshold, where the
+            // automation switch cannot move it. Below the threshold the transition
+            // becomes a question the model can answer.
+            RegionId::China => Self::make(id, 0.46, 0.62, 0.08, 0.64, 0.10, false),
+            RegionId::Emerging => Self::make(id, 0.24, 0.50, 0.18, 0.52, 0.14, false),
+            RegionId::Frontier => Self::make(id, 0.12, 0.35, 0.42, 0.38, 0.18, false),
+        }
+    }
+
+    /// The wage index the region's institutional quality can support. Output per
+    /// worker is bounded by the institutions that organise it, so this is a
+    /// ceiling on the index rather than a target: a region whose governance
+    /// erodes keeps the wage it has but stops gaining.
+    pub fn wage_ceiling(&self) -> f64 {
+        (WAGE_CEILING_BASE + WAGE_CEILING_GOVERNANCE * self.governance).clamp(0.05, 1.0)
+    }
+
+    /// The local value share the region is heading for: its base plus the
+    /// nationalist boost when resource nationalism is active.
+    pub fn target_local_share(&self) -> f64 {
         let bonus = if self.nationalist_active { self.nationalism_boost } else { 0.0 };
         (self.base_local_share + bonus).clamp(0.0, 0.95)
     }
@@ -355,6 +366,18 @@ pub fn logistic(x: f64) -> f64 {
     1.0 / (1.0 + (-x).exp())
 }
 
+/// The memory law: a conflict year sets the memory to one, a year of peace
+/// discounts it by [`CONFLICT_MEMORY_DECAY`].
+///
+/// Extracted so the law can be tested on its own rather than only through a
+/// path: the point of the memory is that "prior conflict" stops being permanent,
+/// and a test that could only observe it through a thousand random paths would be
+/// testing the paths.
+#[inline]
+pub fn next_conflict_memory(memory: f64, in_conflict: bool) -> f64 {
+    (memory.max(0.0) * CONFLICT_MEMORY_DECAY).max(if in_conflict { 1.0 } else { 0.0 })
+}
+
 /// Advances one region by a single year `t` given financialization multiplier `phi`
 /// and global automation share `automation_share`.
 pub fn step_region(
@@ -364,16 +387,23 @@ pub fn step_region(
     cfg: &SimulationConfig,
     rng: &mut Rng,
 ) {
-    // 1. Update resource nationalism state (feedback from lived conflict + optional reversal).
+    // 1. Resource nationalism: a hazard that reads the *decaying* memory of conflict, and an
+    // exit that is faster the longer the peace has lasted. Both sides are functions of state,
+    // so the share is not an absorbing fixed point; an adoption hazard that ignored the
+    // memory would saturate at whatever 1 - (1 - h)^T happens to be.
+    let memory = region.conflict_memory;
     if region.nationalist_active {
-        // High governance and low speculative pressure can ease nationalist export restrictions.
-        let unwind_prob = if phi <= 1.05 && region.governance > 0.65 { 0.06 } else { 0.015 };
+        // High governance and low speculative pressure can ease nationalist export
+        // restrictions, and peace itself unwinds them: the longer since the last conflict,
+        // the likelier the regime is to come down.
+        let base_unwind = if phi <= 1.05 && region.governance > 0.65 { 0.06 } else { 0.015 };
+        let unwind_prob = (base_unwind + 0.10 * (1.0 - memory)).clamp(0.0, 0.5);
         if rng.next_f64() < unwind_prob {
             region.nationalist_active = false;
         }
     } else {
-        let conflict_term: f64 = if region.prior_conflict { 0.14 } else { 0.0 };
-        let adopt_prob = (0.012 + conflict_term).clamp(0.0, 0.65);
+        let adopt_prob =
+            (NATIONALISM_ADOPT_BASE + NATIONALISM_ADOPT_PER_MEMORY * memory).clamp(0.0, 0.65);
         if rng.next_f64() < adopt_prob {
             region.nationalist_active = true;
         }
@@ -391,8 +421,10 @@ pub fn step_region(
 
     if in_conflict {
         region.conflict_years += 1;
-        region.prior_conflict = true;
     }
+    // Memory: a conflict year sets it to one, a year of peace discounts it. The maximum
+    // keeps a conflict that is still happening from being discounted in the same step.
+    region.conflict_memory = next_conflict_memory(memory, in_conflict);
 
     // 3. Governance drift: slow institutional improvement outside conflict, erosion during conflict.
     let governance_delta = if in_conflict {
@@ -402,21 +434,34 @@ pub fn step_region(
     };
     region.governance = (region.governance + governance_delta).clamp(0.02, 0.99);
 
-    // 4. Wage growth with automation dampening and active conflict penalty.
+    // 4. Wage growth with automation dampening, an active conflict penalty, and a ceiling
+    // set by governance. The increment is capped by the headroom to that ceiling, so a
+    // region at its institutional limit stays there instead of being pushed through it, and
+    // a wage already above a fallen ceiling is never forced down by the cap itself.
     let bargaining_factor = (1.0 - cfg.automation_dampening * automation_share).max(0.05);
     let governance_factor = 1.0 + 0.3 * region.governance;
     let conflict_wage_multiplier = if in_conflict { -0.35 } else { 1.0 };
 
     let raw_wage_delta = 0.018 * bargaining_factor * governance_factor * conflict_wage_multiplier;
-    region.wage = (region.wage + raw_wage_delta).clamp(0.01, 1.0);
+    let headroom = (region.wage_ceiling() - region.wage).max(0.0);
+    let increment = raw_wage_delta.min(headroom).max(-region.wage);
+    region.wage = (region.wage + increment).clamp(0.01, 1.0);
 
     if region.wage >= cfg.lewis_threshold {
         region.achieved_lewis_transition = true;
     }
 
-    // 5. Value capture triad: producer vs. consumer/financial vs. automation-capital owners.
+    // 5. Local value capture adjusts towards its target instead of switching to it: a
+    // nationalist export restriction takes years to legislate and to enforce, so the share
+    // retained locally is a state with its own law of motion.
+    let target = region.target_local_share();
+    region.local_share = (region.local_share
+        + LOCAL_SHARE_ADJUSTMENT * (target - region.local_share))
+        .clamp(0.0, 0.95);
+
+    // 6. Value capture triad: producer vs. consumer/financial vs. automation-capital owners.
     let total_value = region.resource_rent_share * (1.0 + region.wage);
-    let local_val = total_value * region.local_share();
+    let local_val = total_value * region.local_share;
     let remainder = (total_value - local_val).max(0.0);
 
     let automation_val = remainder * automation_share;
@@ -746,18 +791,112 @@ mod tests {
 
     #[test]
     fn nationalism_does_not_saturate() {
-        // The draft's hazard of 0.05 with no reversal reached 87 per cent even
-        // with no conflict at all. The implemented hazard is an order of
-        // magnitude smaller and reversible, so the Frontier region, which lives
-        // in conflict, should still leave a substantial share uninvolved.
+        // A permanent prior-conflict multiplier drove adoption to 63-91 per cent with almost
+        // no state dependence. With a decaying memory the share has to track what is
+        // happening now: no region may approach certainty, and the region that lives in
+        // conflict must still be distinguishable from the one that does not.
         let report = run_simulation(SimulationConfig {
             runs: 2_000,
             horizon_years: 40,
             seed: 11,
             ..SimulationConfig::default()
         });
-        let p = report.regions[3].nationalism_active_prob;
-        assert!(p < 0.95, "nationalism saturated at the end of the horizon: {p}");
+        for region in &report.regions {
+            assert!(
+                region.nationalism_active_prob < 0.90,
+                "{} saturated at the end of the horizon: {}",
+                region.region.name(),
+                region.nationalism_active_prob
+            );
+        }
+        let west = report.regions[0].nationalism_active_prob;
+        let frontier = report.regions[3].nationalism_active_prob;
+        assert!(
+            frontier > west + 0.15,
+            "the conflict-ridden region should differ from the peaceful one: {frontier} vs {west}"
+        );
+    }
+
+    /// The memory law: one conflict year is remembered for about a decade, not forever.
+    #[test]
+    fn conflict_memory_decays_after_peace() {
+        assert_eq!(next_conflict_memory(0.0, true), 1.0, "a conflict year is fully remembered");
+        assert_eq!(next_conflict_memory(0.4, true), 1.0, "and overrides an older memory");
+        let mut memory = 1.0;
+        for _ in 0..3 {
+            memory = next_conflict_memory(memory, false);
+        }
+        assert!(
+            (memory - CONFLICT_MEMORY_DECAY.powi(3)).abs() < 1e-12,
+            "three years of peace should discount the memory three times, got {memory}"
+        );
+        for _ in 0..20 {
+            memory = next_conflict_memory(memory, false);
+        }
+        assert!(memory < 0.01, "twenty years of peace should all but forget the conflict");
+    }
+
+    /// Local value capture is a state with a law of motion, not a step on a flag.
+    #[test]
+    fn local_share_moves_towards_its_target() {
+        let mut rng = Rng::new(99);
+        let cfg = SimulationConfig::default();
+        let mut region = RegionState::initial(RegionId::Frontier, &mut rng);
+        let before = region.local_share;
+        assert!((before - region.base_local_share).abs() < 1e-12);
+
+        step_region(&mut region, 1.0, 0.10, &cfg, &mut rng);
+        let target = region.target_local_share();
+        let expected = before + LOCAL_SHARE_ADJUSTMENT * (target - before);
+        assert!(
+            (region.local_share - expected).abs() < 1e-12,
+            "local share {} should have moved a fixed fraction towards {target}",
+            region.local_share
+        );
+        assert!(region.local_share <= 0.95);
+    }
+
+    /// The wage index is capped by governance, so a developed region's trajectory is not
+    /// pinned at the top of the index and the four regions remain comparable.
+    #[test]
+    fn the_wage_ceiling_keeps_trajectories_informative() {
+        let report = run_simulation(SimulationConfig {
+            runs: 400,
+            horizon_years: 40,
+            seed: 5,
+            ..SimulationConfig::default()
+        });
+        for region in &report.regions {
+            assert!(
+                region.final_wage_p90 <= 1.0,
+                "{} exceeded the index: {}",
+                region.region.name(),
+                region.final_wage_p90
+            );
+        }
+        let saturated = report.regions.iter().filter(|r| r.final_wage_median >= 0.995).count();
+        assert!(
+            saturated <= 1,
+            "the ceiling should keep at most the frontier region pinned, {saturated} were"
+        );
+
+        // And a step never pushes a region through its ceiling: the wage can exceed a ceiling
+        // that has fallen (institutions erode, the wage does not), but it cannot *grow* while
+        // it is at or above one. That is the invariant, stated as "no higher than the larger
+        // of the current ceiling and its own previous value".
+        let mut rng = Rng::new(17);
+        let cfg = SimulationConfig::default();
+        let mut region = RegionState::initial(RegionId::West, &mut rng);
+        for _ in 0..40 {
+            let before = region.wage;
+            step_region(&mut region, 1.0, 0.08, &cfg, &mut rng);
+            let bound = before.max(region.wage_ceiling());
+            assert!(
+                region.wage <= bound + 1e-12,
+                "wage {} grew past the ceiling bound {bound}",
+                region.wage
+            );
+        }
     }
 
     #[test]

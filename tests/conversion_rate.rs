@@ -77,7 +77,7 @@ fn deferral_scales_the_base_rate() {
 
 /// The deferral and early-draw increments are **parameters**, not a hard-coded table.
 ///
-/// `documents/ECONOMIC_SCENARIOS.md` §4.2 states the schedule as
+/// `docs/01_LIFE_AND_RETIREMENT.md` (chapter 4) §4.2 states the schedule as
 /// `r0 + i*(age-65)` above the reference age and `max(0, r0 - d*(65-age))` below it. The
 /// point of the test is that changing `i` or `d` changes the schedule linearly, which a
 /// literal table cannot do.
