@@ -124,18 +124,28 @@ Two things are specific to the translations and are checked rather than assumed:
 | §7 Financing under a stochastic business cycle (Figures 9–11, Tables 9–10) | done | done |
 | §8 Positive and normative analysis (Table 11) | done | done |
 | §9.1–§9.2 The referendum condition and Proposition 5 (Table 12, Figure 12) | done | done |
-| §9.3–§11 | pending | pending |
+| §9.3 Legal availability (Figures 13–14) | done | done |
+| §10 Limitations of the quantitative framework (eleven items) | done | done |
+| §11 Conclusions | pending | pending |
 | References heading | pending | pending |
 | Appendix A–O | pending | pending |
 
-Current size: German 21,481 words / 46 pages, Serbian 20,176 words / 44 pages; both
+Current size: German 23,556 words / 51 pages, Serbian 22,047 words / 48 pages; both
 report zero overfull boxes. The English source is 37,538 words of body text, so
-roughly 14,000 words per language remain. Batches are translated in order, and
+roughly 11,000 words per language remain. Batches are translated in order, and
 each batch is rebuilt and checked against the English source before the next one
 starts.
 
-Sections 1 to 8 and §9.1–§9.2 are complete. What remains is §9.3, §10
-(limitations), §11 (conclusions) and the fifteen appendices.
+Sections 1 to 10 are complete. What remains is §11 (conclusions), the references
+heading, and the fifteen appendices.
+
+**One defect of the English edition is reproduced rather than fixed.** In §9.3
+the parenthetical after "M4 is the theoretically cleanest" is never closed before
+"M7 is the politically more plausible", so the English sentence reads
+"... faster than the liability. M7 is the politically more plausible) it spreads
+the burden ...". The translations mirror the same misplacement so that the three
+editions stay comparable, and the defect is recorded here for the author instead
+of being quietly repaired. It is a defect of the source, not of the pipeline.
 
 **A partial edition shows `??` where a cross-reference points into a section that
 has not been translated yet.** §5.11 refers three times to Figure 15, which lives
