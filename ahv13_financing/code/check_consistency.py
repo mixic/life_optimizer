@@ -138,6 +138,13 @@ def main():
               100 * tables["harberger"]["meb_required"]["W"], 0.01),
         Claim("MEB inheritance at required wedge (paper)", PAPER, r"0\.17, 0\.06 and (1\.05)",
               100 * tables["harberger"]["meb_required"]["I"], 0.01),
+        # And at the true (national-accounts) base, section 5.4.
+        Claim("MEB wealth at true base (paper)", PAPER, r"(0\.02), 0\.04 and 1\.05",
+              100 * tables["harberger"]["meb_true_base"]["W"], 0.01),
+        Claim("MEB capital at true base (paper)", PAPER, r"0\.02, (0\.04) and 1\.05",
+              100 * tables["harberger"]["meb_true_base"]["K"], 0.01),
+        Claim("MEB inheritance at true base (paper)", PAPER, r"0\.02, 0\.04 and (1\.05)",
+              100 * tables["harberger"]["meb_true_base"]["I"], 0.01),
         Claim("loss (README)", README, r"(0\.5)[\u2013-](1\.5)\s*% of lifetime", loss, 0.15, "range"),
         Claim("loss (paper)", PAPER, r"(0\.5)[\u2013-](1\.5) per cent of resources",
               loss, 0.15, "range"),

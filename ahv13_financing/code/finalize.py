@@ -68,14 +68,28 @@ def harberger_block(results):
     ref = {k: meb(k) for k in ("K", "W", "I")}
     at_required = {k: meb(k, solved[k]) for k in ("K", "W", "I")}
     order = lambda d: sorted(d, key=lambda k: d[k])
+
+    # The model's bases are smaller than the national accounts'. Scaling the effective
+    # rate up to raise the same revenue overstates the total deadweight loss by the
+    # scaling factor (EB ~ t^2 B with t scaled by s and B by 1/s), so the per-franc
+    # burdens are deflated by that factor before the ranking is compared. s_K is the
+    # effective/statutory ratio in results.json; s_W is the national-accounts stock over
+    # the model's (4.9/1.8, Section 10); bequests are not understated (s_I = 1).
+    k_rate = float(results["mixes"]["M4_MO_capital"]["rates"]["capital_rate"])
+    k_eff = float(results["mixes"]["M4_MO_capital"]["rates"]["_eff_K"])
+    base_scaling = {"K": k_eff / k_rate, "W": 4.9 / 1.8, "I": 1.0}
+    at_true_base = {k: at_required[k] / base_scaling[k] for k in ("K", "W", "I")}
     return dict(
         reference_wedge={"K": MEB["K"]["t"], "W": MEB["W"]["t"], "I": MEB["I"]["t"]},
         required_wedge=solved,
         meb_reference=ref,
         meb_required=at_required,
+        base_scaling=base_scaling,
+        meb_true_base=at_true_base,
         ranking_reference=order(ref),
         ranking_required=order(at_required),
-        ranking_invariant=order(ref) == order(at_required),
+        ranking_true_base=order(at_true_base),
+        ranking_invariant=(order(ref) == order(at_required) == order(at_true_base)),
     )
 
 
