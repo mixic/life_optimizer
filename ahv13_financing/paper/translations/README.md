@@ -47,6 +47,29 @@ Not translated, and not to be translated:
 - **Canton codes, `§` cross-references, and every number.** A number in the
   translation that disagrees with the English paper is a defect, not a variant.
 
+## Statements and proofs
+
+Propositions and corollaries need three things from the translator, and getting
+any of them wrong is caught by the build rather than by a reader:
+
+1. The **marker word stays Latin**. `**Proposition 1 (…)` and `**Corollary 1 (…)`
+   must be written with the Latin word, because that is what the converter matches;
+   the word that is *printed* comes from `\newtheorem` and follows the language
+   (`Proposition` / `Korollar` in German, `Тврдња` / `Последица` in Serbian). This
+   is not a stylistic choice. On the first attempt the Serbian edition was given
+   `**Тврдња 1 (постојање).**`, the converter did not recognise it as a
+   proposition, and the build stopped with *"propositions are not numbered in
+   order of appearance: expected proposition 1, found proposition 2"*.
+2. The **parenthetical label is translated**, because it is printed: `(Existenz)`,
+   `(Kalibrierung)`, `(постојање)`, `(калибрација)`. It is inserted raw into
+   `\begin{proposition}[…]`, so it must not contain markdown.
+3. The **proof marker stays `*Proof sketch.*`** in the Markdown, for the same
+   reason as (1); `build_translation.py` renames the printed label to
+   `Beweisskizze` / `Скица доказа`.
+
+Cross-references in prose must use the *printed* name, not the marker:
+`Korollar 1` in German and `Королар 1` in Serbian, never `Corollary 1`.
+
 ## Build guarantees
 
 `code/build_translation.py` imports the converter rather than copying it, so the
@@ -96,13 +119,15 @@ Two things are specific to the translations and are checked rather than assumed:
 | §5.1–§5.4 (Figures 1–2, Tables 1–2) | done | done |
 | §5.5–§5.8 (Figures 3–5, Tables 3–5) | done | done |
 | §5.9–§5.11 (Figure 6, Tables 6–8) | done | done |
-| §6–§11 | pending | pending |
+| §6.1–§6.5 (Propositions 1–3, Corollaries 1–4, Figure 7) | done | done |
+| §6.6–§6.8 | pending | pending |
+| §7–§11 | pending | pending |
 | References heading | pending | pending |
 | Appendix A–O | pending | pending |
 
-Current size: German 14,031 words / 30 pages, Serbian 13,279 words / 28 pages; both
+Current size: German 15,627 words / 33 pages, Serbian 14,768 words / 31 pages; both
 report zero overfull boxes. The English source is 37,538 words of body text, so
-roughly 20,000 words per language remain. Batches are translated in order, and
+roughly 19,000 words per language remain. Batches are translated in order, and
 each batch is rebuilt and checked against the English source before the next one
 starts.
 

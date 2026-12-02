@@ -578,3 +578,93 @@ Die Restriktion von Abschnitt 1.2 ist eine Wahl, und dieser Abschnitt bepreist i
 **Das dritte Ergebnis ist eine Grenze des Modells, und sie ist klar zu benennen.** Nach dem Wahlmodell von Anhang F erreicht keines der sechzehn Pakete die Hälfte: Der vorhergesagte Ja-Anteil ist 0,28 für die reine Mischung und 0,44 für jedes Paket, das eine sichtbare Konzession enthält, unabhängig von ihrer Grösse (Figure 15b). Der Grund ist strukturell. Das Modell bewertet die *Sichtbarkeit* einer Massnahme und nicht ihre Grösse, und es trägt keine Leistungsseite, sodass ein Paket, das die Last über sichtbare Instrumente verteilt, im Verhältnis zu seiner Sichtbarkeit bestraft und nie für die Finanzierung der Rente belohnt wird. Das ist eine Eigenschaft des geschätzten Modells und keine Vorhersage über die Schweiz: Ein Hybrid, der einen sichtbaren Beitrag mit einer sichtbaren Leistung paarte, läge ausserhalb seines Geltungsbereichs.
 
 **Was der Abschnitt feststellt**, ist der Preis der Restriktion in der Dimension, welche das Modell messen kann, und die Unmöglichkeit, die politische Dimension in der Dimension zu entscheiden, die es nicht kann. Die Nicht-Belastungs-Restriktion kauft einen Effizienzgewinn um den Faktor fünfzig gegenüber dem Kompromiss, den der politische Prozess erzeugen würde, und sie kostet, was immer an Annahmewahrscheinlichkeit dieser Kompromiss gehabt hätte. Ein Papier, das nur die erste Hälfte berichtete, würde die Restriktion verkaufen; eines, das nur die zweite berichtete, den Kompromiss.
+
+---
+
+## 6. Existenz einer zulässigen Finanzierungsmischung
+
+### 6.1 Die Finanzierungsrestriktion unter erklärten Obergrenzen
+
+Proposition 1 ist die bedingte Aussage: Gibt es bei den Obergrenzen von A8 genügend zulässigen Ertrag, um die Lücke zu schliessen? Sie wird zuerst formuliert, weil der Apparat gebraucht wird, und sie wird in Abschnitt 6.4 überholt. Wer die Schlussfolgerung des Kapitels statt ihres Aufbaus will, kann direkt zu 6.4 gehen.
+
+Das Ergebnis ist in der für die Existenzaussage erforderlichen Form formuliert. Sei $\mathcal{M}$ die Menge der zulässigen Mischungen, $\theta$ ihr Satzvektor, $\bar\theta$ der Vektor der politischen Obergrenzen und $R(\theta)$ der resultierende dauerhafte Ertragspfad.
+
+**Annahme A1 (Demografie).** Der Altersquotient folgt dem Szenario A-00-2025 von BSV/BFS und erreicht seinen Höhepunkt vor 2075.
+
+**Annahme A2 (Leistungen).** Die Ersatzquote wird real konstant gehalten; keine Leistungskürzung steht als Anpassungsmarge zur Verfügung.
+
+**Annahme A3 (Basenerosion).** Die Treibstoffbasis erodiert mit konstanter Rate $g_{MO} > 0$; die Kapital- und Vermögensbasen wachsen mindestens so schnell wie das BIP.
+
+**Annahme A4 (Automatisierung).** Die Lohnquote fällt zwischen 2025 und 2100 monoton von 0,60 auf 0,50 und ist danach konstant.
+
+**Annahme A5 (Präferenzen und Technologie).** GHH-Präferenzen mit $\eta > 0$; kleine offene Volkswirtschaft mit exogenem Weltzins; Cobb–Douglas-Produktion.
+
+**Annahme A6 (rechtliche Zulässigkeit).** Die Umwidmung der Mineralölsteuer ist in ihrem vollen nicht zweckgebundenen Betrag verfügbar, möglicherweise zum Preis einer Verfassungsänderung; die anderen Instrumente sind auf der gesetzgeberischen Ebene des Bundes ohne kantonale Zustimmung verfügbar.
+
+**Annahme A7 (Einnahmenkonsistenz).** Für jedes $\theta$ tragen die Haushalte in Barwert genau $R(\theta)$.
+
+**Annahme A8 (politische Obergrenzen).** $\bar\theta^W = 0.5$ Prozent, $\bar\theta^I = 20$ Prozent, $\bar\theta^K = 3$ Prozent, $\bar\theta^{MO} = 2$ Mrd., $\bar\theta^{FTT}$ = der ertragsmaximierende Satz.
+
+**Proposition 1 (Existenz).** *Unter A1–A8 ist die Menge*
+
+$$\mathcal{F} = \{\theta \in \mathcal{M}: G_0(\theta) \le 0,\; A_t(\theta) \ge 0.5 E_t \;\forall t \le 2075,\; \theta \le \bar\theta,\; \tau_t = \tau_0,\; \theta^{VAT}=0\}$$
+
+*genau dann nicht leer, wenn*
+
+$$\underbrace{R^{*}}_{\text{erforderlicher dauerhafter Ertrag}} \;\le\; \underbrace{\bar\theta^{K} B^{K}_0 + \bar\theta^{W}B^{W}_0 + \bar\theta^{I}B^{I}_0 + \bar\theta^{MO}B^{MO}_0}_{\text{maximaler zulässiger Ertrag bei den politischen Obergrenzen}}, \qquad (10)$$
+
+*wobei $R^{*}$ der dauerhafte Ertrag ist, der $G_0(R^{*}) = 0$ löst.*
+
+*Proof sketch.* $G_0$ ist stetig und streng fallend in jedem $\theta^k$ und im Umfang $\lambda$ (nach A3, A7 und der Monotonie der Fondsrekursion im Ertrag); die zulässige Menge ist daher eine abgeschlossene obere Menge in $\lambda$. Nicht-Leerheit ist äquivalent dazu, dass der maximal zulässige Ertrag $R^{*}$ dominiert, was (10) ist. Die Richtung der Hinlänglichkeit ist konstruktiv: Der Bisektionsalgorithmus von Anhang C erzeugt ein $\lambda^{*}$ und den zugehörigen Satzvektor. $\square$
+
+### 6.2 Die Kalibrierung und die Marge, die sie lässt
+
+**Corollary 1 (Kalibrierung).** *Im kalibrierten Automatisierungsszenario ist der erforderliche dauerhafte Ertrag $R^{*} \approx 7.0$ Mrd. (2025-äquivalent). Mit $\bar\theta^{MO} = 2$ Mrd., $\bar\theta^K = 3$ Prozent, $\bar\theta^W = 0.5$ Prozent und $\bar\theta^I = 20$ Prozent beträgt der maximal zulässige Ertrag $2.0 + 6.7 + 6.4 + 6.0 = 21.1$ Mrd., sodass $\mathcal{F} \ne \emptyset$ mit einer Marge von drei zu eins. Die Marge ist politisch und nicht arithmetisch bestimmt: Bei einer restriktiven Kombination (keine Umwidmung der Mineralölsteuer, weite Lesart von Art. 86; eine Kapitalabgabe mit Obergrenze 1 Prozent; eine Vermögensteuer zum Referenzsatz von 0,33 Prozent; eine Erbschaftsteuer mit Obergrenze 5 Prozent) beträgt der maximal zulässige Ertrag $2.2 + 4.2 + 1.5 = 7.9$ Mrd., eine Marge von 13 Prozent. Wird die Kapitalabgabe stattdessen auf 0,5 Prozent begrenzt, fällt das Maximum auf $1.1 + 4.2 + 1.5 = 6.8$ Mrd. $< 7.0$ Mrd. und $\mathcal{F} = \emptyset$.*
+
+Die Marge wird auf Basen berechnet, von denen angenommen wird, dass der Staat sie vollständig erreicht. Netto von Vermeidung und von der Freistellung der Säulen bepreist, fällt der maximal zulässige Ertrag der restriktiven Kombination von 7,93 Mrd. CHF auf 6,75 gegenüber einem Bedarf von 7,0, sodass aus der Marge von 13 Prozent ein Fehlbetrag von 4 Prozent wird; die grosszügigen Obergrenzen von A8 erfüllen den Bedarf weiterhin um den Faktor 2,7 (Anhang M). Das Existenzresultat ist daher von der Basis ebenso abhängig wie von den Obergrenzen, und das Papier berichtet beides.
+
+### 6.3 Die Mineralölfalle
+
+**Corollary 2 (die Mineralölfalle).** *Die Umwidmung hat eine Zusatzlast von null je erhobenem Franken, weil sie keine neue Last schafft, sondern eine bestehende umleitet, und sie sollte daher in jeder Mischung zuerst ausgeschöpft werden. Aber sie wird auf der Nachhaltigkeitsdimension dominiert: Ihr Ertrag ist auf etwa 2 Mrd. CHF begrenzt und ihre Basis zerfällt mit $g_{MO} = 2$ Prozent pro Jahr, sodass jede Mischung, die sich für mehr als ein Viertel des Bedarfs auf sie stützt, die Reservenrestriktion vor 2050 nicht mehr erfüllt. Sie ist eine Brücke, und ihre Spannweite ist durch die Rate begrenzt, mit der die Treibstoffbasis schrumpft.*
+
+Korollar 1 ist ein bedingtes Ergebnis und wird als solches dargestellt. Die Nicht-Leerheit von $\mathcal{F}$ ist keine Aussage darüber, dass eine Reform stattfinden wird; sie ist die Aussage, dass die Restriktionsmenge *gegeben* die Obergrenzen von A8 nicht leer ist. Die bindende Annahme ist die Kapitaleinkommensabgabe zu 3 Prozent, ein Instrument, über das nie abgestimmt wurde und das der Bundesrat in dieser Form nicht befürwortet hat. Der nächste Abschnitt prüft diese Annahme, und die Prüfung scheitert.
+
+### 6.4 Die politische Obergrenze
+
+**Proposition 2 (die Aporie bei endogenen Obergrenzen).** *Sei $\bar\theta^{\text{pol}}$ der grösste Satz eines Instruments, bei dem der vorhergesagte Ja-Anteil von Proposition F.1 die Hälfte erreicht, geschätzt auf den Referenden von 2015, 2022 und 2026. Unter jeder der beiden Spezifikationen von Anhang F und bei den dort kalibrierten Medianwählerlasten gilt*
+
+$$\bar\theta^{\text{pol}}_k < \theta^{*}_k \quad \text{für jedes Instrument } k,$$
+
+*sodass $\mathcal{F}^{\text{pol}} = \emptyset$: die Menge der Massnahmen, welche die Nachhaltigkeitsrestriktion erfüllt, ist politisch leer.*
+
+*Proof sketch.* Der vorhergesagte Ja-Anteil bei $\theta^{*}_k$ liegt für alle fünf Instrumente unter der Hälfte, unter beiden Spezifikationen (Tabelle 14), und der Ja-Anteil ist monoton fallend im Satz. Daher liegt die Obergrenze für jedes unter dem erforderlichen Satz, und der Schnitt über die Instrumente ist leer. $\square$
+
+Die Proposition ist bedingt auf die Kalibrierung der Medianwählerlast und auf die Familie der beiden Modelle; sie ist nicht bedingt auf die Obergrenzen von A8, die sie ersetzt. Ihr substanzieller Gehalt ist die Richtung: Die Endogenisierung der Obergrenzen beseitigt das konstruktive Ergebnis, statt es zu bestätigen.
+
+**Dies ist das Ergebnis des Kapitels.** Die Reihenfolge zählt, und es ist die Stelle, an der sich dieses Papier am unwohlsten fühlt. Korollar 1 stellt fest, dass die zulässige Menge nicht leer ist, wenn die Obergrenzen als gegeben genommen werden. Proposition 2 zeigt, dass die Obergrenzen, welche dieses Ergebnis liefern, über dem Niveau liegen, auf dem die Massnahmen eine Mehrheit finden, sodass die Menge, welche die Nachhaltigkeitsrestriktion übersteht, politisch leer ist.
+
+Beide Aussagen werden hier berichtet und nicht die genehmere von beiden, weil ein Papier, das seine Obergrenzen behauptet und dann nur das Ergebnis berichtet, das sie erkaufen, nichts geprüft hat. Das konstruktive Ergebnis von Abschnitt 6 ist daher in einem stärkeren Sinne von Annahme A8 abhängig, als jener Abschnitt ursprünglich behauptete: nicht nur, dass die Obergrenzen erklärt sind, sondern dass ihre Endogenisierung das Urteil umkehrt.
+
+### 6.5 Die KI-Dividende und die Existenzbedingung
+
+Die Existenzbedingung von Abschnitt 6.1 ist eine Ungleichung zwischen dem erforderlichen Ertrag und dem maximal zulässigen Ertrag. Die KI-Dividende geht als dritter Term in diese Ungleichung ein, und sie ist der einzige Term, der überhaupt keine Steuer verlangt.
+
+**Proposition 3 (die KI-Dividende).** *Sei $\Delta^{AI}$ der jährliche Nettoeffekt der drei Kanäle auf den AHV-Saldo. Dann ist*
+
+$$\Delta^{AI} = \tau_t W_t\Big[\big(1-\delta_t(1-\eta_U)\big)\big(1+\gamma\theta_C s_t\big) - (1-\delta_t)\Big] + A^0\,\delta_A\,\theta_{AI},$$
+
+*was positiv ist, sobald $\delta_t\eta_U + \gamma\theta_C s_t > 0$, das heisst, sobald Partizipation oder Komplementarität überhaupt wirkt. Die Bedingung für eine positive Dividende ist daher nicht restriktiv; die Frage ist ihre Grösse.*
+
+Die Kalibrierung $\eta_U = 0.30$, $\gamma = 0.20$, $\theta_C = 0.20$, $\theta_U = 0.25$, $\delta_A = 0.10$ und $\theta_{AI} = 0.50$ — jede innerhalb des Bereichs, den die Literatur stützt, und jede erklärt statt geschätzt — ergibt den Pfad von Figure 7.
+
+**Corollary 3 (die Grösse der Dividende).** *Die Dividende beträgt 0,29 Mrd. CHF pro Jahr im Jahr 2035, steigend auf 4,4 Mrd. CHF bis 2100, mit einem Bereich von 0,15 bis 0,43 im Jahr 2035 über das Parameterband. Sie ist daher 3,7 Prozent des Finanzierungsbedarfs von 7,9 Mrd. CHF im Jahr 2035, und sie ersetzt nicht die Kapitaleinkommensabgabe, welche den gesamten Bedarf liefert und nicht ein Dreissigstel davon.*
+
+**Corollary 4 (die Verbindung zum Rentenalter).** *Wenn die Beseitigung unattraktiver Arbeit die effektive Erwerbsquote der Altersgruppe 60 bis 67 hebt, senkt die Dividende auch den Schwellenwert $\bar e$ von Proposition 5. Der Mechanismus ist der, den das Papier braucht, weil das Trilemma auf diese eine Bedingung zusammenfiel: Arbeit, die weniger wie ein Fliessband ist, ist Arbeit, welche die Kohorten, die der Hebel berührt, eher zu tun bereit sind.*
+
+![Figure 7](../figures/fig7_ai_dividend.png)
+
+**Figure 7.** Die KI-Dividende unter der Basiskalibrierung und dem Parameterband, 2026–2100, Mrd. CHF pro Jahr.
+
+Die Sektorenzusammensetzung der Schweizer Beschäftigung setzt die Dividende an den oberen Rand des Bandes statt in seine Mitte: Anhang O teilt die sechs Sektoren hinter dem Aggregat auf und erhält 0,41 Mrd. CHF im Jahr 2035, sodass die zentrale Schätzung des Papiers von 0,29 das konservative Ende seines eigenen Bandes ist und die Zusammensetzung, nicht der Parameter, sie bewegt.
+
+Die Proposition ist mit ihrer Grenze zu lesen. Die Dividende ist ein Bruchteil eines Verlusts, keine Einnahmequelle, und sie ist kleiner als die Unsicherheit im Verlust selbst: Das Automatisierungsszenario bewegt den Bedarf um den Faktor drei, während die Dividende ihn um vier Prozent bewegt. Sie wird berichtet, weil ein Papier, das Automatisierung nur als Bedrohung modelliert, die halbe Geschichte erzählt hat, und weil die Hälfte, die es auslässt, die Hälfte ist, um die es in der politischen Debatte tatsächlich geht.
