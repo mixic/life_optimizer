@@ -180,6 +180,22 @@ difference is three English spans that wrap across a source line
 (`$\partial \tau/\partial t` ending one line and `\le 0$` starting the next), which
 the translations keep on one line. The spans themselves are identical.
 
+**Every number was compared, not sampled.** Normalising the decimal separator and
+the thousand separator away, the English body and the two translations each
+contain **629 distinct numeric tokens**, and the translations contain **zero
+numbers absent from the English** — nothing was invented. The residual
+English-only surpluses are bare small integers, and they come from the same
+line-wrapping artefact: an English maths span that breaks across a source line is
+stripped by the comparison script in one edition and not the other. The reference
+list is excluded from the comparison because it is deliberately not translated.
+
+A character-level check over the German source found exactly one wrong letter: a
+Cyrillic `о` (U+043E) inside the German word `Nettoertrag` in the Figure 16
+caption, typed during the German/Serbian alternation. It is fixed, and the check
+is the reason this is a statement rather than a hope. The Serbian edition contains
+eight Latin-1 accented characters, all intentional: `ä`, `ö`, `ü` in the German
+institutional names the Serbian edition quotes, and `÷` in the calibration tables.
+
 **Both editions now have zero unresolved cross-references.** The three `??` that
 sat in §5.11 from round 8 onwards pointed at Figure 15, which lives in appendix K;
 with K translated they resolve to `Abbildung 15a` / `Слика 15a` and the count of

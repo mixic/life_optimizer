@@ -1486,7 +1486,7 @@ Die zweite ist **verhaltensbezogen**. Bei den fraglichen Sätzen regiert die Ela
 
 ![Figure 16](../figures/fig16_frictions.png)
 
-**Figure 16.** (a) Nettоertrag der beiden Instrumente gegen den Satz, mit dem Ertrag, den jedes erbringen muss, und der politischen Obergrenze von A8; der erforderliche Satz der Vermögensteuer liegt jenseits ihrer Obergrenze, der der Abgabe weit innerhalb der ihren. (b) Die marginale Zusatzlast je Franken mit dem Vermeidungskanal, gegenüber der reibungslosen Zahl von Tabelle 2.
+**Figure 16.** (a) Nettoertrag der beiden Instrumente gegen den Satz, mit dem Ertrag, den jedes erbringen muss, und der politischen Obergrenze von A8; der erforderliche Satz der Vermögensteuer liegt jenseits ihrer Obergrenze, der der Abgabe weit innerhalb der ihren. (b) Die marginale Zusatzlast je Franken mit dem Vermeidungskanal, gegenüber der reibungslosen Zahl von Tabelle 2.
 
 **Table 22. Der maximal zulässige Ertrag der beiden Kombinationen, mit und ohne Reibungen**
 
