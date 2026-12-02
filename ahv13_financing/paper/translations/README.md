@@ -133,16 +133,24 @@ Two things are specific to the translations and are checked rather than assumed:
 | Appendix D Generational accounts, E Discounting sensitivity (Table 13) | done | done |
 | Appendix F Endogenous political ceilings (Table 14) | done | done |
 | Appendix G Doctrinal assessment of the instruments | done | done |
-| Appendix H–O | pending | pending |
+| Appendix H Synthetic population (Table 15) | done | done |
+| Appendix I The incidence of a shifted levy (Table 16) | done | done |
+| Appendix J–O | pending | pending |
 
-Current size: German 28,714 words / 62 pages, Serbian 26,828 words / 58 pages; both
+Current size: German 29,585 words / 64 pages, Serbian 27,672 words / 60 pages; both
 report zero overfull boxes. The English source is 37,538 words of body text, so
-roughly 4,500 words per language remain, in H and I, J and K, L and M, and N and O.
+roughly 3,400 words per language remain, in J and K, L and M, and N and O.
 
 Some of the appendices carry tables without a caption in the English edition (B,
 D, and the two in F), so they consume no table number; that is why Table 13 opens
 appendix E and Table 14 sits in F.3, and the numbering matches the English
 edition rather than being renumbered by the translation.
+
+Table 15 is the largest table in the paper — thirty data rows in seven columns.
+`build_paper.table_env` switches it to `\scriptsize` on its own because it has
+more than twenty rows, and the rendered page was inspected: all thirty rows fit
+one page and the long row labels (`Einzelperson (erwerbstätig)`) wrap inside their
+column rather than overflowing it.
 
 **Statute citations change form, deliberately.** The English edition writes
 `Article 86 BV` in running prose and `Art. 86` only where it quotes the German
