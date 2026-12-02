@@ -1464,7 +1464,7 @@ Referendum & Yes share & Median voter's cost & Visibility \\
 
 A model in which the vote follows the voter's own cost is \textbf{rejected by the data}. The 2015 inheritance tax left the median voter unharmed and was rejected by 71 to 29, while the 2026 VAT increase, which hit every household, was rejected by 55 to 45. A one-dimensional own-cost model predicts the opposite ordering of margins, and the prediction is not close.
 
-Two specifications are therefore estimated, and both fit:
+Two specifications are therefore estimated, and both fit. What three national observations cannot do is separate the urban-rural gradient from the canton effect from the language region, which is what the municipal counts of the same vote would do; Appendix N carries the estimator for them and the schema it needs, and it is not run here because the counts are published as per-municipality pages rather than as a dataset.
 \begin{table}[htbp]
 \centering
 \small
@@ -1868,6 +1868,59 @@ The \textbf{levy survives with a thin margin}: 2.59 per cent against 3, which is
 And the \textbf{restrictive combination of Corollary 1 empties}. Its maximum admissible yield falls from CHF 7.93 bn to 6.75 on the priced base, against a requirement of 7.0, so the 13 per cent margin that the paper reports becomes a 4 per cent shortfall. The generous ceilings survive, at 18.7 bn against 7.0.
 
 The two frictions are declared and not estimated, and the direction of the error is stated: a larger unreachable share lowers the yield and a larger elasticity lowers it further, so the band runs one way, and the paper reports the band rather than the point.
+
+\section{The municipality-level vote estimator, and the data it needs}
+
+The political model of Appendix F rests on three national referendums. The vote of 29 November 2026 was counted in about 2,100 municipalities, and those counts identify something the three national points cannot: a cross-section of the same electorate, in which the urban-rural gradient, the language-region gradient and the cantonal effects can be separated, and in which the cantonal majority can be predicted from the same coefficients that predict the popular one.
+
+This appendix is the estimator and the protocol. It is not an estimate: the municipal data are published as per-municipality pages and cantonal summaries, not as a dataset, and the paper's political conclusions therefore still rest on the three points of Appendix F.
+
+\textbf{The estimator.} A binomial logit of the yes share on the predicted own cost of the measure, an urbanity class, a language-region dummy and the log of population, with a fixed effect for every canton, estimated by maximum likelihood with the number of valid votes as the binomial count. The canton effects absorb everything that is constant within a canton, which is where most of the variance in Swiss referendums lives. The popular majority is the vote-weighted mean of the fitted probabilities; the cantonal majority is the count of cantons whose own-weighted mean exceeds one half.
+\setcounter{table}{22}
+\begin{table}[htbp]
+\centering
+\caption{The data the estimator needs}
+\small
+\begin{tabularx}{\textwidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Column & Meaning \\
+\midrule
+municipality\_id & BFS municipality number \\
+canton & two-letter canton code \\
+yes\_share & yes share of the valid votes, 0 to 1 \\
+turnout & share of registered voters who voted \\
+population & resident population \\
+urbanity & 1 = core city, 2 = suburban, 3 = intermediate, 4 = rural \\
+language & de, fr or it \\
+own\_cost & predicted burden on the median voter, per cent of income \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Note}: the own-cost variable is the one the paper computes for the instruments, so the estimator links the vote to the incidence model rather than to a proxy. The BFS publishes the municipality register with population and the urbanity typology; the vote counts are published by the cantonal statistical offices and by the Bundeskanzlei.
+\setcounter{table}{23}
+\begin{table}[htbp]
+\centering
+\caption{The estimator on a synthetic panel, as a check that it recovers what it put in}
+\small
+\begin{tabularx}{\textwidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Parameter & True value & Recovered & Error \\
+\midrule
+const & -0.360 & -0.362 & -0.002 \\
+own cost & -0.900 & -0.859 & +0.041 \\
+urban & 0.420 & 0.419 & -0.001 \\
+french & -0.220 & -0.246 & -0.026 \\
+log pop & 0.020 & 0.020 & -0.000 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Note}: 2,100 synthetic municipalities, generated from a documented process with the reported urban-rural structure; the parameters are chosen and then recovered, so nothing in this table is an estimate of Swiss voting behaviour. The check exists because an estimator that cannot recover a known parameter on synthetic data cannot be trusted on real data, and because the replication package should not contain a file that has never been run. The run converges in under a second and recovers the four parameters of interest within 0.05.
+
+\textbf{What the estimator would add, and what it would not.} It would identify the urban-rural gradient instead of imposing it, and it would produce the two majorities from one set of coefficients, which the three-point model cannot do at all. It would not identify the counterfactual: the vote was held on one instrument, so the cross-section says what separates municipalities that voted yes from those that voted no on \emph{that} instrument, and the transfer to a capital levy remains an extrapolation. That is the same limit Appendix F reports, one level down.
+
+\textbf{To run it.} Place the file at any path and call the module with that path as its only argument. It validates the schema, fits the logit, and writes the canton means, the popular majority and the cantonal count to a JSON file in the output directory.
 
 
 

@@ -839,6 +839,51 @@ Remaining: Task 1 waits for the ATLAS component table, Task 4 for the municipal 
 the relocation channel of Task 3 for the cantonal base-migration data. All three protocols are
 written.
 
+## Version 6.4 addendum: the municipal estimator, built and checked on synthetic data
+
+### Task 4, to the limit of the data
+
+Appendix N carries the estimator the municipal counts would need. A binomial logit of the yes
+share on the predicted own cost, an urbanity class, a language-region dummy and log population,
+with a canton fixed effect, estimated by maximum likelihood with the number of valid votes as
+the binomial count. The popular majority is the vote-weighted mean of the fitted probabilities
+and the cantonal majority is the count of cantons whose own mean exceeds one half, so the two
+majorities come out of one set of coefficients, which the three-point model cannot deliver at
+all.
+
+The estimator is run on a synthetic panel of 2,100 municipalities generated from a documented
+process, and it recovers the parameters it put in: the own-cost slope at −0.859 against a true
+−0.900, the urban dummy at 0.419 against 0.420, the language dummy at −0.246 against −0.220,
+and both nuisance parameters within 0.002. Table 24 reports it and says in the note that
+nothing in it is an estimate of Swiss voting behaviour. The check exists because an estimator
+that cannot recover a known parameter cannot be trusted on real data, and because a replication
+package should not carry a file that has never been run.
+
+What it would add: the urban-rural gradient identified instead of imposed, and the cantonal
+majority computed rather than asserted. What it would not: the transfer from the voted
+instrument to a capital levy, which remains the extrapolation Appendix F reports one level up.
+The data are published as per-municipality pages, not as a dataset, and the schema in Table 23
+is what the file would have to contain.
+
+### Delta table, updated
+
+| Item | v1 (November 2026) | v2 | Where |
+|---|---|---|---|
+| Fiscal baseline | BSV August 2025: −4.2 bn in 2035, fund 60 / 33 per cent | BSV July 2026: −4.9 bn, 51 / 23 per cent; measured, not adopted | Appendix J |
+| Intertemporal gap G0 | 551 bn | 566 bn if the baseline is switched | Appendix J |
+| Required permanent revenue | 7.0 bn | 7.3 bn if switched | Appendix J |
+| Within-cohort layer | five quintiles, multiplier 1.33 | thirty cells, 1,000 draws, family differential 1.28 [1.12, 1.46] | Section 5.10, Appendix H |
+| Legal position | three paragraphs, a score | eight-section doctrinal memorandum | Appendix G |
+| Wage shifting of the levy | a limitation, sign stated wrong | Corollary 5, turning point at 0.6 | Section 6.8, Appendix I |
+| Automation scenario | two scenarios | break-even at a labour share of 0.447 | Section 5.6 |
+| Hybrid packages | excluded by construction | sixteen-cell grid, excess burden up fifty-four times | Section 5.11, Appendix K |
+| Pillar 2 / 3a | one stock of saving | split; the exemption consumes the wealth tax's headroom and reverses the ranking | Appendix L |
+| Tax frictions | relocation band only | the levy at 86 per cent of its ceiling, the wealth tax beyond it, the restrictive margin gone | Appendix M |
+| Municipal vote model | three national observations | estimator built and validated on a synthetic panel, schema and protocol specified, no results | Appendix N |
+
+Ten of eleven rows are delivered or measured. What is left is the sector-differentiated
+automation of Task 5, which is the last item that does not wait for data.
+
 ## Scope note, moved out of the paper
 
 The following paragraph was Section 12 of the paper and is now here, because a change
