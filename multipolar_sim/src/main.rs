@@ -35,6 +35,17 @@ mod blocks;
 mod economy;
 mod export;
 mod game;
+/// The four-region Monte Carlo of
+/// documents/Extraction_Financialization_and_the_Automation_Trap.md §2:
+/// extraction, financialisation, resource nationalism and automation-dampened
+/// development.
+///
+/// Allowed to be partly unused by the binary on purpose, in the same way as
+/// information and spoiler: the module is the deliverable for that document
+/// and its test module is where the four refinements are checked. --geo runs
+/// it from this binary.
+#[allow(dead_code)]
+mod geopolitical_regimes;
 /// The information layer of `documents/INFORMATION_WARFARE.md` -- legitimation, credibility as a
 /// depletable stock, and the public-good failure in verification.
 ///
@@ -3119,6 +3130,14 @@ fn run_psyche(base: &Args) {
 }
 
 fn main() {
+    // `--geo` is parsed by its own module, so it is dispatched before this
+    // binary's parser sees it: the two flag sets do not overlap, and the
+    // four-region model has no reason to enter the world simulator's config.
+    if std::env::args().nth(1).as_deref() == Some("--geo") {
+        geopolitical_regimes::run_cli();
+        return;
+    }
+
     let args = parse_args();
 
     if args.scenarios {

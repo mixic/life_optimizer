@@ -396,12 +396,45 @@ repository root:
 | `ai.rs`         | AI as a player and AI as a tool: the two rival hypotheses, and the verdicts     |
 | `information.rs`| The information layer of `INFORMATION_WARFARE.md`: legitimation, credibility as a depletable stock, endogenous war onset |
 | `strategies.rs` | The two strategies of `STRATEGY_COMPARISON.md`: buying the peace against buying the war, on one budget and one clock |
+| `geopolitical_regimes.rs` | The four-region game of `Extraction_Financialization_and_the_Automation_Trap.md`: extraction, financialisation, resource nationalism and automation-dampened development, run with `--geo` |
 | (no longer here) | The psychological layer moved to the `human_capacity` library crate, so the workflow model can compose with it instead of copying it |
 | `simulation.rs` | The Monte Carlo: one run, and the ensemble over many                            |
 | `pension.rs`    | The AHV/pension channels the simulated world implies                            |
 | `report.rs`     | Terminal presentation                                                           |
 | `export.rs`     | CSV for plotting: per-year quantiles, per-run end states, exposure and leverage |
-| `main.rs`       | CLI, argument parsing,`--sweep`, `--compare`, `--ai`, `--information`, `--strategies`, `--psyche`    |
+| `main.rs`       | CLI, argument parsing,`--sweep`, `--compare`, `--ai`, `--information`, `--strategies`, `--psyche`, `--geo`    |
+
+## The four-region game: extraction, financialisation, nationalism and the automation trap
+
+`--geo` runs the model of
+[`documents/Extraction_Financialization_and_the_Automation_Trap.md`](../documents/Extraction_Financialization_and_the_Automation_Trap.md),
+which asks whether the next region in line for the "producer" role can still graduate the way
+Japan, Korea, Taiwan and China did once automation is eroding labour's bargaining position
+everywhere at once. It is a separate model from the world simulator: four regions, forty years,
+and a question about development rather than about the game between blocs.
+
+```
+cargo run -p multipolar_sim -- --geo --runs 10000 --automation-dampening 0.9
+```
+
+Four refinements over the chapter's first draft, and each is checked by a test in the module:
+
+- **Governance has a law of motion.** It drifts towards stability outside conflict and erodes
+  during it, so the conflict trap is inside the model instead of an exogenous constant.
+- **The wage index is bounded and conflict bites.** The index is clamped to `[0.01, 1.0]` and an
+  active conflict year multiplies the increment by `-0.35`, so war stalls development rather
+  than only raising the probability of nationalism.
+- **Nationalism is reversible.** Adoption is a small hazard that rises after lived conflict and
+  unwinds when governance is high and speculation has subsided. The draft's one-way hazard
+  saturated at 87 per cent even with no conflict at all, which was a property of the hazard and
+  not of the world.
+- **China starts below the threshold the model applies**, so the automation switch can move it.
+
+The numbers the chapter reports are the module's output, and they are smaller than the draft's:
+the Frontier region's Lewis-transition probability falls from 25.6 to 16.0 per cent when
+automation dampening is switched on, not from 36.2 to 2.9. The chapter says why, and the reason
+is itself a finding: the draft's reported automation path implied a share near its 0.85 bound,
+which four decades of 4.5 per cent growth from 0.08 does not reach.
 
 ## Information warfare: making the war rate an output instead of an assumption
 
