@@ -122,19 +122,20 @@ Two things are specific to the translations and are checked rather than assumed:
 | §6.1–§6.5 (Propositions 1–3, Corollaries 1–4, Figure 7) | done | done |
 | §6.6–§6.8 (Proposition 4, Corollary 5, Figure 8) | done | done |
 | §7 Financing under a stochastic business cycle (Figures 9–11, Tables 9–10) | done | done |
-| §8–§11 | pending | pending |
+| §8 Positive and normative analysis (Table 11) | done | done |
+| §9.1–§9.2 The referendum condition and Proposition 5 (Table 12, Figure 12) | done | done |
+| §9.3–§11 | pending | pending |
 | References heading | pending | pending |
 | Appendix A–O | pending | pending |
 
-Current size: German 19,279 words / 41 pages, Serbian 18,079 words / 39 pages; both
+Current size: German 21,481 words / 46 pages, Serbian 20,176 words / 44 pages; both
 report zero overfull boxes. The English source is 37,538 words of body text, so
-roughly 16,000 words per language remain. Batches are translated in order, and
+roughly 14,000 words per language remain. Batches are translated in order, and
 each batch is rebuilt and checked against the English source before the next one
 starts.
 
-Sections 1 to 7 are complete. What remains is §8 (positive and normative
-analysis), §9 (the policy-feasibility map), §10 (limitations), §11
-(conclusions) and the fifteen appendices.
+Sections 1 to 8 and §9.1–§9.2 are complete. What remains is §9.3, §10
+(limitations), §11 (conclusions) and the fifteen appendices.
 
 **A partial edition shows `??` where a cross-reference points into a section that
 has not been translated yet.** §5.11 refers three times to Figure 15, which lives
@@ -185,3 +186,14 @@ These are recorded in `code/build_translation.py` and in the two Markdown files:
   `../figures/`; the translations write into `paper/translations/<lang>/` and
   refer to `../../../figures/`. The relabelling is done in
   `build_translation.install_figure_path`, not in the Markdown.
+- **Six-column tables are re-laid-out.** `build_paper.table_env` has a dedicated
+  spec for six-column tables with fixed columns of 1.6, 1.9, 2.05 and 1.15 cm.
+  The 1.15 cm efficiency column cannot hold a translated cell — the German
+  `0,037 (Opportunitätskosten nicht bepreist)` and the Serbian
+  `0,037 (опортунитетни трошак није процењен)` both overflow it, and no number
+  of soft hyphens rescues a 20-letter word in a 1.15 cm box.
+  `build_translation.install_table_width` rewrites the tabularx spec for those
+  tables to `p{w1}` plus five equal `X` columns, leaving every other table to
+  the shared converter. This is the second deliberate divergence from the English
+  layout, and it is also a third piece of evidence that the English tables are
+  laid out badly: the English edition overflows the same column.

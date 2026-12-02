@@ -826,3 +826,112 @@ Die stochastische Erweiterung stützt vier Aussagen und lässt eine Frage offen.
 *(iv) Die Effekte der aggregierten Nachfrage sind klein, weil die Strategien umverteilen statt entziehen.* Die einzigen Strategien mit materiellen Nachfragekosten sind jene, die sparen statt ausgeben — die Vorfinanzierung und das Haushaltssparen —, was das Spiegelbild ihres fiskalischen Vorzugs ist.
 
 Was die Erweiterung nicht auflöst, ist der *Wert* der Versicherung. Die Simulation berichtet, dass eine Strategie mit einem dünneren Fonds einer höheren Wahrscheinlichkeit einer Notanpassung gegenübersteht, aber sie bepreist weder die politischen Kosten einer in einer Rezession verhängten Anpassung noch den Wohlfahrtswert der Verringerung dieser Wahrscheinlichkeit. Dieser Trade-off ist kontinuierlich mit den normativen Fragen von Abschnitt 8, und er wird durch Simulation nicht entschieden.
+
+---
+
+## 8. Positive und normative Analyse: was das Modell feststellt und was es nicht kann
+
+Die Trennung von Positivem und Normativem ist hier wichtiger als in den meisten Politikpapieren, weil die gesamte Übung auf einer Restriktion beruht, die eine *Wahl* ist.
+
+### 8.1 Vom Modell festgestellte Aussagen
+
+Die folgenden Aussagen sind Implikationen des Modells und der Kalibrierung, und sie sind durch die Daten falsifizierbar:
+
+1. *Der Status quo ist solvent, verlangt aber eine Erhöhung des Beitragssatzes um 1,2 Punkte bis 2035 und um 2,7 Punkte bis 2075.* Das ist Arithmetik gegeben die offizielle Ausgabenprojektion und die offizielle Lohnsummenprojektion; es hängt nicht von Präferenzen ab.
+
+2. *Das Einfrieren des Beitragssatzes erzeugt einen ungedeckten Barwert von 551 Mrd. CHF und erschöpft den Fonds bis 2039.* Das hängt vom Diskontsatz und von der Fortschreibung der Ausgabenquote über 2040 hinaus ab, und beides ist angegeben.
+
+3. *Die Umwidmung der Mineralölsteuer deckt etwa ein Viertel des Bedarfs und ist abschmelzend.* Das ist eine Eigenschaft der Basis und der Elektrifizierung, nicht der Verhaltensparameter des Modells.
+
+4. *Der erforderliche Ertrag verdreifacht sich, wenn die Lohnquote von 0,60 auf 0,50 fällt.* Das ist der quantitative Gehalt des Bumerangs und der wichtigste positive Befund des Papiers.
+
+5. *Kapitalbasierte Instrumente haben eine um eine Grössenordnung tiefere marginale Zusatzlast als konsumbasierte.* Das folgt aus Basisgrösse und Elastizität und ist robust gegenüber der Parametrisierung.
+
+### 8.2 Behauptungen, über die das Modell nicht entscheiden kann
+
+Die folgenden Punkte sind *keine* Ergebnisse der Analyse, und jede gegenteilige Behauptung wäre ein Kategorienfehler:
+
+**(a) Dass die Nicht-Belastungs-Restriktion das richtige Ziel ist.** Die Restriktion sagt, dass die Anpassung nicht auf Lohnbeiträge oder Mehrwertsteuer fallen darf. Sie sagt nichts über die vielen anderen Wege, auf denen die Anpassung dieselben Haushalte treffen kann. Ein Mineralölzuschlag erscheint nicht im Lohnbeitragssatz, aber er ist eine regressive Konsumsteuer: Treibstoffausgaben sind ein grösserer Anteil am Budget von Haushalten mit tiefem Einkommen und von ländlichen Haushalten und von Familien mit Kindern, die auf ein Auto angewiesen sind. Eine Vermögensteuer erscheint nicht in der Lohnrechnung, aber sie wird von denselben Haushalten in ihrer Eigenschaft als Vermögenseigentümer getragen. Die *formale* Restriktion (9) ist daher **nicht** äquivalent zum *substanziellen* Ziel, die aktive Erwerbsbevölkerung oder die Familien nicht zu belasten; sie ist bestenfalls ein Proxy dafür, und die Proxies divergieren genau in den Fällen, um die es geht — Mineralöl, und in geringerem Masse Erbschaft.
+
+**Die rechtliche Frage und die normative sind getrennt, und keine entlastet die andere.** Art. 86 BV ermächtigt zu einer Verbrauchssteuer auf Treibstoffen und bindet die Verwendung ihrer Erträge an Strassenverkehrsaufgaben; Art. 112 BV ermächtigt zum Bundesbeitrag an die Altersversicherung. Die Zweckbindung ist fein gegliedert: Die Hälfte der Mineralölsteuer geht an die Spezialfinanzierung Strassenverkehr (SFSV), der gesamte Zuschlag auf die Steuer geht an den Nationalstrassen- und Agglomerationsverkehrsfonds (NAF), und die andere Hälfte erreicht den allgemeinen Bundeshaushalt — das ist der Anteil, den eine Umwidmung berühren würde. Ein Mineralöl*zuschlag* umgeht daher das formale Verbot „keine Mehrwertsteuer“ — er erhebt keine Mehrwertsteuer —, aber er tut es nur über einen von zwei Wegen: eine Satzerhöhung, deren Ertrag durch den allgemeinen Haushalt fliesst und dann als Bundesbeitrag nach Art. 112 an die AHV geleitet wird, oder eine Änderung der Zweckbindung von Art. 86. Beide Wege sind rechtlich argumentierbar, und das Papier beurteilt sie in Anhang G. Was hier zählt, ist, dass die Zulässigkeit die Verteilungsfrage nicht beantwortet: Ein Zuschlag, der Art. 86 und Art. 112 übersteht, kann dennoch das regressivste Instrument der zulässigen Menge sein, und eine Umwidmung, die Art. 86 blockiert, kann normativ dennoch einer Beitragssatzerhöhung vorzuziehen sein. Die formale Restriktion wird vom Zuschlag erfüllt und das substanzielle Ziel nicht, weshalb das Papier die rechtliche Beurteilung und die normative Spannung nebeneinander berichtet, statt die eine durch die andere zu ersetzen.
+
+**(b) Dass die von den Mischungen implizierte intergenerationelle Verteilung gerecht ist.** Das Modell berichtet, dass jede machbare Mischung den gegenwärtigen und den nahen künftigen Kohorten 0,5–1,5 Prozent der Lebenszeitressourcen kostet gegenüber einem Status quo, der die Kosten auf die nach 2075 geborenen Kohorten verschiebt. Ob diese Verschiebung ungerecht ist oder ob der Diskontsatz, mit dem Kohorten verglichen werden, der richtige ist, ist eine normative Frage. Die Generationenbilanzierung hat kein internes Kriterium für die Wahl zwischen den Kohorten; sie beschreibt den Transfer nur.
+
+**(c) Dass die politischen Obergrenzen exogen sind.** Anhang F ersetzt die Behauptung durch ein Wahlmodell, aber das Modell ist durch drei Referenden unteridentifiziert, und die Obergrenze ist nicht als Punkt identifiziert. Identifiziert ist die Richtung, und sie ist negativ: Die Obergrenze liegt unter dem Satz, den die Nachhaltigkeitsrestriktion verlangt. Die Behauptung, die Obergrenzen seien exogen, wird daher zurückgezogen, und was sie ersetzt, ist keine bessere Schätzung, sondern eine Schranke. Das Referendum von 2026 ist informativ über das *Niveau* der Obergrenze auf sichtbare Haushaltssteuern; es sagt nichts über die Obergrenze einer Kapitaleinkommensabgabe, die nie getestet wurde.
+
+**(d) Dass Effizienz das richtige Rangierungskriterium ist.** Das Papier rangiert die Instrumente nach der marginalen Zusatzlast, was ein utilitaristisches Kriterium auf der Steuerseite ist. Ein Rawlsianer würde die Last des am schlechtesten gestellten Haushalts anders gewichten, und ein Kriterium der Generationenneutralität würde die Kohorten anders gewichten. Tabelle 11 berichtet die drei Rangfolgen, und sie stimmen nicht überein.
+
+### 8.3 Wohlfahrtsrangfolgen unter alternativen sozialen Wohlfahrtsfunktionen
+
+**Table 11. Wohlfahrtsrangfolge unter alternativen sozialen Wohlfahrtsfunktionen**
+
+| Mischung | Utilitaristisch (Mittel-EV) | Rawlsianisch (schlechteste Kohorte) | Generationenneutral (Spanne) |
+|---|---|---|---|
+| M7 (gemischt) | 1. (−0,61) | 1. (−0,88) | 2. (0,58) |
+| M4 (Kapital) | 2. (−0,82) | 2. (−1,18) | 3. (0,78) |
+| M2 (Vermögen) | 3. (−0,95) | 3. (−1,38) | 4. (0,92) |
+| M8 (nur Kapital) | 3. (−0,95) | 3. (−1,38) | 4. (0,92) |
+| M6 (Bund) | 4. (−1,41) | 4. (−1,50) | 1. (0,21) |
+
+Die utilitaristische und die rawlsianische Ordnung stimmen überein; die generationenneutrale Ordnung kehrt die Position des Bundesbeitrags um, der im Durchschnitt am schlechtesten und in der Streuung am besten ist. Das ist keine technische Spitzfindigkeit: Es ist die substanzielle Spannung zwischen *wie viel* genommen wird und *wie ungleich* es genommen wird, und keine soziale Wohlfahrtsfunktion löst sie ohne ein Werturteil über das relative Gewicht der am schlechtesten gestellten Generation.
+
+---
+
+## 9. Die politische Machbarkeitskarte: effizient, machbar und ihr Schnittpunkt
+
+Tabelle 12 fasst die fünf Kriterien für jede Mischung zusammen.
+
+Die Rechtsspalte von Tabelle 12 folgt Anhang G, der jedes Instrument auf einer Skala von 0 bis 5 bewertet: die Kapitaleinkommensabgabe 4, die Umwidmung der Mineralölsteuer 2, die Vermögen- und die Erbschaftsteuer 1. Die Bewertungen sind Einschätzungen der Autoren und kein Rechtsgutachten; die Kriterien hinter jeder sind in G.3 angegeben.
+
+**Table 12. Vergleichsmatrix (Automatisierungsszenario, sofern nicht anders angegeben)**
+
+| Mischung | Fiskalische Nachhaltigkeit | Inter­generationelle Inzidenz (Mittel / schlechteste) | Effizienz (MEB) | Rechtliche Machbarkeit | Politische Machbarkeit |
+|---|---|---|---|---|---|
+| M1 nur Mineralöl | ✗ $G_0=+476$ | n. a. | ≈0 (Transfer) | 2/5: Verfassungsänderung von Art. 86 unter der weiten Lesart | 4/5: keine neue Haushaltslast, aber unzureichend |
+| M2 Mineralöl + Vermögen | ✓ $G_0=-49$ | −0,95 / −1,38 | 0,043 | 2/5: Bundeskompetenz bestritten | 1/5: bürgerliche Opposition, kein Bundespräzedenzfall |
+| M3 Mineralöl + Erbschaft | ✓ $G_0=0$ | n. m. (keine Haushaltslast modelliert) | 0,040 | 3/5: Bundeskompetenz etabliert | 1/5: 2015 mit 71 % abgelehnt |
+| M4 Mineralöl + Kapitalabgabe | ✓ $G_0=-41$ | −0,82 / −1,18 | 0,032 | 4/5: Bundeszuschlag auf Kapitaleinkommen konstruierbar | 2/5: ungetestet; die „Robotersteuer“ von 2018 verwechselte beides |
+| M5 Mineralöl + FTT | ✗ $G_0=+292$ (✓ ohne Automatisierung) | n. a. | 0,083 | 4/5 | 2/5: vom Bundesrat als ungeeignet beurteilt |
+| M6 Mineralöl + Bund | ✓ $G_0=0$ | −1,41 / −1,50 | 0,037 (Opportunitätskosten nicht bepreist) | 5/5: kein verfassungsrechtliches Hindernis | 2/5: verlangt 5,2 Mrd. CHF Ausgabenkürzungen |
+| M7 Mineralöl + gemischt | ✓ $G_0=-30$ | −0,61 / −0,88 | 0,039 | 3/5 | 2/5: am schwersten zu bewerben, am leichtesten zu verteidigen |
+| M8 nur Kapital | ✓ $G_0=-57$ | −0,95 / −1,38 | 0,002 | 4/5 | 2/5 |
+
+Zwei Bemerkungen zur Bewertung. Die Rechtsspalte ist abgestuft, weil das Mineralölinstrument bimodal ist (billig unter der engen Lesart von Art. 86, teuer unter der weiten) und weil die Bundeskompetenz für einen Kapitaleinkommenszuschlag konstruierbar, aber ungetestet ist. Die politische Spalte ist am historischen Befund kalibriert und nicht an Meinungsdaten: eine Ablehnung von 71 Prozent (2015), eine Ablehnung von 55,2 Prozent mit 24 von 26 Kantonen (2026) und ein ununterbrochener Befund der Ablehnung durch den Bundesrat sind starke Evidenz, während die Abwesenheit einer Abstimmung über die Kapitaleinkommensabgabe keine Evidenz für Machbarkeit in irgendeine Richtung ist: Sie ist die Abwesenheit von Evidenz.
+
+Kombiniert man die Effizienzrangfolge (Abschnitt 5.4) mit dem politischen Befund (Abschnitt 2.3), fallen die Instrumente in drei Regionen.
+
+### 9.1 Die Referendumsbedingung
+
+Die politische Spalte von Tabelle 12 ist eine Punktekarte. Sie lässt sich mit formalem Gehalt füllen, und die Formalisierung ist es, welche die Karte zu einem Test macht statt zu einer Meinung. Eine Massnahme $x$ ist mehrheitsfähig, wenn
+
+$$M(x) = \mathbf{1}\big[\text{cantonal majority}(x) \;\wedge\; \text{popular majority}(x) \;\wedge\; e_{60\text{–}67} \ge \bar e\big],$$
+
+wobei $e_{60\text{–}67}$ die effektive Erwerbsquote der Altersgruppe 60 bis 67 ist. Die ersten beiden Terme sind institutionell und verlangen keine Modellierung über den historischen Befund hinaus. Der dritte ist die Flankierungsbedingung, und er ist der Term, um den sich die Rentenalterdebatte dreht. Ein späteres gesetzliches Alter senkt die Lebenszeitfreizeit der Kohorten, die es berührt; es wird, nach dem Argument der Debatte, nur akzeptiert, wenn der Arbeitsmarkt sie tatsächlich beschäftigt, sodass die Reform eine Verlängerung des Arbeitslebens ist und nicht der Aufschub einer Leistung, die kein Arbeitgeber finanzieren wird. Der Schwellenwert $\bar e$ ist eine normative Grösse und keine Schätzung. Wir setzen ihn auf 0,60, zwei Drittel der Altersgruppe 60 bis 67 in Beschäftigung, und merken an, dass die aktuelle Quote etwa 0,42 beträgt. Die Bedingung ist heute daher nicht erfüllt, und ein Rentenalterreferendum würde an diesem Punkt scheitern, bevor überhaupt abgestimmt würde.
+
+Diese Kalibrierung macht das Ergebnis von 2026 lesbar statt anomal. Die Stimmberechtigten lehnten ein Finanzierungsinstrument mit 55,2 Prozent ab, während sie die Leistung zwei Jahre zuvor mit 58,2 Prozent annahmen, was eine Öffentlichkeit tut, die den Beitrag als Kosten und das gesetzliche Alter als Anspruch behandelt. Die Bedingung formalisiert diese Asymmetrie; sie erklärt sie nicht weg, und die Erklärung ist dort, wo Abschnitt 8.2 sie verortet: ausserhalb dessen, worüber das Modell entscheiden kann.
+
+### 9.2 Das Trilemma
+
+Die Ergebnisse der Abschnitte 5 bis 7 lassen sich nun zu einer einzigen Aussage über die drei Restriktionen zusammensetzen: Nachhaltigkeit, Nicht-Belastung und Mehrheitsfähigkeit.
+
+**Proposition 5 (das Trilemma).** *Sei $R^{*}(\bar e)$ das kleinste Rentenalter, bei dem die Barwertlücke nicht positiv ist, und sei $\Lambda$ der maximal zulässige Ertrag der Finanzierungsinstrumente an ihren politischen Obergrenzen. Unter A1–A8 und der Referendumsbedingung $M(x)$ ist die Menge*
+
+$$\mathcal{F}^{\ast} = \big\{x: G_0(x, R) \le 0,\; \Delta\tau \le 0,\; \theta^{VAT}=0,\; M(x)=1\big\}$$
+
+*genau dann nicht leer, wenn mindestens eines der folgenden gilt:*
+
+*(i) $R^{*}(65) \le \Lambda$, sodass die Finanzierung allein die Nachhaltigkeitsrestriktion erfüllt; oder*
+
+*(ii) $e_{60\text{–}67} \ge \bar e$, sodass der Rentenalter-Hebel politisch verfügbar ist, und $R \ge \max\{66.1,\; R^{\dagger}\}$ für das Alter $R^{\dagger}$, bei dem die Restlücke unter den zulässigen Ertrag fällt.*
+
+*Proof sketch.* Nach Proposition 1 ist die Finanzierungsmenge genau dann nicht leer, wenn der erforderliche Ertrag $\Lambda$ nicht übersteigt. Eine Erhöhung von $R$ senkt den erforderlichen Ertrag monoton, von 1,93 Mrd. CHF bei 65 auf null bei 67 (Tabelle 5), sodass der Hebel die Finanzierungsungleichung lockert. Der Hebel ist nur verfügbar, wenn der dritte Term von $M(x)$ gilt. Gilt er nicht, ist $R = 65$ und die Ungleichung muss durch die Finanzierung erfüllt werden, was Bedingung (i) ist. $\square$
+
+Proposition 5 wurde unter den erklärten Obergrenzen von A8 formuliert, und Proposition 2 beseitigt sie. Unter endogenen Obergrenzen fällt der maximal zulässige Ertrag $\Lambda$ unter $R^{*}(65)$, sodass **Bedingung (i) nie erfüllt ist**: Keine Finanzierungsmischung schliesst die Lücke beim gesetzlichen Rentenalter. Das Trilemma fällt daher auf eine einzige Bedingung zusammen, nämlich (ii), den Rentenalter-Hebel und die Erwerbsquote der Altersgruppe 60 bis 67. Das ist eine schärfere Aussage als die, welche die Proposition machen sollte, und es ist die, welche die Evidenz stützt: Es gibt keine Finanzierungslösung, und es gibt nur die Rentenalterlösung.
+
+Die Proposition ist keine Wiederholung des Offensichtlichen. Sie benennt die genaue Grösse, welche eine Sackgasse von einer Lösung trennt, die Erwerbsquote der Altersgruppe 60 bis 67, und Korollar 4 fügt eine zweite hinzu: eine Dividende, welche die Arbeit dieser Altersgruppe attraktiver macht, senkt den Schwellenwert, gegen den die Bedingung formuliert ist. Zwei Konfigurationen sind mit der Abstimmung von 2026 vereinbar und führen in entgegengesetzte Richtungen. In der ersten bindet die Obergrenze der Kapitaleinkommensabgabe bei einem Satz unter dem, was die Finanzierung allein verlangt, und $e_{60\text{–}67}$ bleibt bei 0,42; dann ist $\mathcal{F}^{\ast}$ leer, und die Sackgasse ist kein Versagen des politischen Willens, sondern eine arithmetische Eigenschaft der Restriktionsmenge. In der zweiten hebt ein flankierendes Paket $e_{60\text{–}67}$ über $\bar e$, und der Hebel wird zu einem politischen Preis verfügbar, der gegen den Instrumentenkatalog messbar ist und nicht zusätzlich zu ihm.
+
+Figure 12 verortet die Instrumente auf dieser Karte. Nur die Kapitaleinkommensabgabe und die Umwidmung der Mineralölsteuer erreichen den Schnittpunkt, und beide bedingt: die Abgabe, weil keine Abstimmung sie getestet hat, die Umwidmung, weil Art. 86 eine Verfassungsänderung verlangen kann. Alles, was eindeutig effizient ist, ist politisch blockiert, und alles, was politisch verfügbar ist, ist entweder unzureichend oder regressiv. Der Rentenalter-Hebel ist das einzige Element, das die Form der Karte ändert statt die Position eines Punktes auf ihr, und er tut es nur über eine Arbeitsmarktvariable, welche kein Finanzierungsinstrument bewegen kann.
+
+![Figure 12](../figures/fig12_political_map.png)
+
+**Figure 12.** Die beiden Restriktionen und ihr Schnittpunkt. Ein Zeichen $\checkmark$ bedeutet, dass die Bedingung erfüllt ist, $\sim$, dass sie bedingt ist, und $\times$, dass sie es nicht ist.

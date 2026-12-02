@@ -302,6 +302,41 @@ def install_figure_path() -> None:
     bp.figure_env = relocated
 
 
+def install_table_width() -> None:
+    """Give six-column tables a layout their translated cells can fit in.
+
+    `build_paper.table_env` has a dedicated spec for six-column tables -- the
+    comparative matrix -- with fixed columns of 1.6, 1.9, 2.05 and 1.15 cm.  The
+    1.15 cm "Efficiency" column cannot hold a translated cell: the German
+    "0,037 (Opportunitätskosten nicht bepreist)" and the Serbian
+    "0,037 (опортунитетни трошак није процењен)" both overflow it, and no number
+    of soft hyphens rescues a 20-letter word in a 1.15 cm box.
+
+    The English edition has the same defect -- it is one of the three tables
+    behind the eight overfull boxes that `build_paper.py` now reports -- but the
+    English layout is frozen, so the change is made here, for the translations
+    only.  Everything else is delegated to the shared converter; only the
+    tabularx column specification is rewritten.
+    """
+    original = bp.table_env
+
+    def widened(rows: list[list[str]], caption: str) -> str:
+        if len(max(rows, key=len)) != 6:
+            return original(rows, caption)
+        tex = original(rows, caption)
+        first = min(3.0, max(1.6, 0.17 * max(len(r[0]) for r in rows)))
+        spec = (r"\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}"
+                r"p{%.2fcm}*{5}{>{\raggedright\arraybackslash}X}@{}}" % first)
+        tex, count = re.subn(
+            r"\\begin\{tabularx\}\{\\textwidth\}\{.*\}", lambda _m: spec, tex)
+        if count != 1:
+            raise SystemExit(
+                "six-column table: expected one tabularx spec, rewrote %d" % count)
+        return tex
+
+    bp.table_env = widened
+
+
 def apply_labels(tex: str, lang: str) -> str:
     """Rename the printed labels, and refuse to do so silently.
 
@@ -484,6 +519,7 @@ def main() -> int:
 
     install_figure_check()
     install_figure_path()
+    install_table_width()
     worst = 0
     for lang in langs:
         worst = max(worst, build(lang, keep=args.keep))
