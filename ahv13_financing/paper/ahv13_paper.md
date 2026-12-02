@@ -14,7 +14,7 @@ On 29 November 2026 Swiss voters rejected, by 55.2 per cent of the popular vote 
 
 This paper asks a deliberately constrained question: *can the gap be closed without raising wage contributions and without raising VAT, and if so at what efficiency and intergenerational cost?* We build a two-block model (an annual fiscal projection calibrated on the official BSV reference scenario to 2040 and extended to 2140, linked to a sixteen-period overlapping-generations model of a small open economy with endogenous labour supply, bequests and an explicit automation channel) and evaluate six candidate instruments: reallocation of the non-earmarked share of the mineral oil tax, a federal wealth tax, a federal inheritance tax, a levy on household capital income (the economically coherent version of a "robot tax"), a financial transaction tax, and a restructuring of the federal contribution.
 
-Four results carry the argument. First, the mineral oil reallocation is **convenient but not necessary, and structurally insufficient**: at CHF 2.0 billion per year it covers approximately a quarter of the requirement in 2035, while its base erodes at roughly 2 per cent per year with electrification, so that it constitutes a declining annuity set against a rising liability. Second, with endogenous automation the required permanent revenue is **CHF 7–9 billion per year** (about 1 per cent of GDP); without further automation it is **CHF 2.5–3.0 billion**. The automation channel therefore roughly triples the price of the non-burdening constraint, and it does so through the mechanism the paper formalises: a falling labour share lowers the wage sum, forces the contribution rate up, and the higher rate further depresses labour supply. Third, on a Harberger measure the efficiency ranking is unambiguous : a capital-income levy (marginal excess burden 0.15 per cent) and a wealth or inheritance tax (0.04–0.6 per cent) dominate a mineral oil surcharge (10 per cent), a financial transaction tax (6.7 per cent) and a wage-contribution increase (16 per cent). Fourth, the intergenerational incidence of all feasible mixes is *not* neutral: relative to a status quo that back-loads the adjustment onto future cohorts through a contribution rate rising to 10.9 per cent by 2075, every mix that satisfies the sustainability constraint strictly imposes a lifetime loss of 0.5–1.5 per cent of resources, concentrated on cohorts born between 2060 and 2120.
+Four results carry the argument. First, the mineral oil reallocation is **convenient but not necessary, and structurally insufficient**: at CHF 2.0 billion per year it covers approximately a quarter of the requirement in 2035, while its base erodes at roughly 2 per cent per year with electrification, so that it constitutes a declining annuity set against a rising liability. Second, with endogenous automation the required permanent revenue is **CHF 7–9 billion per year** (about 1 per cent of GDP); without further automation it is **CHF 2.5–3.0 billion**. The automation channel therefore roughly triples the price of the non-burdening constraint, and it does so through the mechanism the paper formalises: a falling labour share lowers the wage sum, forces the contribution rate up, and the higher rate further depresses labour supply. Third, on a Harberger measure the efficiency ranking is unambiguous: a capital-income levy (marginal excess burden 0.15 per cent) and a wealth or inheritance tax (0.04–0.6 per cent) dominate a mineral oil surcharge (10 per cent), a financial transaction tax (6.7 per cent) and a wage-contribution increase (16 per cent). Fourth, the intergenerational incidence of all feasible mixes is *not* neutral: relative to a status quo that back-loads the adjustment onto future cohorts through a contribution rate rising to 10.9 per cent by 2075, every mix that satisfies the sustainability constraint strictly imposes a lifetime loss of 0.5–1.5 per cent of resources, concentrated on cohorts born between 2060 and 2120.
 
 We state a formal existence proposition: under assumptions A1–A8 the set of admissible financing mixes satisfying both the non-burdening and the sustainability constraint is non-empty, and it is characterised by a single inequality relating the required permanent revenue to the maximum yield of the capital-based instruments at their political ceilings; when the mineral oil reallocation is capped at its legal maximum and the capital-income levy is capped at 3 per cent, the set is empty in the automation scenario if the inheritance tax is also politically capped at the 2015 proposal level. The intersection of "economically efficient" and "politically feasible" is therefore non-empty but thin, and it hinges on an instrument, the capital-income levy, that has never been on a Swiss ballot.
 
@@ -261,7 +261,10 @@ This produces an important legal nuance that the political debate usually flatte
 
 ### 2.3 The referendum record as a constraint on feasible instruments
 
-The rejection of the VAT provision is the fourth data point in a sequence that constrains any feasibility assessment: the 2015 rejection of the federal inheritance tax (71 per cent No), the 2018 rejection of a robot tax (in the form of the Federal Council's negative response to the Reynard postulate), the Federal Council's repeated assessment of a financial transaction tax as unsuitable for social-insurance financing, and now the 2026 VAT rejection (55.2 per cent No, 24 of 26 cantons).
+The rejection of the VAT provision is the fourth data point in a sequence that constrains any feasibility assessment: the 2015 rejection of the federal inheritance tax (71 per cent No), the 2018 *parliamentary* rejection of a robot tax — the Federal Council's negative response to the Reynard postulate, which was a postulat and not a referendum — the Federal Council's repeated assessment of a financial transaction tax as unsuitable for social-insurance financing, and now the 2026 VAT rejection (55.2 per cent No, 24 of 26 cantons). The three
+referendums that the vote model of Appendix F uses are those of 2015, 2022 (AHV 21,
+accepted) and 2026 (the VAT provision, rejected); 2018 is a parliamentary data point, not a
+vote.
 
 Two inferences are warranted. First, **the electoral penalty attached to visible household taxes is large**: a 0.4-point VAT increase that would have cost a median household roughly CHF 200–250 per year was rejected by a 10-point margin. Second, **the No coalition is heterogeneous**: the FDP and SVP opposed the VAT increase on distributional and budgetary grounds, the unions and the centre-left supported it, and the rejection therefore does not signal a rejection of *any* financing, only of *this* one. Any instrument that is invisible on a household bill (a levy collected at the level of the firm or the financial intermediary) faces a structurally lower political cost. This is a positive observation about political economy, not an endorsement.
 
@@ -443,7 +446,8 @@ remedies. On the official baseline, in 2035 and at real 2024 prices:
 
 The three sum to CHF 8.1–8.6 bn, which lies at the lower edge of the CHF 7.9–8.8 bn
 range raised by the mixes that include the reallocation (Table 1; the capital-only M8
-needs 6.95) and brackets the $R^{*} = 8.0$ bn that Section 6.2 solves for. The decomposition therefore *reconciles* the official number with the model's
+needs 6.95) and sits just above the $R^{*} \approx 7.0$ bn (2025-equivalent, CHF 8.0 bn in 2035
+prices) that Section 6.2 solves for. The decomposition therefore *reconciles* the official number with the model's
 rather than replacing it, and it makes the ordering visible: the demographic term is the
 largest, the rejected VAT is the second, and automation — the paper's subject — is the
 smallest of the three. The claim that automation "triples" the price is a statement about the
@@ -574,7 +578,7 @@ Four observations follow.
 
 *Third, the mixed instrument (M7) is the least intrusive*: it closes the gap with a wealth tax at 0.19 per cent, an inheritance tax at 5.6 per cent and a capital levy at 0.56 per cent. Diversification across bases is valuable precisely because each base is politically rationed; the mix exploits the fact that the political ceilings bind at different levels.
 
-*Fourth, the capital-only mix (M8) is feasible without the mineral oil instrument*, at 2.56 per cent rather than 2.18 per cent. This matters because it shows that the mineral oil reallocation is not *necessary* for feasibility : it is merely convenient, which is why the abstract and the summary table say convenient rather than necessary. The corollary is that the constitutional obstacle in Article 86 is not, by itself, decisive.
+*Fourth, the capital-only mix (M8) is feasible without the mineral oil instrument*, at 2.56 per cent rather than 2.18 per cent. This matters because it shows that the mineral oil reallocation is not *necessary* for feasibility: it is merely convenient, which is why the abstract and the summary table say convenient rather than necessary. The corollary is that the constitutional obstacle in Article 86 is not, by itself, decisive.
 
 ### 5.4 The marginal excess burden of the admissible instruments
 
@@ -633,7 +637,7 @@ stable: the capital-income levy costs between 0.0015 and 0.0028 per franc, the
 wealth tax between 0.0004 and 0.0004, and the inheritance tax between 0.0056 and
 0.0389, the last being the instrument whose advantage is most sensitive to
 mobility because its rate is the highest. The ranking is driven by two structural
-facts. Capital-based instruments are efficient because their bases are large relative to the revenue required: the same CHF 7 billion is a rate of 0.55 per cent on the slice of national wealth above CHF 5 million, 3.1 per cent on household capital income, and 16 per cent on the mineral oil base, one revenue, three very different prices. Consumption-type instruments are inefficient because the required rate is large relative to the base and the elasticity is high. And the wage contribution is the most inefficient of all, not because its rate is high in isolation but because it is *added to an existing wedge* of roughly 45 per cent, so the marginal franc is taxed at the margin of an already-distorted margin.
+facts. Capital-based instruments are efficient because their bases are large relative to the revenue required: the same CHF 7 billion is a rate of 0.55 per cent on the slice of national wealth above CHF 5 million, 3.1 per cent on household capital income, and 16 per cent of the pre-tax fuel consumption base, one revenue, three very different prices. Consumption-type instruments are inefficient because the required rate is large relative to the base and the elasticity is high. And the wage contribution is the most inefficient of all, not because its rate is high in isolation but because it is *added to an existing wedge* of roughly 45 per cent, so the marginal franc is taxed at the margin of an already-distorted margin.
 
 The wealth tax's very low number (0.0004) should be read with caution. It reflects the absence of relocation and avoidance in the model. In a small open economy with a mobile tax base the relevant elasticity is not the saving elasticity but the *relocation* elasticity, and the empirical literature suggests that a 0.33 per cent wealth tax on CHF 5 million-plus fortunes generates substantial base flight. We return to this in Section 10; the qualitative ranking survives, but the magnitude of the advantage of wealth over capital income does not.
 
@@ -652,6 +656,13 @@ Figure 2(a) and Table 3 report the equivalent variation by birth cohort, measure
 | M6 (federal) | −1.41 | −1.50 | 0.21 |
 | M7 (mixed) | −0.61 | −0.88 | 0.58 |
 | M8 (capital only) | −0.95 | −1.38 | 0.92 |
+
+*Note.* M2 and M8 print the same lifetime incidence to two decimals although they are
+different instruments: they differ in the third decimal (−0.954 against −0.955 per
+cent). The reason is that the mineral oil reallocation carries zero household incidence — it
+moves an existing tax — so both mixes place the burden on the capital-based instrument, and
+the scales are calibrated so that both satisfy the same constraint. The near-equality is a
+property of the calibration, not a duplication.
 
 Three results are worth emphasising.
 
@@ -972,6 +983,7 @@ differential: a weaker scale economy would put the ratio at 1.12 and a stronger 
 1.46, and the claim survives the whole band. The direction of the first two biases is
 against the conclusion drawn here, which is why it is drawn at the level of ordering and
 of the band rather than of the point.
+
 ### 5.11 What a concession buys, and what it costs
 
 The constraint of Section 1.2 is a choice, and this section prices relaxing it. Swiss
@@ -984,7 +996,7 @@ first two are allowed?
 contribution and of the VAT rate, in steps of 0.2. For each cell the mineral-oil-plus-capital
 mix is re-solved so that the sustainability constraint still holds, with the payroll increase
 carried through the overlapping-generations block, so that the labour-supply response sits
-inside the revenue it raises. Appendix K gives the grid and Figure 15 draws it.
+inside the revenue it raises. Appendix K gives the grid and Figure 15 in that appendix draws it.
 
 **The first result is arithmetic.** Each point of concession buys about half a point of the
 capital levy: the rate the levy still needs falls from 2.0 per cent with no concession to 0.7
@@ -1048,7 +1060,7 @@ The result is stated in the form required for the existence claim. Let $\mathcal
 
 **Proposition 1 (existence).** *Under A1–A8, the set*
 
-$$\mathcal{F} = \{\theta \in \mathcal{M} : G_0(\theta) \le 0,\; A_t(\theta) \ge 0.5 E_t \;\forall t \le 2075,\; \theta \le \bar\theta,\; \tau_t = \tau_0,\; \theta^{VAT}=0\}$$
+$$\mathcal{F} = \{\theta \in \mathcal{M}: G_0(\theta) \le 0,\; A_t(\theta) \ge 0.5 E_t \;\forall t \le 2075,\; \theta \le \bar\theta,\; \tau_t = \tau_0,\; \theta^{VAT}=0\}$$
 
 *is non-empty if and only if*
 
@@ -1235,7 +1247,7 @@ Proposition 1 is a statement about emptiness, and emptiness is a knife-edge
 property: a set can be non-empty and yet be one percentage point of political
 tolerance away from vanishing. The section therefore reports the *distance* as well
 as the sign. Write the admissible set at retirement age 65 as
-$\mathcal{F} = \{\theta : G_0(\theta) \le 0,\ \theta \le \bar\theta,\ \Delta EV \ge -\bar\varepsilon\}$
+$\mathcal{F} = \{\theta: G_0(\theta) \le 0,\ \theta \le \bar\theta,\ \Delta EV \ge -\bar\varepsilon\}$
 and let the margin of a mix be the smaller of its political and its incidence
 distance from the boundary:
 
@@ -1604,7 +1616,7 @@ opinion; the criteria behind each are stated in G.3.
 | M7 MO + mixed | ✓ $G_0=-30$ | −0.61 / −0.88 | 0.039 | 3/5 | 2/5: hardest to campaign on, easiest to defend |
 | M8 capital only | ✓ $G_0=-57$ | −0.95 / −1.38 | 0.002 | 4/5 | 2/5 |
 
-Two remarks on the scoring. The legal column is graduated because the mineral oil instrument is bimodal (cheap under the narrow reading of Article 86, expensive under the broad one) and because the federal competence over a capital-income surcharge is constructible but untested. The political column is calibrated on the historical record rather than on opinion data: a 71 per cent rejection (2015), a 55.2 per cent rejection with 24 of 26 cantons (2026) and an unbroken record of Federal Council opposition are strong evidence, whereas the absence of a vote on the capital-income levy is not evidence of feasibility in either direction : it is the absence of evidence.
+Two remarks on the scoring. The legal column is graduated because the mineral oil instrument is bimodal (cheap under the narrow reading of Article 86, expensive under the broad one) and because the federal competence over a capital-income surcharge is constructible but untested. The political column is calibrated on the historical record rather than on opinion data: a 71 per cent rejection (2015), a 55.2 per cent rejection with 24 of 26 cantons (2026) and an unbroken record of Federal Council opposition are strong evidence, whereas the absence of a vote on the capital-income levy is not evidence of feasibility in either direction: it is the absence of evidence.
 
 Combining the efficiency ranking (Section 5.4) with the political record (Section 2.3), the instruments fall into three regions.
 
@@ -1645,7 +1657,7 @@ age at which the present-value gap is non-positive, and let $\Lambda$ be the max
 admissible yield of the financing instruments at their political ceilings. Under
 A1–A8 and the referendum condition $M(x)$, the set*
 
-$$\mathcal{F}^{\ast} = \big\{x : G_0(x, R) \le 0,\; \Delta\tau \le 0,\; \theta^{VAT}=0,\; M(x)=1\big\}$$
+$$\mathcal{F}^{\ast} = \big\{x: G_0(x, R) \le 0,\; \Delta\tau \le 0,\; \theta^{VAT}=0,\; M(x)=1\big\}$$
 
 *is non-empty if and only if at least one of the following holds:*
 

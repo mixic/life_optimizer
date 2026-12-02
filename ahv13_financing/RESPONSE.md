@@ -217,7 +217,7 @@ in would have been the one error a referee was certain to find.
 than the figure order the review caught, and three of the four were printing errors, not
 ordering preferences.
 
-*Figures.* Renumbered in order of appearance, 1 to 14, and the files renamed to match
+*Figures.* Renumbered in order of appearance, 1 to 16, and the files renamed to match
 (fig1 to fig14). The AI-attributable figure moved from Section 5.9 to Section 6.6, where
 Proposition 4 formalises the instrument, so the incidence and the proposition that
 contains it now sit together and Section 5.9 prices only the six original mixes. In-text
@@ -380,7 +380,7 @@ both forms and refuses to pass a heading that still carries a label. And the fir
 of the seven- and eight-column tables was justified, which squeezed the spaces out of a
 short label and printed "M3MO+inheritance" in Table 6; both now use ragged-right.
 
-Sixty-eight pages, equations (1) to (13) and (A1) to (A9), figures 1 to 16, tables 1 to
+Sixty-nine pages, equations (1) to (13) and (A1) to (A9), figures 1 to 16, tables 1 to
 14, propositions 1 to 5, no undefined references, no warnings.
 ## Version 5.4 addendum: the microsimulation, and the legal memorandum
 
@@ -1030,7 +1030,7 @@ are wording, counting or scope. This addendum records each one with the check th
 | # | Finding | What changed | Where | Verified by |
 |---|---|---|---|---|
 | B1 | The mineral oil reallocation was called "necessary" in the abstract and the README while §5.3 says "not necessary" | Abstract and README now say "convenient but not necessary"; §5.2's heading and §5.3's sentence carry the same wording | `paper/ahv13_paper.md` abstract and §5.2–§5.3; `README.md` "What it finds" | `grep -n "necessary"` shows no contradiction; §5.3 states why the summary says convenient |
-| B2 | Three page counts: 22 (README header), 67 (README layout), 48 (RESPONSE 5.3) | All three now say 68, the count the build prints | `README.md` lines 10 and 38; `RESPONSE.md` §5.3 | `code/build_paper.py` prints 68 pages; `grep -n "pages"` returns 68 only |
+| B2 | Three page counts: 22 (README header), 67 (README layout), 48 (RESPONSE 5.3) | All three now say 69, the count the build prints | `README.md` lines 10 and 38; `RESPONSE.md` §5.3 | `code/build_paper.py` prints 69 pages; `grep -n "pages"` returns 68 only |
 | B3 | Three figure counts: 3 (README), 14 (RESPONSE 5.1/5.3), 15 (RESPONSE 6.1) | The paper embeds 16 figures (`fig1`–`fig16` in `figures/`); README and RESPONSE now say 16, and the README distinguishes the three it shows from the sixteen in the paper | `README.md` layout block; `RESPONSE.md` §5.3 | `ls figures/` lists fig1–fig16; the paper has 16 `![` references |
 | B4 | The README's MEB values mix columns of Table 2 (best, base, best) | A footnote states the column each value comes from and that §5.4 repeats the comparison at the required wedge and the true base, with the same ranking | `README.md`, under the results table | Footnote present; §5.4 carries the three-rankings sentence |
 | B5 | §5.2 quoted a "requirement" of CHF 8.0–8.6 bn against a Table 1 range of 6.95–8.82 | §5.2 now quotes the CHF 7.9–8.8 bn range and cites Table 1 | `paper/ahv13_paper.md` §5.2 | Range matches the mixes that include the reallocation; §3.5.1 uses the same range |
