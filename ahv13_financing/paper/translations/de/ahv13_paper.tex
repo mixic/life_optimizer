@@ -975,6 +975,138 @@ Beide Lasten sind linear in $\lambda$, die eine steigend von null und die andere
 
 \textbf{Was das mit Abschnitt 10 macht.} Die Einschränkung sagte, das Überwälzen „würde den Fall für die Kapitalabgabe schwächen, weil ein Teil ihrer Last auf der aktiven Erwerbsbevölkerung landen würde``. Die Prämisse ist richtig und die Schlussfolgerung halb richtig: Überwälzen schwächt den Fall für die Abgabe als Instrument, das Arbeitnehmer schont, und es stärkt den Fall für sie als Instrument, das die Restriktion in ihrer geschriebenen Form erfüllt. Das Papier berichtet nun beides, und es behält das Maximum der Restriktion als berichtete Statistik bei, während es die Last des Arbeitnehmers daneben stellt, weil ein Leser, dem an der zweiten Lesart gelegen ist, von der ersten allein in die Irre geführt würde.
 
+\section{Finanzierung unter einem stochastischen Konjunkturzyklus}
+
+Die Abschnitte 3 bis 6 behandeln das wirtschaftliche Umfeld als deterministisch. Ein einziger projizierter Pfad trägt Wachstum, Lohnsumme, den Ertrag des Fonds und den Ölpreis, und die Nachhaltigkeitsfrage wird bei diesen Werten gestellt. Diese Abstraktion ist für ihren Zweck ausreichend --- festzustellen, ob ein Instrument eine Barwertrestriktion bei gegebenen Parametern erfüllt ---, aber sie schweigt zu drei Fragen, die eine politische Wahl unmittelbar betreffen: mit welcher Wahrscheinlichkeit die Restriktion verletzt wird, wie diese Wahrscheinlichkeit vom Zustand der Welt abhängt und wer die Folgen trägt, wenn sie es wird. Dieser Abschnitt berichtet eine stochastische Erweiterung, die sie adressiert.
+
+\subsection{Der Aufbau des stochastischen Experiments}
+
+Die Erweiterung ersetzt die einzelne Projektion durch eine Monte-Carlo-Simulation der Schweizer Volkswirtschaft über 2026--2075 auf 4.000 Pfaden. Die Fiskalarithmetik, die Leistungsindexierung und der demografische Pfad sind die von Abschnitt 3. Drei Schichten kommen hinzu: eine stochastische Welt, ein Schweizer Makroblock, der sie überträgt, und ein Haushaltsblock, der die Last verteilt.
+
+Die Weltwachstumslücke $z_t$ und die logarithmische Abweichung des Ölpreises vom Trend $o_t$ folgen
+
+\setcounter{equation}{10}
+{\small\begin{equation}
+z_t = \rho_z z_{t-1} + \sigma_z u_{1t} + g_w \mathbf{1}^{war}_t + g_d \mathbf{1}^{dis}_t, \qquad o_t = \rho_o o_{t-1} + \sigma_o u_{2t} + j_\tau \mathbf{1}^{ten}_t + j_w \mathbf{1}^{war}_t,
+\end{equation}}
+
+mit $(\rho_z,\sigma_z) = (0.55, 1.7$ Prozent$)$, $(\rho_o,\sigma_o) = (0.75, 16$ Prozent$)$ und $(u_{1t},u_{2t})$ gezogen aus einer bivariaten Student-$t$-Verteilung mit fünf Freiheitsgraden und Korrelation $-0.35$, sodass ein angebotsgetriebener Ölschock und eine Weltabschwächung dazu neigen, gemeinsam einzutreffen, und beide Verteilungen fette Ränder tragen. Die Indikatoren $\mathbf{1}^{ten}_t$ und $\mathbf{1}^{war}_t$ werden von einer Markow-Kette mit drei Zuständen über ruhig, Spannung und Krieg erzeugt, mit Übergangsmatrix
+
+\setcounter{equation}{11}
+{\small\begin{equation}
+\begin{pmatrix} 0.955 & 0.043 & 0.002 \\ 0.400 & 0.550 & 0.050 \\ 0.600 & 0.300 & 0.100 \end{pmatrix},
+\end{equation}}
+
+was in 0,7 Prozent der Jahre ein Kriegsjahr ergibt und in 26 Prozent der Pfade mindestens ein Kriegsjahr. Ein Kriegsjahr trägt eine 30-prozentige Wahrscheinlichkeit einer Finanzkatastrophe.
+
+Das Schweizer Wachstum reagiert auf den Weltzyklus mit einem Koeffizienten von 0,90, auf seine eigene Verzögerung mit 0,25, auf die Veränderung des Ölpreises in Franken mit $-0.03$ und auf einen Konfidenzterm des Kriegsjahres. Die Arbeitslosigkeit folgt dem Okun-Gesetz mit Persistenz 0,65; die Inflation verbindet die Durchreichung des Treibstoffpreises (Gewicht 0,035) mit einem Phillips-Term der Steigung 0,03. Der Franken wertet auf, wenn die Welt sich abschwächt, um 0,5 je Einheit von $z$, was die Importrechnung dämpft, und der Ertrag des Fonds ist prozyklisch mit einer Ladung von 0,30 auf $z$ und einer idiosynkratischen Standardabweichung von 6 Prozent. Haushalte werden durch fünf Einkommensquintile mit unterschiedlichen Treibstoffbudgetanteilen, Sparquoten und zyklischen Sensitivitäten repräsentiert; der Block verteilt eine bekannte aggregierte Last und ist keine Mikrosimulation (Abschnitt 10).
+
+Eine Finanzierungsstrategie tritt in den Zyklus über einen \textbf{netto} Nachfrageimpuls und nicht über einen Bruttoimpuls ein:
+
+\setcounter{equation}{12}
+\begin{equation}
+\text{demand}_t = \frac{-(1-s_w)\,\Delta L_t + (1-s_p)\,\Delta S_t}{Y_t},
+\end{equation}
+
+wobei $L_t$ die Abgabe ist, welche die Strategie auferlegt, und $S_t$ die Ausgaben, die sie finanziert, mit $s_w = 0.11$ und $s_p = 0.04$ als Sparquoten der Arbeitnehmer und der Rentner. Weil ein Beitrag, der Renten zahlt, den Haushalten als Einkommen zurückfliesst, ist die Nettoentnahme an Nachfrage die Differenz der Sparneigungen und nicht die Höhe der Abgabe; die Ausnahmen sind eine Vorfinanzierung, bei der die Erträge angesammelt statt ausbezahlt werden, und eine höhere Sparquote der Haushalte. Der Multiplikator von 0,60 wirkt auf die \emph{Veränderung} des Impulses, sodass eine dauerhafte Abgabe das Niveau des Outputs verschiebt und nicht seine Wachstumsrate. Durchgehend werden gemeinsame Zufallszahlen verwendet: Dieselben Schocks treffen jede Strategie, sodass ein Unterschied zwischen zwei Strategien der Politik zurechenbar ist und nicht der Ziehung.
+
+Sieben Strategien werden verglichen. Sechs sind die Instrumente von Abschnitt 3 in dem Umfang, den jedes verlangt, zusammen mit einer Vorfinanzierungsvariante und einer Variante der Haushaltssparquote: der Status quo, in dem der Beitragssatz nur angepasst wird, wenn die gesetzliche Reservenuntergrenze verletzt wird; eine Jahresausgleichsregel, die den Satz so setzt, dass das Umlageergebnis jedes Jahr ausgeglichen ist; ein Vorfinanzierungszuschlag von 1,2 Punkten für fünfundzwanzig Jahre; eine Mehrwertsteuererhöhung um 1,5 Punkte; eine Abgabe von 2,5 Prozent auf die Kapitaleinkommen der Haushalte; die Umwidmung der Mineralölsteuer; und ein Anstieg der Haushaltssparquote um zwei Punkte ohne politische Änderung. Die letzte ist als Kontrolle aufgenommen: Privates Sparen wird oft als Ersatz für öffentliche Finanzierung vorgeschlagen, und die Simulation prüft den Vorschlag.
+
+\subsection{Der Konjunkturzyklus und der Ölpreis}
+
+Über den Horizont reproduziert die simulierte Volkswirtschaft die ersten beiden Momente, auf die sie kalibriert wurde, und fügt die Form des Randes hinzu. Das mittlere Wachstum ist 1,48 Prozent, mit einem fünften Perzentil von 0,42 und einem fünfundneunzigsten von 2,54; im Jahr 2030, einem Jahr, in dem die zyklische Komponente dominiert, ist das fünfte Perzentil des Wachstums $-2.63$ Prozent. Die Arbeitslosigkeit im Jahr 2050 hat einen Median von 2,84 Prozent und ein neunzigstes Perzentil von 4,12. Die mittlere Inflation ist 0,80 Prozent, ein Artefakt einer erklärten Phillips-Steigung ebenso wie des Schockprozesses.
+
+Der Ölpreis ist der Ort, an dem der Konfliktprozess sichtbar wird. Sein Median im Jahr 2050 ist 78 Dollar, sein fünfundneunzigstes Perzentil 115, und die Verteilung trägt einen rechten Rand jenseits von 170 in den Kriegsjahren (Abbildung~\ref{fig:bc_cycle}b). Weil die Abgabe spezifisch und nicht wertmässig ist, erhöht eine Preisspitze den Ertrag der Mineralölsteuer nominal, während sie das Volumen über die Nachfrageelastizität von $-0.8$ drückt; die beiden Effekte heben sich teilweise auf, weshalb das Mineralölinstrument volatil, aber nicht prozyklisch ist.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../../../figures/fig9_bc_tau_paths.png}
+\caption{Der unter jeder Finanzierungsstrategie erforderliche Beitragssatz, Medianpfad über 4.000 Ziehungen. Der Status quo beginnt 2037 anzupassen; die Kapitaleinkommensabgabe hält den gesetzlichen Satz bis 2053.}
+\label{fig:bc_tau}
+\end{figure}
+
+\subsection{Die Strategien unter Unsicherheit}
+
+Tabelle 9 berichtet das Ergebnis der sieben Strategien. Drei Ergebnisse sind robust gegenüber der Einführung von Unsicherheit und eines nicht.
+\setcounter{table}{8}
+\begin{table}[htbp]
+\centering
+\caption{Strategien unter einem stochastischen Konjunkturzyklus (4.000 Pfade)}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.95cm}*{7}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Strategie & $\tau$ 2075 & Fonds 2075, Mrd. CHF & P(An­passung) & An­passungen in Rezession & Oberstes Quintil 2075 & Unterstes Quintil 2075 & Armut 2075 \\
+\midrule
+Status quo & 10,65 \% & 39,6 & 100 \% & 37 \% & -2,41 \% & -2,73 \% & 8,72 \% \\
+Vor­finanzierung & 10,65 \% & 39,6 & 99,8 \% & 40 \% & -2,41 \% & -2,72 \% & 8,72 \% \\
+Mehr­wertsteuer, 1,5 Punkte & 10,65 \% & 49,2 & 97,1 \% & 34 \% & -2,98 \% & -3,56 \% & 8,75 \% \\
+Kapital­einkommens­abgabe & \textbf{10,24 \%} & \textbf{54,6} & \textbf{83,4 \%} & 36 \% & -2,40 \% & \textbf{-1,66 \%} & \textbf{8,68 \%} \\
+Mineralöl & 10,65 \% & 40,3 & 100 \% & 35 \% & -2,36 \% & -2,66 \% & 8,72 \% \\
+Haus­haltssparen & 10,65 \% & 39,3 & 100 \% & 37 \% & -2,42 \% & -2,75 \% & 8,72 \% \\
+Jahres­ausgleich & 12,33 \% & 146,2 & 0 \% & n. a. & -3,89 \% & -4,19 \% & 8,72 \% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Erstens} sind die Strategien nahezu makroneutral. Das mittlere Wachstum unterscheidet sich um weniger als 0,2 Punkte über die sieben, und die Rangfolge der fiskalischen Ergebnisse von Abschnitt 5 bleibt im Median erhalten. Das ist ein substanzielles Ergebnis und kein Modellartefakt: Eine Abgabe, welche Renten finanziert, ist ein Transfer zwischen Haushalten mit ähnlichen marginalen Konsumneigungen, sodass nur die Differenz dieser Neigungen die aggregierte Nachfrage erreicht.
+
+\emph{Zweitens} ist die Rangfolge der Instrumente unverändert, und die Kapitaleinkommensabgabe bleibt das einzige Instrument, das sowohl die Anpassung verzögert als auch ihre Inzidenz verbessert (Abbildung~\ref{fig:bc_tau}). Sie hält den gesetzlichen Satz bis 2053, wo der Status quo 2037 nachgibt, und sie ist die einzige Strategie, unter der das unterste Quintil weniger verliert als das oberste. Die Mehrwertsteuer ist regressiv in derselben Richtung, die die Sicherheitsanalyse vorhersagte, und ist die einzige Strategie, welche die Armutsquote erhöht.
+
+\emph{Drittens} verzögert die Umwidmung der Mineralölsteuer die erste Anpassung um zwei Jahre und ist 2045 erschöpft. Unter Unsicherheit ist das Instrument schlechter als unter Sicherheit, weil die Reservenuntergrenze in den Pfaden mit schwachem Wachstum früher bindet.
+
+Das Ergebnis, das \textbf{nicht} übersteht, ist die Behauptung, privates Sparen sei ein Ersatz für öffentliche Finanzierung. Es ist keiner: Die Strategie des Haushaltssparens lässt den Fonds an der Untergrenze und die Anpassungswahrscheinlichkeit bei 100 Prozent, während sie das Niveau des Outputs über den Nachfragekanal senkt.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../../../figures/fig10_bc_cycle.png}
+\caption{(a) Verteilung des realen BIP-Wachstums der Schweiz über 4.000 Pfade, 2026--2075. (b) Verteilung des Ölpreises im Jahr 2050, mit dem konfliktgetriebenen rechten Rand.}
+\label{fig:bc_cycle}
+\end{figure}
+
+\subsection{Die Inzidenz des Risikos}
+
+Die Verteilungsfolgen sind im Median klein und am Rand nicht trivial. Unter jeder Strategie liegt die Armutsquote im Jahr 2075 innerhalb von 0,07 Punkten ihres Werts von 2025 und der Gini innerhalb von 0,004; aber die \emph{Wahrscheinlichkeit} einer Notanpassung reicht von 83 bis 100 Prozent, und die Anpassung ist nicht in der Weise zustandsabhängig, wie es eine wohlfahrtsmaximierende Regel wäre.
+
+Anpassungen fallen in 34 bis 40 Prozent der Pfade in eine Rezession, gegenüber einem unbedingten Anteil von Rezessionsjahren von 33,6 Prozent, und der Mediansprung ist 1,11 Punkte in einer Rezession gegenüber 1,00 in einem Aufschwung. Der Überschuss ist bescheiden, etwa 11 Prozent, und der Grund ist strukturell und nicht zufällig: Der Fondspuffer ist im Verhältnis zur jährlichen zyklischen Variation der Erträge gross, sodass die Reservenuntergrenze aus demografischen und nicht aus zyklischen Gründen erreicht wird. Die Prozyklizität der Anpassung ist daher eine Eigenschaft des \emph{Niveaus}, auf dem die Untergrenze bindet, und nicht des Zeitpunkts des Schocks.
+
+Konflikt ist die Dimension, in der die Welt am meisten zählt und in der sie für den Fonds am wenigsten zählt (Tabelle 10). Eine Welt mit hohem Konflikt (ein Kriegsjahr in 2,7 Prozent der Jahre gegenüber 0,18 im niedrigen Fall) senkt das mittlere Wachstum von 1,51 auf 1,27 Prozent und das fünfte Perzentil von 0,45 auf 0,09, während sie den Medianfonds von 2050 um 2 Mrd. CHF verschiebt. Die Asymmetrie ist der Punkt: Der Fonds ist der Demografie ausgesetzt, die Volkswirtschaft der Welt, und eine Finanzierungsarchitektur, welche die erste stabilisiert, versichert nicht gegen die zweite.
+\setcounter{table}{9}
+\begin{table}[htbp]
+\centering
+\caption{Der Konjunkturzyklus unter drei Konfliktregimen}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.36cm}*{6}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Regime & P($\geq$1 Kriegsjahr) & Kriegsjahre & Mittleres Wachstum & Wachstum, 5. Perzentil & Fonds 2050, Mrd. CHF & Brent 2050 \\
+\midrule
+Niedrig & 7,9 \% & 0,18 \% & 1,51 \% & 0,45 \% & 29,7 & 75,7 \\
+Referenz & 25,9 \% & 0,67 \% & 1,46 \% & 0,38 \% & 29,2 & 76,9 \\
+Hoch & 71,0 \% & 2,70 \% & 1,27 \% & 0,09 \% & 27,5 & 80,4 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../../../figures/fig11_bc_war_risk.png}
+\caption{Konfliktrisiko und seine Übertragung: die Wahrscheinlichkeit mindestens eines Kriegsjahres, das mittlere Wachstum und der AHV-Fonds im Jahr 2050, unter den drei Regimen von Tabelle 10.}
+\label{fig:bc_war}
+\end{figure}
+
+\subsection{Was die Erweiterung feststellt}
+
+Die stochastische Erweiterung stützt vier Aussagen und lässt eine Frage offen.
+
+\emph{(i) Die Rangfolge der Instrumente ist invariant gegenüber der Einführung aggregierter Unsicherheit.} Die Kapitaleinkommensabgabe dominiert sowohl im Median als auch bei der Anpassungswahrscheinlichkeit; die Umwidmung der Mineralölsteuer bleibt unzureichend; der Status quo bleibt der am stärksten exponierte. Die Sicherheitsanalyse von Abschnitt 5 ist daher kein Artefakt von Punkterwartungen.
+
+\emph{(ii) Unsicherheit verändert das Niveau der Last, nicht ihre Verteilung über die Instrumente.} Die Wahrscheinlichkeiten einer Notanpassung unterscheiden sich um bis zu siebzehn Punkte über die Strategien, aber die Rangfolge der Lebenszeitlasten nach Quintil ist stabil.
+
+\emph{(iii) Der Konjunkturzyklus ist eine zweitrangige Determinante des Rentenergebnisses und eine erstrangige des Haushaltsergebnisses.} Das ist die zentrale Asymmetrie, welche die Erweiterung freilegt, und sie qualifiziert die Rahmung von Abschnitt 1: Die Rückkopplung zwischen Automatisierung und Finanzierung wirkt auf der Skala von Jahrzehnten, während der Ölpreis und der Konflikt auf der Skala von Jahren wirken und vom Puffer absorbiert werden.
+
+\emph{(iv) Die Effekte der aggregierten Nachfrage sind klein, weil die Strategien umverteilen statt entziehen.} Die einzigen Strategien mit materiellen Nachfragekosten sind jene, die sparen statt ausgeben --- die Vorfinanzierung und das Haushaltssparen ---, was das Spiegelbild ihres fiskalischen Vorzugs ist.
+
+Was die Erweiterung nicht auflöst, ist der \emph{Wert} der Versicherung. Die Simulation berichtet, dass eine Strategie mit einem dünneren Fonds einer höheren Wahrscheinlichkeit einer Notanpassung gegenübersteht, aber sie bepreist weder die politischen Kosten einer in einer Rezession verhängten Anpassung noch den Wohlfahrtswert der Verringerung dieser Wahrscheinlichkeit. Dieser Trade-off ist kontinuierlich mit den normativen Fragen von Abschnitt 8, und er wird durch Simulation nicht entschieden.
+
 
 
 \begin{thebibliography}{99}

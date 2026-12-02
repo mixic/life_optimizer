@@ -121,19 +121,20 @@ Two things are specific to the translations and are checked rather than assumed:
 | §5.9–§5.11 (Figure 6, Tables 6–8) | done | done |
 | §6.1–§6.5 (Propositions 1–3, Corollaries 1–4, Figure 7) | done | done |
 | §6.6–§6.8 (Proposition 4, Corollary 5, Figure 8) | done | done |
-| §7–§11 | pending | pending |
+| §7 Financing under a stochastic business cycle (Figures 9–11, Tables 9–10) | done | done |
+| §8–§11 | pending | pending |
 | References heading | pending | pending |
 | Appendix A–O | pending | pending |
 
-Current size: German 17,362 words / 36 pages, Serbian 16,325 words / 34 pages; both
+Current size: German 19,279 words / 41 pages, Serbian 18,079 words / 39 pages; both
 report zero overfull boxes. The English source is 37,538 words of body text, so
-roughly 18,000 words per language remain. Batches are translated in order, and
+roughly 16,000 words per language remain. Batches are translated in order, and
 each batch is rebuilt and checked against the English source before the next one
 starts.
 
-Sections 1 to 6 are complete. What remains is §7 (the stochastic cycle), §8
-(positive and normative analysis), §9 (the policy-feasibility map), §10
-(limitations), §11 (conclusions) and the fifteen appendices.
+Sections 1 to 7 are complete. What remains is §8 (positive and normative
+analysis), §9 (the policy-feasibility map), §10 (limitations), §11
+(conclusions) and the fifteen appendices.
 
 **A partial edition shows `??` where a cross-reference points into a section that
 has not been translated yet.** §5.11 refers three times to Figure 15, which lives
