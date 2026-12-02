@@ -888,6 +888,23 @@ def compile_pdf(keep: bool = False) -> int:
                     if l.startswith("!") or "Error" in l or "l." in l or
                     "LaTeX Warning" in l)[-3000:])
             return res.returncode
+    # An overfull hbox is text that sticks out into the margin, and until this was
+    # added the build said nothing about it: the English edition carried eight of
+    # them, the worst 16.7 pt, in three tables whose headers are longer than their
+    # columns. Printing the count does not change the PDF; it stops the defect from
+    # being invisible.
+    log = os.path.join(PAPER, "ahv13_paper.log")
+    if os.path.exists(log):
+        txt = open(log, encoding="utf-8", errors="replace").read()
+        overfull = [l for l in txt.splitlines() if l.startswith("Overfull \\hbox")]
+        if overfull:
+            worst = 0.0
+            for line in overfull:
+                m = re.search(r"\(([0-9.]+)pt too wide\)", line)
+                if m:
+                    worst = max(worst, float(m.group(1)))
+            print("overfull hboxes: %d (worst %.1fpt) -- these print into the margin"
+                  % (len(overfull), worst))
     if not keep:
         for ext in (".aux", ".log", ".out"):
             p = os.path.join(PAPER, "ahv13_paper" + ext)

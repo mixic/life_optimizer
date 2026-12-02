@@ -94,16 +94,40 @@ Two things are specific to the translations and are checked rather than assumed:
 | §3 The analytical framework (9 numbered equations) | done | done |
 | §4 Calibration | done | done |
 | §5.1–§5.4 (Figures 1–2, Tables 1–2) | done | done |
-| §5.5–§5.11 | pending | pending |
+| §5.5–§5.8 (Figures 3–5, Tables 3–5) | done | done |
+| §5.9–§5.11 | pending | pending |
 | §6–§11 | pending | pending |
 | References heading | pending | pending |
 | Appendix A–O | pending | pending |
 
-Current size: German 9,634 words / 20 pages, Serbian 9,189 words / 19 pages; both
+Current size: German 11,436 words / 24 pages, Serbian 10,891 words / 23 pages; both
 report zero overfull boxes. The English source is 37,538 words of body text, so
-roughly 27,500 words per language remain. Batches are translated in order, and
+roughly 23,000 words per language remain. Batches are translated in order, and
 each batch is rebuilt and checked against the English source before the next one
 starts.
+
+## A defect this work found in the English edition
+
+The English build had **eight overfull hboxes — the worst 16.7 pt — in three
+tables**, and said nothing about it, because `compile_pdf` never looked at the
+log. Full headers such as `Additional`, `Intergenerational` and `Equivalent`
+stick out into the right margin of the printed PDF.
+
+`code/build_paper.py` now prints the count after a successful compile:
+
+```
+overfull hboxes: 8 (worst 16.7pt) -- these print into the margin
+```
+
+That is a diagnostic only; the English PDF is byte-identical to what it was. The
+underlying cause is the 7-column branch of `table_env`, which keys on whether the
+first cell of any row is longer than five characters: when it is not, the table
+is laid out as if it were Table 1, with five fixed-width columns of 0.9 to 1.5 cm.
+Any 7-column table with a short first cell therefore gets columns far too narrow
+for its headers. The translated editions avoid it by heading the first column
+`Alter $R$` / `Старост $R$` rather than `$R$`, which flips the branch to the
+`p{}` + `X` layout. Whether to fix the English tables the same way is a decision
+about a frozen PDF, so it was not taken here.
 
 ## Typographic accommodations
 
@@ -112,13 +136,14 @@ These are recorded in `code/build_translation.py` and in the two Markdown files:
 - **Headings are set ragged-right.** Without hyphenation a long heading has no
   break points, so a justified heading stretches its word spaces until it reads
   as spaced-out letters. Visible in the Serbian section titles before the fix.
-- **Soft hyphens in a few German table cells.** `Kapitaleinkommensabgabe` and
-  `Finanztransaktionssteuer` are 25 and 24 letters and do not fit their columns;
-  U+00AD gives TeX a break point, and the labels break as
-  `Kapitaleinkommens-` / `abgabe` and `Finanz-` / `transaktions-` / `steuer`.
-  They are invisible when the column is wide enough.
-- **One header renamed for width.** Table 1's scale column is headed `Skala`
-  rather than `Umfang` because `Umfang` is 4.3 pt too wide for a 1 cm column.
+- **Soft hyphens in a few table cells.** `Kapitaleinkommensabgabe`,
+  `Finanztransaktionssteuer`, `Barwertlücke` and `Leistungskürzung` are long
+  compounds that do not fit their columns; U+00AD gives TeX a break point, and
+  the labels break at the hyphen. Invisible when the column is wide enough.
+- **Two headers renamed for width.** Table 1's scale column is headed `Skala`
+  rather than `Umfang` because `Umfang` is 4.3 pt too wide for a 1 cm column, and
+  the `$R$` column of Table 5 is headed `Alter $R$` / `Старост $R$` to reach the
+  layout branch described above.
 - **Figure paths differ.** The English build writes into `paper/` and refers to
   `../figures/`; the translations write into `paper/translations/<lang>/` and
   refer to `../../../figures/`. The relabelling is done in
