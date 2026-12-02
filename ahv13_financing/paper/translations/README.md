@@ -84,12 +84,25 @@ Two things are specific to the translations and are checked rather than assumed:
 | Keywords, JEL | done | done |
 | §1 Introduction (incl. Table of instruments) | done | done |
 | §2 Institutional and legal architecture | done | done |
-| §3–§11 | pending | pending |
+| §3 The analytical framework (9 numbered equations) | done | done |
+| §4–§11 | pending | pending |
 | References heading | pending | pending |
 | Appendix A–O | pending | pending |
 
-Current size: German 4,363 words / 9 pages, Serbian 4,171 words / 9 pages; both
+Current size: German 7,142 words / 15 pages, Serbian 6,813 words / 14 pages; both
 report zero overfull boxes. The English source is 37,538 words of body text, so
-roughly 33,000 words per language remain. Batches are translated in order, and
+roughly 30,500 words per language remain. Batches are translated in order, and
 each batch is rebuilt and checked against the English source before the next one
 starts.
+
+Two typographic accommodations were needed once §3 arrived, both recorded in
+`code/build_translation.py`:
+
+- **Headings are set ragged-right.** Without hyphenation a long heading has no
+  break points, so a justified heading stretches its word spaces until it reads
+  as spaced-out letters. Visible in the Serbian section titles before the fix.
+- **One soft hyphen in the German §3.4 table.** `Kapitaleinkommensabgabe` is 25
+  letters and 2.6 pt too wide for its column; U+00AD between `Kapital` and
+  `einkommens` gives TeX a break point, and the rendered label breaks as
+  `Kapitaleinkommens-` / `abgabe`. It is the only hand-inserted break in the two
+  editions, and it is invisible when the column is wide enough.

@@ -141,6 +141,26 @@ PREAMBLE = r"""\documentclass[11pt,a4paper]{article}
 \tolerance=1800
 \hyphenpenalty=200
 
+%% Headings are set ragged-right.  Without hyphenation a long German or Serbian
+%% heading has no break points, so a justified heading stretches the word spaces
+%% until it reads as spaced-out letters -- visible in the Serbian section titles
+%% before this was added.  Ragged-right headings cannot stretch.  Every literal
+%% percent sign is doubled here because the template is applied with %% formatting.
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%%
+  {2.3ex \@plus.2ex}%%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%%
+  {-3.25ex \@plus -1ex \@minus -.2ex}%%
+  {1.5ex \@plus .2ex}%%
+  {\normalfont\large\bfseries\raggedright}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%%
+  {-3.25ex \@plus -1ex \@minus -.2ex}%%
+  {1.5ex \@plus .2ex}%%
+  {\normalfont\normalsize\bfseries\raggedright}}
+\makeatother
+
 %(theorems)s
 \renewcommand{\theproposition}{\arabic{proposition}}
 \renewcommand{\thecorollary}{\arabic{corollary}}

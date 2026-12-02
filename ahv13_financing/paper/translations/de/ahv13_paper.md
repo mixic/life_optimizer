@@ -132,3 +132,147 @@ Daraus ergibt sich eine wichtige rechtliche Nuance, welche die politische Debatt
 Die Ablehnung der Mehrwertsteuervorlage ist der vierte Datenpunkt in einer Reihe, welche jede Machbarkeitsbeurteilung einschränkt: die Ablehnung der Bundeserbschaftsteuer 2015 (71 Prozent Nein), die *parlamentarische* Ablehnung einer Robotersteuer 2018 — die negative Antwort des Bundesrates auf das Postulat Reynard, das ein Postulat und kein Referendum war —, die wiederholte Beurteilung einer Finanztransaktionssteuer durch den Bundesrat als für die Sozialversicherungsfinanzierung ungeeignet und nun die Mehrwertsteuerablehnung von 2026 (55,2 Prozent Nein, 24 von 26 Kantonen). Die drei Referenden, welche das Wahlmodell von Anhang F verwendet, sind jene von 2015, 2022 (AHV 21, angenommen) und 2026 (die Mehrwertsteuervorlage, abgelehnt); 2018 ist ein parlamentarischer Datenpunkt, keine Abstimmung.
 
 Zwei Folgerungen sind zulässig. Erstens ist **die elektorale Strafe für sichtbare Haushaltssteuern gross**: Eine Mehrwertsteuererhöhung um 0,4 Punkte, welche einen mittleren Haushalt rund 200–250 CHF pro Jahr gekostet hätte, wurde mit einer Marge von 10 Punkten abgelehnt. Zweitens ist **die Nein-Koalition heterogen**: FDP und SVP lehnten die Mehrwertsteuererhöhung aus Verteilungs- und Budgetgründen ab, die Gewerkschaften und die Mitte-Links-Parteien befürworteten sie, und die Ablehnung signalisiert daher nicht die Ablehnung *jeder* Finanzierung, sondern nur *dieser*. Jedes Instrument, das auf einer Haushaltsrechnung unsichtbar ist (eine Abgabe, die auf Stufe des Unternehmens oder des Finanzintermediärs erhoben wird), trifft auf strukturell tiefere politische Kosten. Das ist eine positive Beobachtung über politische Ökonomie, keine Befürwortung.
+
+---
+
+## 3. Der analytische Rahmen
+
+### 3.1 Die Zwei-Block-Struktur und die Verknüpfungsbedingung
+
+Das Modell hat zwei Blöcke, die sequenziell gelöst und über eine Einnahmenkonsistenzbedingung verknüpft sind.
+
+**Block A** ist eine jährliche Finanzprojektion der AHV von 2024 bis 2140. Für 2024–2040 reproduziert er das offizielle BSV-Referenzszenario Zeile für Zeile (Ausgaben, Beiträge, Mehrwertsteueranteil, Bundesbeitrag, übrige Einnahmen, Umlageergebnis, Fonds). Über 2040 hinaus verlängert er die Ausgabenquote und die Lohnsumme mit einem demografischen Buckel, der um 2060 seinen Höhepunkt erreicht und danach langsam abfällt.
+
+**Block B** ist ein Modell überlappender Generationen mit sechzehn Perioden in der Tradition von Auerbach–Kotlikoff, kalibriert auf Schweizer Aggregate, mit Fünfjahresperioden von 2025 bis 2204. Er liefert die Verhaltensgrössen, die Block A nicht erzeugen kann: die Arbeitsangebotsreaktion auf den Beitragssatz, die Sparreaktion auf Kapital- und Vermögensteuern, die Lebenszeitinzidenz jedes Instruments nach Geburtskohorte und die äquivalente Variation, die für eine Wohlfahrtsrangfolge nötig ist.
+
+Die Verknüpfung ist bewusst unidirektional und wird bis zu einem Fixpunkt iteriert. Block B erzeugt die Lohnsumme $W_t$ und die Kapital- und Erbschaftsbasen $K_t, B_t$; Block A übersetzt sie über
+
+$$A_{t+1} = (1+r_f)A_t + \tau_t W_t + \sum_k \theta^k_t B^k_t + F_t + M_t + O_t - E_t, \qquad (1)$$
+
+in einen Fondspfad, mit $r_f = 2$ Prozent real, und prüft die beiden Restriktionen von Abschnitt 3.5. Die Iteration läuft über den Instrumentenumfang $\lambda$ und über den Beitragssatz. Wir beschreiben den Algorithmus in Anhang C.
+
+Die Trennung ist eine Modellierungswahl mit Kosten und Nutzen. Die Kosten sind, dass das Modell kein einziges allgemeines Gleichgewicht löst, in dem der Fiskalblock und der Haushaltsblock gleichzeitig geräumt werden; insbesondere ist der Lohnsatz exogen, was die Annahme der kleinen offenen Volkswirtschaft ist. Der Nutzen ist, dass die Fiskalarithmetik mit den offiziellen Projektionen vergleichbar bleibt, was die Zahlen in Abschnitt 5 für ein politisches Publikum interpretierbar macht. Wir markieren die Konsequenz in Abschnitt 10.
+
+### 3.2 Haushaltspräferenzen, Arbeitsangebot und intertemporale Budgetrestriktion
+
+Die Haushalte leben $J=16$ Fünfjahresperioden vom Alter 20 bis zum Alter 95. Sie bieten Arbeit elastisch bis zum gesetzlichen Rentenalter an (Altersgruppe 9, das heisst 60–64) und sind danach im Ruhestand. Die Präferenzen haben die Form von Greenwood–Hercowitz–Huffman (GHH),
+
+$$u(c,\ell) = \frac{\left(c - \chi \frac{\ell^{1+1/\eta}}{1+1/\eta}\right)^{1-\sigma}}{1-\sigma}, \qquad \sigma = 2, \quad \eta = 0.40, \qquad (2)$$
+
+mit einem Warm-Glow-Erbschaftsmotiv $\phi_b\, a_{T+1}^{1-\sigma}/(1-\sigma)$, $\phi_b = 0.50$. GHH-Präferenzen werden gewählt, weil sie den Vermögenseffekt auf das Arbeitsangebot beseitigen, der in einem Modell mit wachsendem Lohn die Stunden sonst gegen null oder gegen die Obergrenze treiben würde; das resultierende Arbeitsangebot hängt vom *Netto-Steuersatz* ab und nicht vom Lohnniveau, und das ist die Eigenschaft, die das Papier braucht:
+
+$$\ell_t = \left(\frac{1-\tau_t}{\chi}\right)^{\eta}. \qquad (3)$$
+
+Mit $\eta = 0.40$ und einem $\chi$, das so normalisiert ist, dass $\ell = 0.75$ bei $\tau = 8.65$ Prozent gilt, senkt eine Erhöhung des Beitragssatzes um einen Punkt die Stunden um 0,44 Prozent — die Reaktion an der intensiven Marge, welche den Bumerang (A3) speist.
+
+Die Budgetrestriktion in einer Periode ist
+
+$$a_{t+1} = R_{t}\,\frac{1+\big(1-\theta^K_t\big)\big((1+r)^5-1\big) - 5\theta^W_t}{\psi_{j-1}}\, a_t + y_t + p_t - c_t - \lambda^{LS}_t, \qquad (4)$$
+
+wobei $\psi_{j-1}$ die Fünfjahres-Überlebenswahrscheinlichkeit ist und die Division eine perfekte Annuität implementiert; $\theta^K$ ist eine Abgabe auf Kapitaleinkommen, $\theta^W$ eine Vermögensteuer (angewandt auf die *effektive* Basis, siehe 3.4) und $\lambda^{LS}$ das Pauschaläquivalent, mit dem eine Ausweitung des Bundesbeitrags bepreist wird. Die Verschuldung ist auf $a \ge 0$ beschränkt.
+
+Weil GHH-Präferenzen das Problem stückweise affin in den Aktiva machen, hat die Politikfunktion die Form $X_j(a) = A_j a + B_j$, wobei $X = c - v(\ell)$ der Vollkonsum netto der Freizeitkosten ist, und $(A_j,B_j)$ lässt sich durch Rückwärtsrekursion mit einer exakten Endbedingung $a_{T+1} = \kappa X_T$, $\kappa = (\phi_b(1-\theta^I))^{1/\sigma}$, gewinnen. Das ergibt eine exakte Lösung ohne Diskretisierungsfehler in etwa vierzig Zeilen Code; Anhang C gibt die Rekursion. Die Verschuldungsrestriktion schneidet die Sparfunktion bei null ab und wird in der Vorwärtssimulation angewandt.
+
+### 3.3 Produktion, Faktorpreise und das Automatisierungsszenario
+
+Die Produktion ist Cobb–Douglas mit einer zeitvariablen Kapitalquote,
+
+$$Y_t = A_t K_t^{\alpha_t} L_t^{1-\alpha_t}, \qquad \alpha_t: 0.40 \rightarrow 0.50 \text{ zwischen 2025 und 2100}, \qquad (5)$$
+
+und die Volkswirtschaft ist eine kleine offene Volkswirtschaft, die einem realen Weltzins von 3 Prozent gegenübersteht, sodass das Kapital-Arbeit-Verhältnis und damit der Lohn durch den Weltzins und die Produktivität bestimmt sind:
+
+$$\frac{K_t}{L_t} = \left(\frac{\alpha_t A_t}{r+\delta}\right)^{\frac{1}{1-\alpha_t}}, \qquad w_t = (1-\alpha_t)A_t^{\frac{1}{1-\alpha_t}}\left(\frac{\alpha_t}{r+\delta}\right)^{\frac{\alpha_t}{1-\alpha_t}}. \qquad (6)$$
+
+Das Automatisierungsszenario ist als *relative* Erosion der Lohnsummenbasis gegenüber der offiziellen Projektion umgesetzt:
+
+$$W_t^{\text{auto}} = \frac{1-\alpha_t}{1-\alpha_0}\, W_t^{\text{official}}, \qquad (7)$$
+
+sodass die Lohnsumme bis 2100 16,7 Prozent unter dem offiziellen Pfad liegt. Das ist das formale Gegenstück zur Prämisse, dass Automatisierung zwar den Output erhöht und die Löhne erhöhen kann, aber den *Anteil* des Outputs senkt, der vertraglich Lohn ist, und die Beitragsbasis der AHV ist der Anteil, nicht das Niveau.
+
+**Die drei Kanäle, über die Automatisierung die Lohnsumme erreicht.** Der Kanal der Lohnquote oben behandelt Automatisierung als Substitution, und Substitution ist nicht der einzige Kanal. Drei weitere stehen in der Literatur und in der Debatte, und sie wirken auf die Lohnsumme statt auf die Lohnquote. *Partizipation*: Wenn Automatisierung Arbeit übernimmt, die unattraktiv, repetitiv oder körperlich schädigend ist, fällt das Arbeitsangebot der verbleibenden Erwerbsbevölkerung um weniger als die Verdrängung, weil die von dieser Arbeit befreiten Arbeitskräfte nicht bereit waren, sie zum geltenden Lohn anzubieten. *Komplementarität*: Wo die Technologie menschliche Arbeit verstärkt statt ersetzt — in Pflege, Unterricht und Beratung —, steigt die Produktivität der Arbeitskraft. *Administration*: Die Betriebskosten des Systems sinken. Mit $\delta_t$ für den verdrängten Anteil der Lohnsumme, $\eta_U \in (0,1)$ für die Partizipationserholung, $\gamma$ für die Komplementaritätselastizität und $\theta_C$ für den Anteil komplementärer Arbeit,
+
+$$\frac{W_t^{AI}}{W_t} = \big(1-\delta_t(1-\eta_U)\big)\big(1+\gamma\theta_C s_t\big),$$
+
+wobei $s_t$ der Automatisierungsfortschrittsindex aus (7) ist. Die Dividende gegenüber vollständiger Substitution ist $\tau_t W_t[(\cdot) - (1-\delta_t)]$ plus der administrative Einsparung. Sie ist konstruktionsbedingt positiv und sie ist klein, weil die beiden Erholungen Bruchteile eines Verlusts sind und keine Gewinne eigenen Rechts. Abschnitt 6.5 bepreist sie.
+
+**Dies ist die folgenreichste einzelne Annahme des Papiers.** Wir berichten daher jedes Ergebnis sowohl unter dem Automatisierungsszenario als auch unter einem Kontrafaktum mit konstanter Lohnquote.
+
+### 3.4 Der Instrumentenkatalog: Bemessungsgrundlagen, gesetzliche Sätze und Erträge
+
+Jedes Instrument ist durch eine Basis, einen gesetzlichen Satz und einen Ertrag beschrieben. Die Referenzerträge zu Preisen von 2025 sind:
+
+| Instrument | Basis | Referenzsatz | Ertrag 2025 (Mrd. CHF) |
+|---|---|---|---|
+| Umwidmung der Mineralölsteuer | 40 % einer Steuer von 5,0 Mrd. CHF | volle Umwidmung | 2,00 |
+| Mineralölzuschlag | Treibstoffverbrauch, Elastizität 0,8 | +20 % auf den Satz | 0,84 |
+| Bundesvermögensteuer | 26 % eines Volksvermögens von 4.900 Mrd. CHF | 0,33 % | 4,20 |
+| Bundeserbschaftsteuer | 45 % der Nachlässe | 10 % | 3,00 |
+| Kapital­einkommens­abgabe | 75 % von $\alpha Y$ | 1,0 Prozent | 2,23 |
+| Finanztransaktionssteuer | Wertschriftenumsatz | Referenzsatz | 2,00 (max. ≈ 2,8) |
+| Bundesbeitrag | allgemeiner Haushalt | 3 Mrd. CHF | 3,00 |
+
+**Die Basis ist enger als die des Modells.** Ansprüche aus der beruflichen Vorsorge (2. Säule) und gebundene Vorsorgekonten (3a) liegen ausserhalb der Basis der kantonalen Vermögensteuern und sind keine Kapitaleinkommen der Haushalte, und zusammen sind sie etwa 28 Prozent des gemessenen Haushaltsvermögens. Anhang L bepreist die Freistellung: Sie verbraucht den verbleibenden politischen Spielraum der Vermögensteuer und verschiebt die Last vom Rentnerhaushalt weg.
+
+**Die KI-zurechenbare Variante der Kapitalabgabe (M4a).** Die Abgabe kann von den Kapitaleinkommen der Haushalte auf den Teil des Unternehmensgewinns verengt werden, der automatisierter Produktion zugerechnet werden kann. Mit $\Pi_t$ für den Unternehmensgewinn und $\pi^{AI}$ für den zurechenbaren Anteil erbringt das Instrument $\theta^{AI}\pi^{AI}\Pi_t$, und der erforderliche Satz ist $\theta^{AI} = R/(\pi^{AI}\Pi_0)$. Anders als M4, das auf die Kapitaleinkommen der Haushalte und damit auf die Rentner fällt, wird M4a bei den Unternehmen erhoben und überwälzt. Die in Abschnitt 6.6 verwendete Inzidenzaufteilung ist die empirische Aufteilung einer Körperschaftsteuer: ein Drittel auf die Arbeit überwälzt, ein Drittel auf die Konsumenten, der Rest auf die Aktionäre, von denen die Pensionskassen ein Fünftel halten. Abschnitt 6.6 formuliert die Proposition und bepreist sie.
+
+Drei Modellierungsentscheidungen verdienen einen Kommentar.
+
+*Einnahmenkonsistenz.* Das aggregierte Haushaltsvermögen des Modells (1.822 Mrd. CHF im Jahr 2025) liegt unter der Zahl der Volkswirtschaftlichen Gesamtrechnung von rund 4.900 Mrd. CHF, weil das Modell weder kapitalgedeckte berufliche Vorsorge noch Wohneigentum enthält und weil reine Lebenszyklusmodelle das Vermögen unterschätzen. Statt das Vermögen des Modells auf das beobachtete Niveau zu zwingen, was einen unplausiblen Diskontfaktor verlangen würde, wählen wir die *effektiven* Steuersätze innerhalb des OLG so, dass die Haushalte genau die Einnahmen tragen, welche die gesetzlichen Sätze auf den beobachteten Basen erbringen. Das garantiert fiskalische Konsistenz; es bedeutet, dass die Verzerrung von Kapital- und Vermögensteuern auf einer kleineren Basis gemessen wird als der gesetzlichen, sodass die resultierenden Zusatzlasten **Untergrenzen** sind.
+
+*Mineralöl.* Die Umwidmung ist als reiner Transfer modelliert: Sie erbringt der AHV Einnahmen, ohne einem Haushalt eine neue Last aufzuerlegen, weil die Last bereits besteht und derzeit vom allgemeinen Haushalt getragen wird. Das ist analytisch wichtig und ist der Grund, weshalb das Instrument überhaupt attraktiv ist, aber es bedeutet auch, dass seine Kosten *Opportunitätskosten* für den Bundeshaushalt sind, die anderswo finanziert werden müssen. Ein Zuschlag auf den Satz ist dagegen eine neue Last und wird mit einer Nachfrageelastizität von 0,8 modelliert.
+
+*Bundesbeitrag.* Modelliert als Pauschaltranfser aus dem allgemeinen Haushalt, das heisst mit einer marginalen Zusatzlast von null im Haushaltsblock, aber mit echten Opportunitätskosten in Form entgangener öffentlicher Ausgaben. Das lässt das Instrument aus Effizienzgründen künstlich attraktiv erscheinen; wir behandeln die politische Ökonomie der erforderlichen Ausgabenkürzungen in Abschnitt 9, statt vorzugeben, öffentliche Güter zu bepreisen.
+
+### 3.5 Die Nachhaltigkeitsrestriktion und die Nicht-Belastungs-Restriktion
+
+**Nachhaltigkeit** hat zwei Teile, und wir legen beide auf:
+
+(i) *Intertemporale Solvenz* (Generationenbilanzierung): Der Barwert der künftigen Primärdefizite darf den Fonds nicht übersteigen,
+
+$$G_0 \;=\; \sum_{t\ge 2026} \frac{E_t - R_t}{(1+r_f)^{t-2025}} \;+\; \frac{\bar s}{r_f}(1+r_f)^{-(T-2025)} \;-\; A_{2025} \;\le\; 0, \qquad (8)$$
+
+mit einer terminalen Ewigen Rente $\bar s$ auf Basis der letzten fünf Projektionsjahre.
+
+(ii) *Gesetzliche Reservenadäquanz*: Der Fonds muss zu jedem Zeitpunkt bis 2075 mindestens die Hälfte der Jahresausgaben decken (das gesetzliche Minimum).
+
+**Die Nicht-Belastungs-Restriktion** ist
+
+$$\frac{\partial \tau_t}{\partial t} \le 0 \quad \forall t, \qquad \theta^{VAT}_t = 0 \quad \forall t. \qquad (9)$$
+
+In der Umsetzung ist der Beitragssatz auf seinem gesetzlichen Wert eingefroren und der Mehrwertsteuersatz auf seinem Niveau von 2024 gehalten. Die gesamte Anpassung wird vom Instrumentenvektor $\theta_t^k$ getragen, mit einer Obergrenze $\bar\theta^k$ je Satz, welche seine politische Obergrenze abbildet (Abschnitt 9).
+
+Die Restriktion in (9) ist **formal**: Sie verbietet zwei Instrumente und sagt nichts darüber, wer am Ende zahlt, und Abschnitt 8.2 räumt ein, dass sie nicht äquivalent zum Ziel ist, das sie umsetzen soll. Daher wird daneben eine **substanzielle** Restriktion auferlegt, formuliert auf Haushaltsergebnisse statt auf den Instrumentensatz:
+
+$$\Delta EV_h(x) \;\ge\; -\bar\varepsilon \quad \forall h \in \mathcal{H}_{\text{workers}} \cup \mathcal{H}_{\text{families}},$$
+
+wobei $\Delta EV_h$ die äquivalente Variation des Haushaltstyps $h$ gegenüber dem Status quo ist und $\bar\varepsilon$ eine Toleranz, ausgedrückt als Anteil der Lebenszeitressourcen. Die Toleranz ist die einzige Stelle, an der ein Werturteil ausdrücklich eintritt, und sie wird kalibriert statt angenommen: Abschnitt 5.9 berichtet für jede zulässige Mischung den Wert $\varepsilon^{*}$, bei dem diese Mischung zulässig wird. Eine Mischung erfüllt die substanzielle Restriktion bei Toleranz $\bar\varepsilon$ genau dann, wenn $\varepsilon^{*} \le \bar\varepsilon$. Zwei Haushaltstypen werden unterschieden, weil die Instrumente gegensätzliche Inzidenz auf sie haben: Die Kohorten im Erwerbsalter zahlen den Beitrag und tragen die Brennstoff- und Konsumsteuern, während die Kohorten im Ruhestand den Kapitalstock halten, auf den die wohnsitzbasierten Instrumente fallen.
+
+**Die Salden sind Identitäten, kein Kausalmodell.** Das Umlageergebnis $E_t - R_t$ und der Barwert $G_0$ sind buchhalterische Identitäten gegeben die Ausgaben- und Lohnsummenprojektionen: Sie sagen, was aus der Projektion folgt, nicht, was sie erzeugt. Alles, was das Papier darüber sagt, *warum* sich der Saldo bewegt, wird von den bezeichneten Annahmen und der Zerlegung in Abschnitt 3.5.1 getragen, nicht von der Identität.
+
+#### 3.5.1 Woher die 7–9 Mrd. CHF kommen
+
+Die Anforderung, die das Modell löst, ist eine einzige Zahl, aber sie ist die Summe von drei Belastungen, die an unterschiedlicher Evidenz gemessen sind, und es lohnt, sie zu trennen, weil sie unterschiedliche Abhilfen haben. Auf der offiziellen Referenz, in 2035 und zu realen Preisen von 2024:
+
+- **(a) Demografische Basenbelastung und die 13. Rente — 4,2 Mrd. CHF ungedeckt im Jahr 2035.** Die dreizehnte Monatsrente kostet ab Dezember 2026 knapp 4,3 Mrd. CHF pro Jahr und ab 2035 mehr als 5 Mrd. CHF. Der Bundesbeitrag deckt etwas mehr als ein Fünftel der AHV-Ausgaben, und der Rest ist ungedeckt; das BSV-Referenzszenario vom 20. August 2025 setzt das Umlagedefizit auf 1,1 Mrd. CHF im Jahr 2026, 1,9 Mrd. CHF im Jahr 2030 und 4,2 Mrd. CHF im Jahr 2035. Die 4,2 sind der *ungedeckte Rest*, nicht die Bruttokosten der dreizehnten Rente: Beides sind verschiedene Gegenstände, und die Differenz ist der Bundesanteil.
+- **(b) Die abgelehnte Mehrwertsteuererhöhung um 0,4 Prozentpunkte — 1,4 Mrd. CHF pro Jahr ab 2028.** Der Ertrag, den die Vorlage vom 29. November 2026 erbracht hätte. Mit ihr würde dieselbe BSV-Projektion 2035 ein Defizit von rund 3 Mrd. CHF zeigen statt 4,2 Mrd. CHF; ohne sie fehlt dieser Betrag in jedem Jahr in der Basis, und die Lücke weitet sich um den Ertrag und nicht um eine Prognose.
+- **(c) Automatisierungsbedingte Erosion der Lohnbasis — 2,5–3,0 Mrd. CHF.** Das Modellinkrement aus Abschnitt 5.6, berechnet gegenüber (a)+(b) als Referenz. Es zählt, weil der Beitrag auf der Lohnsumme erhoben wird, sodass die Finanzierungsfrage in erster Linie eine Frage danach ist, wie sich diese Summe relativ zum Output entwickelt.
+
+Die drei summieren sich auf 8,1–8,6 Mrd. CHF, was am unteren Rand des Bereichs von 7,9–8,8 Mrd. CHF liegt, den die Mischungen mit der Umwidmung erbringen (Tabelle 1; das kapitalreine M8 braucht 6,95), und knapp über dem $R^{*} \approx 7.0$ Mrd. (2025-äquivalent, 8,0 Mrd. CHF zu Preisen von 2035), das Abschnitt 6.2 löst. Die Zerlegung *versöhnt* daher die offizielle Zahl mit der des Modells, statt sie zu ersetzen, und sie macht die Rangordnung sichtbar: Der demografische Term ist der grösste, die abgelehnte Mehrwertsteuer der zweite, und die Automatisierung — das Thema des Papiers — der kleinste der drei. Die Behauptung, Automatisierung „verdreifache“ den Preis, ist eine Aussage über das Verhältnis der Anforderung mit und ohne Automatisierungskanal (Abschnitt 5.6), keine Behauptung, dass Automatisierung die grösste Komponente des Niveaus sei.
+
+**Eine Zahl ist nicht die andere.** Abschnitt 5.6 berichtet ausserdem ein Kontrafaktum ohne Automatisierung von 2,5–3,0 Mrd. CHF. Das ist nicht (a)+(b): Es bepreist dieselbe Restriktion auf dem eigenen Lohn- und BIP-Pfad des Modells mit der Lohnquote von 2025, und sein niedrigeres Niveau spiegelt die Basisabweichung zwischen der BSV-Projektion und dem Modell, nicht eine Meinungsverschiedenheit über den demografischen Term. Die obige Zerlegung verwendet die offizielle Referenz für (a) und (b) gerade damit die drei Komponenten vom selben Ausgangspunkt aus gemessen werden.
+
+### 3.6 Das Rentenalter als struktureller Parameter
+
+Die Analyse hat das gesetzliche Rentenalter bisher auf 65 fixiert und die Leistungsformel als den einzigen demografischen Kanal behandelt. Das ist eine Modellierungswahl, und es ist die, welche die politische Debatte am direktesten bestreitet. Die Lebenserwartung mit 65 ist von etwa dreizehn Jahren im Jahr 1948 auf etwa zweiundzwanzig heute gestiegen, während sich das gesetzliche Alter nicht bewegt hat, sodass jede Kohorte heute etwa neun Jahre länger eine Rente bezieht als die Kohorte, welche das System geschaffen hat. Dieser Abschnitt führt das Alter als Parameter $R$ neben den Instrumenten ein und sagt, was es mit den beiden Seiten der Identität in (A1) macht.
+
+Der Hebel wirkt zweimal. Ein längeres Arbeitsleben erhöht die Lohnsumme, weil die Kohorte zwischen 65 und $R$ weiter Beiträge zahlt; und es verkürzt die Rentenperiode, weil diese Kohorte bis $R$ nichts bezieht. Mit $e(R)$ als effektiver Erwerbsquote der Altersgruppe 65–69, $N^{65\text{–}69}_t$ als ihrer Grösse, $\kappa = 0.80$ als Grenzlohn relativ zum Durchschnitt, $b_t$ als Leistung pro Kopf und $a = 0.025$ als Anrechnungsabschlag je aufgeschobenem Jahr sind die beiden Anpassungen
+
+$$\Delta W_t(R) = \big(e(R)-e(65)\big)\,N^{65\text{–}69}_t\,\kappa\,w_t, \qquad \Delta E_t(R) = \big(e(R)-e(65)\big)\,N^{65\text{–}69}_t\,b_t\big(1-a\,(R-65)\big),$$
+
+und die Identität wird zu $\tau_t(W_t + \Delta W_t) + \sum_k \theta^k_t B^k_t + F_t = E_t - \Delta E_t$. Der Parameter $R$ ist keine Finanzierungsquelle: Er fügt keine Basis hinzu. Er ändert den Nenner des Systems, wer zahlt und wie lange, und die Existenzaussage von Abschnitt 6 muss daher mit $R$ innerhalb der Restriktionsmenge statt daneben neu formuliert werden.
+
+Die Nicht-Belastungs-Restriktion muss aus demselben Grund umgeschrieben werden. Ein späteres Rentenalter erhöht den Beitragssatz nicht; es verlängert die Periode, über die der Satz gezahlt wird, und verkürzt die Periode, über die die Rente bezogen wird. Die Restriktion wird daher auf die äquivalente Variation jedes Haushaltstyps gestellt,
+
+$$\Delta EV_h(x, R) \le 0 \quad \forall h \in \mathcal{H}_{\text{workers}} \cup \mathcal{H}_{\text{families}},$$
+
+und die substanzielle Frage ist, ob diese zeitliche Verschiebung eine Last ist. Sie ist es, insofern die Lebenszeitfreizeit fällt. Sie mag es nicht sein, insofern die Rente je Beitragsjahr steigt und der Aufschub an der Marge für jene freiwillig ist, die erwerbstätig bleiben. Das Modell löst die Zweideutigkeit, indem es $\Delta EV_h(R)$ für die beiden Gruppen getrennt berichtet, und die Antwort, die es gibt, steht in Abschnitt 5.7.
