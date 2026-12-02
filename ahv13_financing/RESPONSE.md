@@ -709,6 +709,68 @@ cannot be run in this package.
 the +14.5 bn and +0.29 bn of Appendix J as the acceptance test, once the ATLAS component table
 is available.
 
+## Version 6.2 addendum: the three pillars, and a result that reverses
+
+### Task 2, delivered: what the exemption does to the wealth tax
+
+Appendix L prices the split. Measured household wealth is CHF 4.9 trn, of which CHF 1.2 trn
+is occupational pension capital and CHF 0.15 trn tied retirement accounts, so 28 per cent of
+the stock is outside the base of every residence-based instrument the paper evaluates. The
+cantonal wealth taxes reach private net wealth and neither of the pillars; the capital-income
+levy reaches household capital income, which already excludes the funds' returns.
+
+The relevant parameter is not the 28 per cent of total wealth but the exempt share of the part
+above the CHF 5 m threshold, because Pillar 2 is capped by the insured salary and 3a by the
+contribution limit, so pension claims are large in the middle of the distribution and small at
+the top. That share is declared at 10 per cent with a range of 5 to 20.
+
+Three results, and the third is a reversal.
+
+The ceiling is consumed. The rate the wealth tax needs rises from 0.459 per cent on the total
+base to 0.510 at the central exemption, which is above the 0.5 per cent ceiling of A8, and the
+share of the ceiling rises from 92 to 102 per cent, with a range of 97 to 115 across the
+declared exemption. The paper's M2 mix, which ran at 90 per cent of its ceiling, runs at or
+beyond it.
+
+The pensioner result weakens. The retired lose about a third of their wealth-tax burden because
+between 38 and 42 per cent of their wealth is a pension claim, against a tenth for a working
+couple.
+
+The ranking reverses. On the total base the retired couple is the most burdened household type;
+on the exempt base it is the couple with children, which is the household the non-burdening
+constraint was written to protect. The paper's pensioner result is therefore a property of the
+base the model carries, and the paper now says so where it reports the result, in Section 5.9,
+and where it lists the limitations, in Section 10.
+
+What is not done is the re-run of the capital-income levy on the split base. Its channel is
+different and smaller, because the funds' returns never enter the household base; but the
+retired's private capital income is smaller than the model's aggregate assumes, so their
+burden falls there too and the required rate rises. The direction of both errors is stated in
+Appendix L, and Table 6's pensioner burden is labelled an upper bound.
+
+### Delta table, updated
+
+| Item | v1 (November 2026) | v2 | Where |
+|---|---|---|---|
+| Fiscal baseline | BSV August 2025, 2024 prices: −4.2 bn in 2035, fund 60 / 33 per cent | BSV July 2026: −4.9 bn, 51 / 23 per cent; measured, not adopted | Appendix J |
+| Intertemporal gap G0 | 551 bn | 566 bn if the baseline is switched | Appendix J |
+| Required permanent revenue | 7.0 bn | 7.3 bn if switched | Appendix J |
+| Within-cohort layer | five quintiles, declared family multiplier 1.33 | thirty cells, 1,000 draws, family differential 1.28 [1.12, 1.46] | Section 5.10, Appendix H |
+| Legal position | three paragraphs, a score | eight-section doctrinal memorandum, probabilities derived | Appendix G |
+| Wage shifting of the levy | a limitation, sign stated wrong | Corollary 5, turning point at 0.6 | Section 6.8, Appendix I |
+| Automation scenario | two scenarios | break-even at a labour share of 0.447 | Section 5.6 |
+| Hybrid packages | excluded by construction | sixteen-cell grid, excess burden up fifty-four times | Section 5.11, Appendix K |
+| Pillar 2 / 3a | one stock of household saving | split; the exemption consumes the wealth tax's headroom and reverses the household ranking | Appendix L, Tables 19 and 20 |
+| Municipal vote model | three national observations | unchanged; estimator and protocol specified | change log 6.1 |
+| Tax frictions | relocation band in Table 2 | unchanged; two of three channels are declared elasticities away | change log 6.1 |
+
+### What is left
+
+Task 3, the tax frictions, is the next and the last of the model changes: two of the three
+channels are declared elasticities with bands and can be imposed in the way the relocation
+semi-elasticity already is, and the third needs cantonal base-migration data. Task 1 waits for
+the ATLAS component table and Task 4 for the municipal dataset; both protocols are written.
+
 ## Scope note, moved out of the paper
 
 The following paragraph was Section 12 of the paper and is now here, because a change

@@ -185,6 +185,12 @@ capital levy, at a cost in excess burden per franc that rises by a factor of fif
 The vote model cannot adjudicate the hybrids, because it scores visibility and carries no
 benefit side, and the paper says so rather than choosing.
 
+12. The three-pillar split of the base (Appendix L): exempting occupational pension claims
+and tied retirement accounts, which is what the cantonal wealth taxes do, consumes the
+wealth tax's political headroom, raises its required rate from 0.45 to 0.51 per cent, and
+moves the burden from the retired couple to the couple with children. The pensioner result
+of Section 5.9 is therefore a property of the base the model carries.
+
 ---
 
 ## 2. The institutional and legal architecture of AHV financing
@@ -298,6 +304,8 @@ Each instrument is described by a base, a statutory rate and a yield. The refere
 | Capital-income levy | 75 % of $\alpha Y$ | 1.0 per cent | 2.23 |
 | Financial transaction tax | securities turnover | reference rate | 2.00 (max ≈ 2.8) |
 | Federal contribution | general budget | CHF 3 bn | 3.00 |
+
+**The base is narrower than the model's.** Occupational pension claims (Pillar 2) and tied retirement accounts (Pillar 3a) are outside the base of the cantonal wealth taxes and are not household capital income, and together they are about 28 per cent of measured household wealth. Appendix L prices the exemption: it consumes the wealth tax's remaining political headroom and moves the burden off the retired household.
 
 **The AI-attributable variant of the capital levy (M4a).** The levy can be narrowed
 from household capital income to the part of corporate profit that can be attributed to
@@ -693,6 +701,8 @@ substantively rather than formally, **has a price**, and the price is between 0.
 1.5 per cent of lifetime resources for the household type that bears it. Whether that
 price is acceptable is not a question the model can answer; the model establishes only
 what it is.
+
+**The pensioner result is a property of the base.** Occupational pension claims and tied retirement accounts are exempt from the cantonal wealth taxes, and they are between 38 and 42 per cent of a retired household's wealth against about a tenth of a working couple's. Exempting them cuts the retired's wealth-tax burden by a third, makes the couple with children the most burdened type, and raises the statutory rate from 0.45 to 0.51 per cent, above the ceiling of A8 (Appendix L). The table reports the total-base result because that is the base the model carries; the exempt-base result is the one a Swiss wealth tax would face, and the two differ in who pays.
 
 **Diversification buys admissibility, not efficiency.** The mixed instrument is the
 only one whose binding rate sits at 37 per cent of its ceiling, against 73 to 90 for
@@ -1625,7 +1635,7 @@ The margin is thin, and it is worth being precise about how thin. Under the rest
 
 We state the limitations plainly, because the credibility of the numbers depends on it.
 
-1. **The wage is exogenous.** The small-open-economy assumption means that the model cannot capture the general-equilibrium effect of a capital-income levy on domestic wages. In a closed economy, part of the levy would be shifted to labour through a lower capital stock (the empirical literature on corporate-tax incidence suggests 40–50 per cent). That channel would *weaken* the case for the capital levy, because part of its burden would land on the active workforce, the very group the constraint protects. Our estimates should therefore be read as an upper bound on the levy's attractiveness. The AI-attributable variant of Section 6.6 is the exception in which the channel is used rather than excluded: its incidence is imported from that literature as a declared split rather than solved in the model, which is why the burden it places on workers is a scenario and not a simulation output. Section 6.8 imposes the channel on the partial-incidence accounting and reports what it does: the constraint's maximum falls and the burden on workers rises, so the limitation is about the reading of the constraint rather than about its level, and the paper reports both numbers.
+1. **The wage is exogenous.** The small-open-economy assumption means that the model cannot capture the general-equilibrium effect of a capital-income levy on domestic wages. In a closed economy, part of the levy would be shifted to labour through a lower capital stock (the empirical literature on corporate-tax incidence suggests 40–50 per cent). That channel would *weaken* the case for the capital levy, because part of its burden would land on the active workforce, the very group the constraint protects. Our estimates should therefore be read as an upper bound on the levy's attractiveness. The same paragraph of caution applies to the wealth base in the other direction: the model carries one stock of saving, and the measured stock includes occupational pension claims and tied retirement accounts that no cantonal wealth tax reaches, so the statutory rates of Table 1 are computed on a base about a quarter larger than the taxable one (Appendix L). The AI-attributable variant of Section 6.6 is the exception in which the channel is used rather than excluded: its incidence is imported from that literature as a declared split rather than solved in the model, which is why the burden it places on workers is a scenario and not a simulation output. Section 6.8 imposes the channel on the partial-incidence accounting and reports what it does: the constraint's maximum falls and the burden on workers rises, so the limitation is about the reading of the constraint rather than about its level, and the paper reports both numbers.
 
 2. **The capital and wealth bases are under-predicted.** The OLG's household wealth (CHF 1.8 trn) is well below the national-accounts figure (CHF 4.9 trn), because the model has no funded pensions and no housing. We restore fiscal consistency by choosing effective rates that reproduce the statutory revenue, but the distortions are then measured on a smaller base. The direction of the bias is to *understate* the excess burden of capital and wealth taxes.
 
@@ -2439,3 +2449,74 @@ the overlapping-generations block, which is why a point of it raises CHF 4.5 bn 
 CHF 4.5 bn of a static calculation. And the vote model carries no benefit side, so a package
 that financed a visible pension increase would be scored as a cost alone; that is why panel (b)
 is flat, and it is a property of the estimated model rather than a finding about Switzerland.
+
+## Appendix L. Pillar 2 and 3a in the base of the residence-based instruments
+
+The overlapping-generations block carries one stock of household saving. Swiss households
+carry three: taxable private financial and real assets, occupational pension claims under
+Pillar 2, and tied retirement accounts under Pillar 3a. Measured household wealth is about
+CHF 4.9 trn, of which CHF 1.2 trn sits in Pillar 2 and CHF 0.15 trn in Pillar 3a, so 28 per
+cent of the total is outside the base of every residence-based instrument the paper
+evaluates. This appendix asks what that does to the wealth tax, which is the instrument it
+affects most.
+
+Two effects run in opposite directions, and the paper reports both. The base is smaller, so
+the statutory rate needed to raise a given revenue rises, which brings the instrument closer
+to its political ceiling. And the retired hold a larger share of their wealth in the exempt
+pillars, so the burden moves off the pensioner and towards the active household, which is
+the opposite of the pensioner result of Section 5.9.
+
+The exemption is not uniform across the base. Pillar 2 is capped by the insured salary and
+Pillar 3a by the contribution limit, so pension claims are common in the middle of the
+distribution and small at the top, where the wealth tax lives. The relevant parameter is
+therefore not the 28 per cent of total wealth but the exempt share of the part above the
+CHF 5 m threshold, which is declared at 10 per cent with a range of 5 to 20.
+
+**Table 19. The wealth tax once the pillars are exempt**
+
+| Exempt share of the taxed base | Taxed base, CHF bn | Rate required, % | Share of the political ceiling |
+|---|---|---|---|
+| none | 1274 | 0.459 | 92 |
+| 5 per cent | 1210 | 0.483 | 97 |
+| 10 per cent (central) | 1147 | 0.510 | 102 |
+| 20 per cent | 1019 | 0.574 | 115 |
+| 28 per cent (all pillars) | 923 | 0.634 | 127 |
+
+*Note*: the taxed base is the paper's 26 per cent of national wealth, CHF 1,274 bn at the
+0.5 per cent ceiling of assumption A8; the rate required is the one that raises the CHF 5.85
+bn the wealth tax carries in mix M2. The first row reproduces the paper's 0.45 per cent; the
+last row is the case in which the exemption applies to the whole base rather than only to the
+part above the threshold, and it is reported because it is the upper bound.
+
+**Table 20. The incidence of the wealth tax by household type**
+
+| Household type | Exempt share of its wealth | Burden, total base, % | Burden, exempt base, % | Change, % |
+|---|---|---|---|---|
+| single, working age | 0.12 | 1.66 | 1.62 | -2 |
+| couple, no children | 0.18 | 3.40 | 3.10 | -9 |
+| couple with children | 0.20 | 4.49 | 3.99 | -11 |
+| single parent | 0.08 | 2.45 | 2.51 | +2 |
+| single, retired | 0.38 | 2.49 | 1.71 | -31 |
+| couple, retired | 0.42 | 5.10 | 3.28 | -36 |
+
+*Note*: annual wealth-tax payment as a per cent of household income, computed on the thirty
+cells of Appendix H, at the rate each case requires to raise the same revenue. The exempt
+shares are declared from the age profile of Pillar 2 accumulation and are not estimated.
+
+Three results. The **ceiling is consumed**: at the central exemption the wealth tax needs
+0.51 per cent, which is above the 0.5 per cent ceiling of A8, and across the declared range it
+sits between 97 and 115 per cent of it. The paper's M2 mix, which ran at 90 per cent of the
+ceiling on the total base, therefore runs at or beyond it once the exemption is recognised.
+The **pensioner result weakens**: the retired lose about a third of their burden, because
+between 38 and 42 per cent of their wealth is a pension claim, while a working couple loses a
+tenth. And the **ranking of household types reverses**: on the total base the retired couple
+is the most burdened type, and on the exempt base it is the couple with children, which is the
+household the constraint was written to protect.
+
+The capital-income levy is affected in the same direction and by less. Its base is household
+capital income, which already excludes the returns of the pension funds, so the exemption does
+not shrink the base by a quarter; but the retired''s *private* capital income is smaller than
+the model''s aggregate assumes, for the same reason that their private wealth is smaller, so
+their burden falls and the levy''s required rate rises. The paper does not re-run that
+instrument on the split base, and the direction of the error is stated: Table 6''s pensioner
+burden is an upper bound under the exemption, and Table 6''s required rates are lower bounds.
