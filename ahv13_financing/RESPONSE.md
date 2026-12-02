@@ -771,6 +771,74 @@ channels are declared elasticities with bands and can be imposed in the way the 
 semi-elasticity already is, and the third needs cantonal base-migration data. Task 1 waits for
 the ATLAS component table and Task 4 for the municipal dataset; both protocols are written.
 
+## Version 6.3 addendum: the frictions, and a margin that disappears
+
+### Task 3, delivered to the extent it can be priced
+
+Appendix M prices the base as the state would find it. Two frictions, both declared.
+
+The structural one: private capital gains on movable assets are untaxed, a company can retain
+profit inside a holding structure instead of distributing it, and part of the base is foreign,
+so a residence-based levy reaches a share of the measured base at any rate. That share is set
+at 0.15 for the levy and 0.20 for the wealth tax, with ranges of 0.10 to 0.25 and 0.10 to 0.30.
+The behavioural one: the elasticity of taxable income for capital, 0.35 with a range of 0.20 to
+0.50, which adds the avoidance triangle to the paper's own excess burden.
+
+Four results, and the last one matters most.
+
+The excess burdens roughly triple, and the ranking survives. The levy's marginal excess burden
+rises from 0.19 to 0.66 per cent and the wealth tax's from 0.04 to 0.14; both stay an order of
+magnitude below the consumption and labour instruments. Table 2's ordering is intact and its
+levels are not.
+
+The wealth tax is not admissible on the priced base. It needs 0.575 per cent against a ceiling
+of 0.5, and the band over the declared parameters runs from 0.51 to 0.66, so the conclusion
+does not rest on the point value. That is the second independent reason for it, after the
+pillar exemption of Appendix L.
+
+The levy survives with a thin margin. It needs 2.59 per cent against 3, which is 86 per cent of
+the ceiling, with a band of 2.44 to 2.96. The 2.18 per cent of Table 1 is the top of a band
+rather than a point, because it is a statement about a base that is fully reachable.
+
+And the restrictive combination of Corollary 1 empties. Its maximum admissible yield falls from
+CHF 7.93 bn to 6.75 against a requirement of 7.0, so the 13 per cent margin the paper reports
+becomes a 4 per cent shortfall; the generous ceilings of A8 still clear the requirement by a
+factor of 2.7. Section 6.2 now says that the existence result is conditional on the base as
+well as on the ceilings.
+
+The relocation channel is not priced here: it needs the cantonal base-migration data, and it
+remains the band of Table 2. What is priced is the part that can be declared, and the direction
+of the error is stated.
+
+### Delta table, updated
+
+| Item | v1 (November 2026) | v2 | Where |
+|---|---|---|---|
+| Fiscal baseline | BSV August 2025: −4.2 bn in 2035, fund 60 / 33 per cent | BSV July 2026: −4.9 bn, 51 / 23 per cent; measured, not adopted | Appendix J |
+| Intertemporal gap G0 | 551 bn | 566 bn if the baseline is switched | Appendix J |
+| Required permanent revenue | 7.0 bn | 7.3 bn if switched | Appendix J |
+| Within-cohort layer | five quintiles, multiplier 1.33 | thirty cells, 1,000 draws, family differential 1.28 [1.12, 1.46] | Section 5.10, Appendix H |
+| Legal position | three paragraphs, a score | eight-section doctrinal memorandum | Appendix G |
+| Wage shifting of the levy | a limitation, sign stated wrong | Corollary 5, turning point at 0.6 | Section 6.8, Appendix I |
+| Automation scenario | two scenarios | break-even at a labour share of 0.447 | Section 5.6 |
+| Hybrid packages | excluded by construction | sixteen-cell grid, excess burden up fifty-four times | Section 5.11, Appendix K |
+| Pillar 2 / 3a | one stock of saving | split; the exemption consumes the wealth tax's headroom and reverses the ranking | Appendix L |
+| Tax frictions | relocation band only | structural unreachability and elasticity; the levy at 86 per cent of its ceiling, the wealth tax beyond it, the restrictive margin gone | Appendix M, Tables 21 and 22 |
+| Municipal vote model | three national observations | unchanged; estimator and protocol specified | change log 6.1 |
+
+### Where the paper stands
+
+Nine of the twelve rows are delivered, two are measured rather than adopted, and one is a
+protocol. The constructive result of the paper has moved: in v1 the admissible set was
+non-empty with a 13 per cent margin under the restrictive combination, and in v2 that margin is
+gone once the base is priced. The normative message is unaffected and is in fact sharper: the
+non-burdening constraint costs more than the frictionless arithmetic suggested, and the paper
+now reports the price with the base that produces it.
+
+Remaining: Task 1 waits for the ATLAS component table, Task 4 for the municipal dataset, and
+the relocation channel of Task 3 for the cantonal base-migration data. All three protocols are
+written.
+
 ## Scope note, moved out of the paper
 
 The following paragraph was Section 12 of the paper and is now here, because a change

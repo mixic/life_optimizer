@@ -191,6 +191,12 @@ wealth tax's political headroom, raises its required rate from 0.45 to 0.51 per 
 moves the burden from the retired couple to the couple with children. The pensioner result
 of Section 5.9 is therefore a property of the base the model carries.
 
+13. The two residence-based instruments priced net of avoidance (Appendix M): the levy's
+marginal excess burden rises from 0.19 to 0.66 per cent and the wealth tax's from 0.04 to
+0.14, the wealth tax's required rate moves beyond its ceiling, and the restrictive
+combination of Corollary 1 loses its 13 per cent margin and falls 4 per cent short of the
+requirement. The efficiency ranking survives; the headroom does not.
+
 ---
 
 ## 2. The institutional and legal architecture of AHV financing
@@ -514,6 +520,8 @@ mobility because its rate is the highest. The ranking is driven by two structura
 facts. Capital-based instruments are efficient because their bases are large relative to the revenue required: the same CHF 7 billion is a rate of 0.55 per cent on the slice of national wealth above CHF 5 million, 3.1 per cent on household capital income, and 16 per cent on the mineral oil base, one revenue, three very different prices. Consumption-type instruments are inefficient because the required rate is large relative to the base and the elasticity is high. And the wage contribution is the most inefficient of all, not because its rate is high in isolation but because it is *added to an existing wedge* of roughly 45 per cent, so the marginal franc is taxed at the margin of an already-distorted margin.
 
 The wealth tax's very low number (0.0004) should be read with caution. It reflects the absence of relocation and avoidance in the model. In a small open economy with a mobile tax base the relevant elasticity is not the saving elasticity but the *relocation* elasticity, and the empirical literature suggests that a 0.33 per cent wealth tax on CHF 5 million-plus fortunes generates substantial base flight. We return to this in Section 10; the qualitative ranking survives, but the magnitude of the advantage of wealth over capital income does not.
+
+**The base is priced here as the state would find it.** The numbers above assume that every franc of the base is reachable. Appendix M prices the two frictions that make it not: the share of capital income that is untaxed private gains, retained earnings or foreign, and the elasticity of taxable income at the rates involved. The levy's marginal excess burden rises from 0.19 to 0.66 per cent and the wealth tax's from 0.04 to 0.14. Both remain an order of magnitude below the consumption and labour instruments, so the ranking of Table 2 survives; the levels, and the headroom against the ceilings, do not.
 
 ### 5.5 Intergenerational incidence and the distribution of lifetime burdens
 
@@ -937,6 +945,8 @@ $$\underbrace{R^{*}}_{\text{required permanent revenue}} \;\le\; \underbrace{\ba
 ### 6.2 The calibration and the margin it leaves
 
 **Corollary 1 (calibration).** *In the calibrated automation scenario the required permanent revenue is $R^{*} \approx 7.0$ bn (2025-equivalent). With $\bar\theta^{MO} = 2$ bn, $\bar\theta^K = 3$ per cent, $\bar\theta^W = 0.5$ per cent and $\bar\theta^I = 20$ per cent, the maximum admissible yield is $2.0 + 6.7 + 6.4 + 6.0 = 21.1$ bn, so $\mathcal{F} \ne \emptyset$ with a margin of three to one. The margin is politically rather than arithmetically determined: under a restrictive combination (no mineral oil reallocation (broad reading of Article 86), a capital levy capped at 1 per cent, a wealth tax at the 0.33 per cent reference rate and an inheritance tax capped at 5 per cent) the maximum admissible yield is $2.2 + 4.2 + 1.5 = 7.9$ bn, a margin of 13 per cent. If the capital levy is capped at 0.5 per cent instead, the maximum falls to $1.1 + 4.2 + 1.5 = 6.8$ bn $< 7.0$ bn and $\mathcal{F} = \emptyset$.*
+
+The margin is computed on bases that the state is assumed to reach in full. Priced net of avoidance and of the exemption of the pillars, the maximum admissible yield of the restrictive combination falls from CHF 7.93 bn to 6.75 against a requirement of 7.0, so the 13 per cent margin becomes a 4 per cent shortfall; the generous ceilings of A8 still clear the requirement by a factor of 2.7 (Appendix M). The existence result is therefore conditional on the base as well as on the ceilings, and the paper reports both.
 
 ### 6.3 The mineral oil trap
 
@@ -1639,7 +1649,7 @@ We state the limitations plainly, because the credibility of the numbers depends
 
 2. **The capital and wealth bases are under-predicted.** The OLG's household wealth (CHF 1.8 trn) is well below the national-accounts figure (CHF 4.9 trn), because the model has no funded pensions and no housing. We restore fiscal consistency by choosing effective rates that reproduce the statutory revenue, but the distortions are then measured on a smaller base. The direction of the bias is to *understate* the excess burden of capital and wealth taxes.
 
-3. **Avoidance and relocation are absent.** The wealth-tax MEB of 0.04 per cent is a pure saving-distortion number. In a small open economy with a mobile tax base, relocation is the binding margin and the empirical semi-elasticities imply excess burdens an order of magnitude larger. The ranking survives; the magnitudes do not.
+3. **Avoidance and relocation are absent.** The wealth-tax MEB of 0.04 per cent is a pure saving-distortion number. In a small open economy with a mobile tax base, relocation is the binding margin. Appendix M prices the two channels that can be priced, the untaxed gains and the retention of profit, and reports the resulting net-revenue curves and revised excess burdens; the relocation channel remains the band of Table 2. The ranking survives; the magnitudes and the headroom against the ceilings do not.
 
 4. **The discount rate dominates the sustainability gap.** $G_0$ moves from roughly CHF 1,000 bn at a 1 per cent real discount rate to CHF 200 bn at 3 per cent, because the gap grows at a rate close to the discount rate. The *required annual revenue* is much more stable (CHF 7–9 bn at 2 per cent, CHF 6–8 bn at 3 per cent), which is why we report the flow rather than the stock as the headline.
 
@@ -1678,7 +1688,7 @@ This paper has asked whether that gap can be closed without wage contributions a
 
 **The mineral oil tax is not the answer, but it is part of the answer.** It is the most politically available instrument because it requires no new burden, but it covers a quarter of the requirement and its base is being electrified away. It is a bridge, not a foundation.
 
-**The capital-income levy is the analytically correct instrument**, because it is the only admissible base that grows with the automation gain, and because it is the only instrument that breaks the boomerang rather than financing its consequences. Its marginal excess burden is an order of magnitude below that of a wage contribution. Its admissibility does not depend on the levy escaping the wage channel: if part of it is shifted, the constraint's maximum falls even as the worker's burden rises (Section 6.8). It is also the instrument with the least political track record, which cuts both ways.
+**The capital-income levy is the analytically correct instrument**, because it is the only admissible base that grows with the automation gain, and because it is the only instrument that breaks the boomerang rather than financing its consequences. Its marginal excess burden is an order of magnitude below that of a wage contribution. Its admissibility does not depend on the levy escaping the wage channel: if part of it is shifted, the constraint's maximum falls even as the worker's burden rises (Section 6.8). Its headroom is thinner than Table 1 suggests: priced net of avoidance the rate it needs rises from 2.18 to 2.59 per cent, which is 86 per cent of its ceiling rather than 73 (Appendix M). It is also the instrument with the least political track record, which cuts both ways.
 
 **The price of the constraint is front-loading.** Every feasible mix costs current and near-future cohorts 0.5–1.5 per cent of lifetime resources relative to a status quo that defers the adjustment. The constraint does not eliminate the burden; it transfers the burden from future cohorts to current owners of capital. That is a defensible choice, but it remains a choice, and the analysis has sought to make it visible rather than to present it as a technical result.
 
@@ -2520,3 +2530,76 @@ the model''s aggregate assumes, for the same reason that their private wealth is
 their burden falls and the levy''s required rate rises. The paper does not re-run that
 instrument on the split base, and the direction of the error is stated: Table 6''s pensioner
 burden is an upper bound under the exemption, and Table 6''s required rates are lower bounds.
+
+## Appendix M. The two residence-based instruments net of avoidance
+
+The excess burdens of Table 2 are frictionless: they price the saving distortion of a levy on a
+base the state is assumed to reach in full. This appendix prices the base as the state would
+find it, through two frictions.
+
+The first is **structural**. Private capital gains on movable assets are not taxed, a company
+can retain profit inside a holding structure instead of distributing it, and part of the base
+is foreign. A residence-based levy on capital income therefore reaches a share of the measured
+base at any rate, and a federal wealth tax reaches a share of measured wealth. That share is
+the parameter a0, declared from the published descriptions of the two bases and set at 0.15 for
+the levy and 0.20 for the wealth tax, with ranges of 0.10 to 0.25 and 0.10 to 0.30.
+
+The second is **behavioural**. At the rates involved, the elasticity of taxable income for
+capital governs the base response, and the literature puts it between 0.20 and 0.50; the point
+value is 0.35. The reachable base is then B(theta) = B0 (1 - a0)(1 - theta)^epsilon, revenue is
+theta times that base, and the marginal excess burden adds the avoidance triangle to the
+paper's own number.
+
+**Table 21. The two instruments on a base priced net of avoidance**
+
+| Instrument | Base, bn | Required, bn | Rate, % | Ceiling, % | Share of ceiling | MEB, % plain | MEB, % net | Laffer point, % |
+|---|---|---|---|---|---|---|---|---|
+| Capital-income levy | 223 | 4.87 | 2.593 | 3.00 | 86 | 0.19 | 0.66 | 74 |
+| Federal wealth tax | 1274 | 5.85 | 0.575 | 0.50 | 115 | 0.04 | 0.14 | 74 |
+
+*Note*: the required revenue is the amount the instrument carries in the mix, CHF 4.87 bn for
+the levy and 5.85 bn for the wealth tax. The Laffer point is the revenue-maximising rate under
+the declared elasticity, far above any rate the paper considers, which is why the curves of
+Figure 16 are close to straight over the relevant range.
+
+![Figure 16](../figures/fig16_frictions.png)
+
+**Figure 16.** (a) Net revenue of the two instruments against the rate, with the revenue each
+has to raise and the political ceiling of A8; the wealth tax's required rate lies beyond its
+ceiling, the levy's well inside its own. (b) The marginal excess burden per franc with the
+avoidance channel, against the frictionless number of Table 2.
+
+**Table 22. The maximum admissible yield of the two combinations, with and without frictions**
+
+| Combination | Max yield, plain, bn | Max yield, net, bn | Margin over the 7.0 bn requirement, % |
+|---|---|---|---|
+| Generous ceilings of A8 | 21.06 | 18.71 | 167 |
+| Restrictive combination of Corollary 1 | 7.93 | 6.75 | -4 |
+
+*Note*: the generous ceilings are those of assumption A8 (mineral oil 2.0 bn, capital levy 3
+per cent, wealth tax 0.5 per cent, inheritance 20 per cent); the restrictive combination is the
+one of Corollary 1 (no mineral oil reallocation, capital levy capped at 1 per cent, wealth tax
+at the 0.33 per cent reference rate, inheritance capped at 5 per cent). The net column prices
+the capital levy and the wealth tax on the reachable base and leaves the mineral oil and the
+inheritance tax as they are, because neither is affected by the two frictions.
+
+Three results.
+
+The **wealth tax is not admissible** on the priced base: it needs 0.575 per cent against a
+ceiling of 0.5, and the band over the declared parameters runs from 0.51 to 0.66, so the
+conclusion does not depend on the point value. This is the second independent reason for that
+conclusion; Appendix L gives the first, the exemption of the pillars.
+
+The **levy survives with a thin margin**: 2.59 per cent against 3, which is 86 per cent of the
+ceiling, with a band of 2.44 to 2.96. The margin the paper reports, 2.18 against 3, is a
+statement about a base that is fully reachable, and it should be read as the top of a band
+rather than as the point.
+
+And the **restrictive combination of Corollary 1 empties**. Its maximum admissible yield falls
+from CHF 7.93 bn to 6.75 on the priced base, against a requirement of 7.0, so the 13 per cent
+margin that the paper reports becomes a 4 per cent shortfall. The generous ceilings survive, at
+18.7 bn against 7.0.
+
+The two frictions are declared and not estimated, and the direction of the error is stated: a
+larger unreachable share lowers the yield and a larger elasticity lowers it further, so the
+band runs one way, and the paper reports the band rather than the point.
