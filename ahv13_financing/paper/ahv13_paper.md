@@ -423,7 +423,7 @@ Freezing the rate instead produces the arithmetic that the BSV reports and exten
 - the minimum reserve ratio falls to **−3.7** (i.e. the fund is deep in deficit);
 - the present value of the unfunded gap is **$G_0 = 551$ bn** at a 2 per cent real discount rate.
 
-The CHF 551 billion so defined is the quantity that any admissible instrument mix must eliminate. It is large relative to the annual flow because it capitalises a *permanent and growing* shortfall: about CHF 5 bn in 2035 rising to CHF 17 bn (real) by 2075 under automation, and the ratio of the gap to GDP never falls.
+The CHF 551 billion so defined is the quantity that any admissible instrument mix must eliminate. It is an August 2025 quantity; the July 2026 revision of the same projection raises it by CHF 14.5 billion and the required revenue by CHF 0.29 billion, and Appendix J reports the delta and why the paper keeps the older baseline. It is large relative to the annual flow because it capitalises a *permanent and growing* shortfall: about CHF 5 bn in 2035 rising to CHF 17 bn (real) by 2075 under automation, and the ratio of the gap to GDP never falls.
 
 ![Figure 1](../figures/fig1_fund_and_tau.png)
 
@@ -2261,3 +2261,74 @@ The table is partial equilibrium by construction: it moves a share of a burden t
 overlapping-generations block computes, and it does not re-solve the household problem with
 a lower net wage. It is reported because the alternative, leaving the channel out, assumes
 a shifting share of zero, which is at least as strong an assumption as the one made here.
+
+## Appendix J. The July 2026 baseline revision, and what it does to the constraint
+
+The fiscal block of this paper reproduces the August 2025 BSV reference scenario, in 2024
+prices. On 2 July 2026 the Federal Social Insurance Office published a revised set of
+financial perspectives, in 2025 prices, built on its ATLAS model and on the employment data
+for 2025. This appendix records the revision, measures what it does to the two objects the
+propositions rest on, and explains why the paper keeps the earlier baseline while reporting
+the difference instead of silently swapping it.
+
+**What changed.** The current-account result is worse in every year from 2027 to 2039 and
+slightly better in 2040; the fund is lower throughout the second half of the horizon.
+
+**Table 17. The current-account result under the two baselines**
+
+| Year | August 2025, CHF m | July 2026, CHF m | Revision |
+|---|---|---|---|
+| 2026 | −1 093 | −1 296 | +203 |
+| 2030 | −1 929 | −2 648 | +719 |
+| 2035 | −4 200 | −4 868 | +668 |
+| 2040 | −3 400 | −3 200 | −200 |
+| 2031–2040, mean | −3 678 | −4 122 | +444 |
+
+*Note*: CHF m, at the prices of the respective baseline. The July 2026 series is in 2025
+prices, which are about 1 per cent above those of 2024, so the levels are comparable to
+within that margin. The fund covers 51 per cent of annual expenditure in 2035 and 23 per
+cent in 2040 under the July 2026 tables, against 60 and 33 per cent under the August 2025
+ones. The 13th pension costs CHF 4.1 bn in 2026 and 5.1 bn in 2035 under the revision.
+
+**The delta.** Discounting the difference at the paper's 2 per cent and adding the terminal
+perpetuity gives a present-value increase of CHF 6.3 bn over 2026–2040 and CHF 8.2 bn in
+the tail, so
+
+$$G_0 \;\text{rises by}\; +14.5\ \text{bn}, \qquad R^{*} \;\text{rises by}\; +0.29\ \text{bn}$$
+
+which takes the paper's 551 bn and 7.0 bn to about 566 and 7.3. The change in $G_0$ is 2.6
+per cent of its level, and the change in the required revenue is 4.1 per cent of its own,
+because a permanent flow capitalised at 2 per cent is worth fifty years of itself.
+
+**What follows for the propositions.** Every required rate rises by about four per cent: the
+capital levy's 2.18 per cent becomes 2.27, the wealth tax's 0.45 becomes 0.47, the
+inheritance tax's 17.3 becomes 18.0, and the retirement-age break-even moves from 66.1 to
+about 66.2, since a year of age is worth CHF 2.2 bn and the additional requirement is CHF
+0.29 bn. The direction of every result is unchanged. The constructive margin narrows from 13
+to 8 per cent, because the maximum admissible yield of the restrictive combination is
+unchanged at CHF 7.9 bn while the requirement rises. The negative results strengthen: the
+sets are harder to fill, the distance from the ceiling is shorter, and the predicted support
+at the required rates is lower. A reader who wants the paper's numbers on the newer
+baseline should therefore read every required revenue as a lower bound and every empty set
+as a slightly safer conclusion.
+
+**Why the baseline is not switched.** Three reasons. The ATLAS component table is not in
+the replication package: the revision is available as a net-result series, and imposing it
+on the August 2025 expenditure and revenue components would misstate the incidence, because
+the revision moved both sides. The delta is small against the uncertainty the paper already
+reports, since the discount-rate band alone moves $G_0$ by several hundred billion. And a
+recalibration that is not carried through every table and every figure would leave the paper
+internally inconsistent, which is worse than a documented lag. When the component table is
+available, the switch is a single parameter change in the fiscal block plus a re-run, and
+the delta computed here is the acceptance test: the new run has to reproduce these +14.5 bn
+and +0.29 bn.
+
+**Provenance.** The series is taken from the BSV tables of 2 July 2026 as extracted in a
+public data note that cites the office's workbook; the workbook itself is not machine
+readable in this package. The extraction covers the current-law variant, which is the one
+the paper's baseline uses, and the 13th-pension costs and fund ratios agree with the
+published chart data to the rounding of the source. The series is in
+`data/bsv_2026-07_referenz.csv`, the script that computes the delta is
+`code/baseline_2026.py`, and a reader with the workbook should replace the file and re-run
+the script.
+

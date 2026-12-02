@@ -548,6 +548,90 @@ The first two are data work and the third is a week of theory. None of them chan
 paper's central claim, which is a statement about the price and the incidence of a
 constraint rather than about an instrument.
 
+## Version 6.0 addendum: the v2 brief, what the data permit, and what is deferred
+
+The v2 brief asks for five upgrades. One is delivered in this round, one is delivered as a
+documented delta with a decision, and three are set out with the data they need. The order
+matters, because everything downstream depends on the first.
+
+### Task 1, the July 2026 baseline: verified, measured, and deliberately not adopted yet
+
+The revision is real and it is larger than the brief states in the years that matter. The
+BSV perspectives of 2 July 2026, in 2025 prices, put the current-account result at −1.3 bn
+in 2026, −2.6 in 2030 and −4.9 in 2035, with the fund at 51 per cent of annual expenditure
+in 2035 and 23 per cent in 2040. The paper's August 2025 baseline has −1.1, −1.9 and −4.2,
+with 60 and 33 per cent. The average over 2031 to 2040 is −4.1 bn against −3.7.
+
+What that does to the constraint is measured, not asserted. Discounting the difference at
+the paper's 2 per cent and adding the terminal perpetuity gives +6.3 bn over 2026–2040 and
++8.2 bn in the tail, so G0 rises by 14.5 bn, from 551 to about 566, and the required
+permanent revenue rises by 0.29 bn, from 7.0 to about 7.3. Every required rate rises by
+about four per cent, the constructive margin narrows from 13 to 8 per cent, and every
+negative result strengthens. Appendix J carries the two series, the table and the
+arithmetic; `code/baseline_2026.py` and `data/bsv_2026-07_referenz.csv` reproduce it.
+
+The baseline is not switched in this round, for three reasons that are stated in the
+appendix: the ATLAS component table is not in the package, so imposing a net-result series
+on the old expenditure and revenue components would misstate the incidence; the delta is
+small against the discount-rate uncertainty the paper already reports; and a recalibration
+that is not carried through every table and figure would leave the paper inconsistent. The
+delta is the acceptance test for the switch, and the switch itself is one parameter and a
+re-run once the component table is available.
+
+### Task 4, municipal voting: the data is not a dataset
+
+The brief asks for the 2,100 municipal results of 29 November 2026. What is published is
+per-municipality pages and cantonal summaries, not a machine-readable file in the
+replication package. Without the unit records the Volksmehr and Ständemehr cannot be
+estimated at the municipal level, and a three-point national fit cannot be replaced by a
+three-point national fit with more decimal places. What can be built now is the estimator
+and the protocol: a municipality-level logit with canton fixed effects, a yes share
+regressed on the predicted own cost, urbanity and language region, estimated separately for
+the popular and the cantonal majority. It needs one CSV with municipality id, canton, yes
+share, turnout, population and the urbanity class, and the model would then produce both
+majorities from the same coefficients.
+
+### Tasks 2, 3 and 5: what they need, and why they are not in this round
+
+Each of the three changes the model rather than measuring it, and each has a dependency on
+Task 1 that makes it cheaper to do after the baseline switch.
+
+- *Task 2, the three pillars.* The paper's capital-income levy falls on household capital
+  income and the wealth tax on private net wealth; occupational pension claims and Pillar
+  3a balances are neither, which is why the cantonal wealth tax does not reach them. The
+  model's aggregate wealth mixes the three, so the taxable base is overstated by the
+  pension assets, roughly a quarter of the total. The correction is to split the aggregate
+  into taxable and exempt components and to re-run the wealth tax and the capital levy on
+  the taxable part, which raises the required statutory rate by the ratio of the two bases.
+  It is a model change, and its size is large enough to move the capital levy towards its
+  ceiling.
+- *Task 3, the frictions.* The paper already carries a relocation semi-elasticity in the
+  band of Table 2 and it reports the wealth-tax marginal excess burden as a lower bound for
+  that reason. What the brief asks for is a net-revenue curve with a Laffer point, built
+  from three channels: the exemption of private capital gains, the retention of profit
+  inside holding structures, and the migration of top wealth holders. Two of the three are
+  a function of the rate and can be imposed as declared elasticities with bands; the
+  third needs the cantonal data on wealth-tax base migration.
+- *Task 5, sectors and hybrids.* The hybrid packages need only a relaxation of the
+  constraint, which is a filter in `solve_mix`, and a Pareto frontier over the relaxed set:
+  this is the cheapest of the three and could be done in a round of its own. The sector
+  split needs sectoral labour shares and task content, which is the same data problem as
+  the AI dividend's three declared parameters.
+
+### What the brief gets right, and what it overstates
+
+Two of the five diagnoses are sharp: the baseline is a year behind, and the "zero wage, zero
+VAT" constraint is a modelling choice that excludes the compromises Swiss politics actually
+produces. The third, that the political model rests on three referendums, is right about
+identification and wrong about the remedy, since the municipal data would identify a
+cross-section of the same vote rather than the counterfactual. The fourth and fifth, on the
+pillars and the frictions, are right about the omissions and understate their direction: the
+wealth and capital bases are *overstated* by the pension assets and *understated* by the
+reliefs, and the two do not cancel in a known direction.
+
+The paper's central claim does not depend on any of the five. It is a statement about the
+price and the incidence of a constraint, and all five change the price, not the object.
+
 ## Scope note, moved out of the paper
 
 The following paragraph was Section 12 of the paper and is now here, because a change
