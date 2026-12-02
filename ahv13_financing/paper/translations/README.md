@@ -135,11 +135,19 @@ Two things are specific to the translations and are checked rather than assumed:
 | Appendix G Doctrinal assessment of the instruments | done | done |
 | Appendix H Synthetic population (Table 15) | done | done |
 | Appendix I The incidence of a shifted levy (Table 16) | done | done |
-| Appendix J–O | pending | pending |
+| Appendix J July 2026 baseline revision (Table 17) | done | done |
+| Appendix K Hybrid frontier (Table 18, Figure 15) | done | done |
+| Appendix L–O | pending | pending |
 
-Current size: German 29,585 words / 64 pages, Serbian 27,672 words / 60 pages; both
+Current size: German 31,075 words / 67 pages, Serbian 29,049 words / 63 pages; both
 report zero overfull boxes. The English source is 37,538 words of body text, so
-roughly 3,400 words per language remain, in J and K, L and M, and N and O.
+roughly 1,800 words per language remain, in L, M, N and O.
+
+**Both editions now have zero unresolved cross-references.** The three `??` that
+sat in §5.11 from round 8 onwards pointed at Figure 15, which lives in appendix K;
+with K translated they resolve to `Abbildung 15a` / `Слика 15a` and the count of
+`??` in both PDFs is now zero. The warning below is kept because it describes what
+a partial edition looks like, not because it still applies.
 
 Some of the appendices carry tables without a caption in the English edition (B,
 D, and the two in F), so they consume no table number; that is why Table 13 opens
